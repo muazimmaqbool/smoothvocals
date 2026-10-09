@@ -50,3 +50,5 @@ For example, `/practice/example` displays the guided practice placeholder and it
 `getDB()` lazily opens the versioned `speaksteady` IndexedDB database with stores for exercises, sessions, reflections, recording metadata, and audio Blobs. Audio is keyed by recording ID in the separate `audio` store, never stored in localStorage. No data is seeded or saved by the current UI. Future callers should catch database errors and provide user feedback. Browser storage is device/origin specific and can be cleared; it is not a backup.
 
 Feature workflows, recording permissions, charts, and persistence UI are intentionally not implemented yet. There is no backend, login, AI integration, or external service. The app uses local system fonts and has no runtime service requests.
+
+The header theme button switches between light and dark mode across all pages. It starts with your system preference until you choose a theme, then remembers your choice in localStorage. Only the theme preference uses localStorage; audio remains in IndexedDB.
