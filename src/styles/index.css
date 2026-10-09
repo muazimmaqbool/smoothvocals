@@ -1,66 +1,89 @@
-@import "tailwindcss";
-
-@theme {
-  --font-sans: "Segoe UI", system-ui, sans-serif;
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --theme-canvas: #fafaf9;
+  --theme-surface: #ffffff;
+  --theme-surface-hover: #f5f5f4;
+  --theme-heading: #1c1917;
+  --theme-copy: #57534e;
+  --theme-muted: #78716c;
+  --theme-line: #e7e5e4;
+  --theme-line-soft: #f5f5f4;
+  --theme-accent: #115e59;
+  --theme-accent-strong: #134e4a;
+  --theme-accent-soft: #f0fdfa;
+  --theme-accent-line: #99f6e4;
+  --theme-focus: #0f766e;
+  --theme-card-hover: #14b8a6;
+  --brand-background: #115e59;
+  --brand-foreground: #ffffff;
 }
 
-@theme inline {
-  --color-canvas: var(--theme-canvas);
-  --color-surface: var(--theme-surface);
-  --color-surface-hover: var(--theme-surface-hover);
-  --color-heading: var(--theme-heading);
-  --color-copy: var(--theme-copy);
-  --color-muted: var(--theme-muted);
-  --color-line: var(--theme-line);
-  --color-line-soft: var(--theme-line-soft);
-  --color-accent: var(--theme-accent);
-  --color-accent-strong: var(--theme-accent-strong);
-  --color-accent-soft: var(--theme-accent-soft);
-  --color-accent-line: var(--theme-accent-line);
-  --color-focus: var(--theme-focus);
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-canvas: #0c0a09;
+  --theme-surface: #1c1917;
+  --theme-surface-hover: #292524;
+  --theme-heading: #f5f5f4;
+  --theme-copy: #d6d3d1;
+  --theme-muted: #a8a29e;
+  --theme-line: #44403c;
+  --theme-line-soft: #292524;
+  --theme-accent: #5eead4;
+  --theme-accent-strong: #99f6e4;
+  --theme-accent-soft: #042f2e;
+  --theme-accent-line: #115e59;
+  --theme-focus: #2dd4bf;
 }
 
-@layer base {
-  :root {
-    color-scheme: light;
-    --theme-canvas: var(--color-stone-50);
-    --theme-surface: var(--color-white);
-    --theme-surface-hover: var(--color-stone-100);
-    --theme-heading: var(--color-stone-900);
-    --theme-copy: var(--color-stone-600);
-    --theme-muted: var(--color-stone-500);
-    --theme-line: var(--color-stone-200);
-    --theme-line-soft: var(--color-stone-100);
-    --theme-accent: var(--color-teal-800);
-    --theme-accent-strong: var(--color-teal-900);
-    --theme-accent-soft: var(--color-teal-50);
-    --theme-accent-line: var(--color-teal-200);
-    --theme-focus: var(--color-teal-700);
-  }
+*,
+*::before,
+*::after { box-sizing: border-box; }
 
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --theme-canvas: var(--color-stone-950);
-    --theme-surface: var(--color-stone-900);
-    --theme-surface-hover: var(--color-stone-800);
-    --theme-heading: var(--color-stone-100);
-    --theme-copy: var(--color-stone-300);
-    --theme-muted: var(--color-stone-400);
-    --theme-line: var(--color-stone-700);
-    --theme-line-soft: var(--color-stone-800);
-    --theme-accent: var(--color-teal-300);
-    --theme-accent-strong: var(--color-teal-200);
-    --theme-accent-soft: var(--color-teal-950);
-    --theme-accent-line: var(--color-teal-800);
-    --theme-focus: var(--color-teal-400);
-  }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--theme-canvas);
+  color: var(--theme-heading);
+  line-height: 1.5;
+}
 
-  body {
-    @apply m-0 min-w-80 bg-canvas font-sans text-heading antialiased;
-  }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+svg { display: block; flex-shrink: 0; }
 
-  a:focus-visible,
-  button:focus-visible {
-    @apply outline-2 outline-offset-4 outline-focus;
-  }
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--theme-focus);
+  outline-offset: 4px;
+}
+
+/* Shared patterns composed into component CSS Modules. */
+.surface-card {
+  border: 1px solid var(--theme-line);
+  border-radius: 1rem;
+  background: var(--theme-surface);
+}
+
+.body-copy {
+  color: var(--theme-copy);
+  line-height: 1.75;
+}
+
+.muted-text {
+  color: var(--theme-muted);
+  font-size: 0.875rem;
+}
+
+.card-title {
+  color: var(--theme-heading);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
 }

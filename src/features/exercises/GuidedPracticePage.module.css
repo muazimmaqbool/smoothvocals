@@ -1,0 +1,1 @@
+.reference { composes: muted-text from global; margin-top: 1rem; overflow-wrap: anywhere; }

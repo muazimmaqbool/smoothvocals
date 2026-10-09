@@ -24,7 +24,7 @@ The build produces `dist/`. Deploy this directory to static hosting with a fallb
 ## Stack and structure
 
 - React, Vite, and JavaScript
-- Tailwind CSS via its Vite plugin; global styles in `src/styles/`
+- Plain CSS Modules (`*.module.css`) beside their components; shared styles, resets, and light/dark theme variables in `src/styles/index.css`
 - React Router in `src/app/router.jsx`; shell in `src/components/layout/`
 - Lucide React icons; reusable components in `src/components/ui/`
 - Feature placeholders in `src/features/{dashboard,exercises,reading,recordings,progress}/`
