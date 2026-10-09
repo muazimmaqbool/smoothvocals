@@ -1,0 +1,27 @@
+import { createBrowserRouter } from 'react-router-dom'
+import { AppShell } from '../components/layout/AppShell'
+import { PlaceholderPage } from '../components/ui/PlaceholderPage'
+import { DashboardPage } from '../features/dashboard/DashboardPage'
+import { ExerciseLibraryPage } from '../features/exercises/ExerciseLibraryPage'
+import { GuidedPracticePage } from '../features/exercises/GuidedPracticePage'
+import { ReadingPage } from '../features/reading/ReadingPage'
+import { RecordingsPage } from '../features/recordings/RecordingsPage'
+import { ProgressPage } from '../features/progress/ProgressPage'
+
+export const router = createBrowserRouter([
+  {
+    element: <AppShell />,
+    children: [
+      { index: true, element: <DashboardPage /> },
+      { path: 'exercises', element: <ExerciseLibraryPage /> },
+      { path: 'practice/:exerciseId', element: <GuidedPracticePage /> },
+      { path: 'reading', element: <ReadingPage /> },
+      { path: 'recordings', element: <RecordingsPage /> },
+      { path: 'progress', element: <ProgressPage /> },
+      {
+        path: '*',
+        element: <PlaceholderPage title="Page not found" description="This address doesn't match a SpeakSteady page." message="Use the navigation to return to your practice space." />,
+      },
+    ],
+  },
+])
