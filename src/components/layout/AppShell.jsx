@@ -12,7 +12,7 @@ const navigation = [
 
 export function AppShell() {
   const { pathname } = useLocation()
-  const mainRef = useRef<HTMLElement>(null)
+  const mainRef = useRef(null)
 
   useEffect(() => {
     mainRef.current?.focus()

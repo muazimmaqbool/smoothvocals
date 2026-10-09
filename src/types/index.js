@@ -1,0 +1,51 @@
+/**
+ * Shared data models for future features. Timestamps use ISO 8601 strings;
+ * durations use seconds. These JSDoc definitions provide editor documentation.
+ *
+ * @typedef {'breathing' | 'pacing' | 'articulation' | 'reading'} ExerciseCategory
+ * @typedef {1 | 2 | 3 | 4 | 5} PracticeRating
+ */
+
+/**
+ * @typedef {Object} Exercise
+ * @property {string} id
+ * @property {string} title
+ * @property {string} description
+ * @property {ExerciseCategory} category
+ * @property {number} estimatedDurationSeconds
+ * @property {string[]} instructions
+ */
+
+/**
+ * @typedef {Object} PracticeSession
+ * @property {string} id
+ * @property {'exercise' | 'reading'} kind
+ * @property {string} [exerciseId]
+ * @property {string} startedAt
+ * @property {string} [completedAt]
+ * @property {number} durationSeconds
+ */
+
+/**
+ * @typedef {Object} SessionReflection
+ * @property {string} id
+ * @property {string} sessionId
+ * @property {string} createdAt
+ * @property {PracticeRating} [comfortRating]
+ * @property {PracticeRating} [confidenceRating]
+ * @property {string} notes
+ */
+
+/**
+ * Audio bytes are stored separately as IndexedDB Blobs, never localStorage.
+ * @typedef {Object} RecordingMetadata
+ * @property {string} id
+ * @property {string} sessionId
+ * @property {string} title
+ * @property {string} createdAt
+ * @property {number} durationSeconds
+ * @property {string} mimeType
+ * @property {number} sizeBytes
+ */
+
+export {}

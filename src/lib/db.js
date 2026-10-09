@@ -1,20 +1,12 @@
-import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
-import type { Exercise, PracticeSession, RecordingMetadata, SessionReflection } from '../types'
+import { openDB } from 'idb'
 
-interface SpeakSteadyDB extends DBSchema {
-  exercises: { key: string; value: Exercise }
-  sessions: { key: string; value: PracticeSession }
-  reflections: { key: string; value: SessionReflection }
-  recordings: { key: string; value: RecordingMetadata }
-  audio: { key: RecordingMetadata['id']; value: Blob }
-}
 
-let connection: Promise<IDBPDatabase<SpeakSteadyDB>> | undefined
+let connection
 
 /** Opens lazily; importing this module does not create a database. */
-export function getDB(): Promise<IDBPDatabase<SpeakSteadyDB>> {
+export function getDB() {
   if (!connection) {
-    connection = openDB<SpeakSteadyDB>('speaksteady', 1, {
+    connection = openDB('speaksteady', 1, {
       upgrade(db) {
         db.createObjectStore('exercises', { keyPath: 'id' })
         db.createObjectStore('sessions', { keyPath: 'id' })
@@ -30,7 +22,7 @@ export function getDB(): Promise<IDBPDatabase<SpeakSteadyDB>> {
       terminated() {
         connection = undefined
       },
-    }).catch((error: unknown) => {
+    }).catch((error) => {
       connection = undefined
       throw error
     })

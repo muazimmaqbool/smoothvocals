@@ -1,14 +1,7 @@
 import { Sprout } from 'lucide-react'
-import type { ReactNode } from 'react'
 
-interface PlaceholderPageProps {
-  title: string
-  description: string
-  message: string
-  children?: ReactNode
-}
 
-export function PlaceholderPage({ title, description, message, children }: PlaceholderPageProps) {
+export function PlaceholderPage({ title, description, message, children }) {
   return (
     <section>
       <p className="mb-3 text-xs font-semibold tracking-widest text-teal-800 uppercase">Your practice space</p>
