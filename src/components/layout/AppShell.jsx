@@ -1,6 +1,7 @@
 import { BookOpen, ChartNoAxesCombined, LayoutDashboard, Library, Mic, ShieldCheck, Waves } from 'lucide-react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
+import { DevelopmentNotice } from './DevelopmentNotice'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import styles from './AppShell.module.css'
 
@@ -42,6 +43,8 @@ export function AppShell() {
   }, [pathname, pageTitle])
 
   return (
+    <>
+      <DevelopmentNotice />
     <div className={styles.shell}>
       <a className={styles.skipLink} href="#main-content">Skip to content</a>
       <aside className={styles.sidebar}>
@@ -69,5 +72,6 @@ export function AppShell() {
       </div>
       <nav aria-label="Mobile navigation" className={styles.bottomNavigation}><NavigationLinks mobile /></nav>
     </div>
+    </>
   )
 }

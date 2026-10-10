@@ -1,0 +1,10 @@
+.notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--theme-accent-line); background: var(--theme-accent-soft); color: var(--theme-accent-strong); }
+.message { display: flex; align-items: center; gap: 0.75rem; flex: 1 1 25rem; min-width: 0; }
+.message p { font-size: 0.85rem; line-height: 1.65; }
+.message strong { font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.contact { composes: button from global; border-color: var(--theme-accent-line); background: var(--theme-surface); color: var(--theme-accent-strong); font-size: 0.8rem; }
+.contact:hover { background: var(--theme-surface-hover); }
+@media (min-width: 640px) { .notice { padding-inline: 2rem; } }
+@media (max-width: 379px) { .notice { padding-inline: 1rem; } .actions { width: 100%; } .contact { flex: 1; padding-inline: 0.65rem; } }
+:global(html[data-reading-focus="true"]) .notice { display: none; }

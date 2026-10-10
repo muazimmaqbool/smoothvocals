@@ -90,6 +90,8 @@ speaksteady/
 |   |   `-- router.jsx
 |   |-- components/
 |   |   |-- layout/
+|   |   |   |-- DevelopmentNotice.jsx
+|   |   |   |-- DevelopmentNotice.module.css
 |   |   |   |-- AppShell.jsx
 |   |   |   `-- AppShell.module.css
 |   |   `-- ui/
@@ -199,6 +201,8 @@ Paths in the tables below are relative to the folder shown in each heading.
 
 | File | Role |
 | --- | --- |
+| `DevelopmentNotice.jsx` | Shows the development message and links to the developer's LinkedIn profile and email. It appears above the app layout. |
+| `DevelopmentNotice.module.css` | Styles the notice for mobile and desktop, uses theme colors, and hides it in focused reading. |
 | `AppShell.jsx` | The frame around pages: brand, desktop sidebar, header, theme button, mobile navigation, and footer. Its `Outlet` is where the current page appears. Also updates the document title and moves focus when the route changes. |
 | `AppShell.module.css` | Styles that frame, switches between desktop and mobile navigation, and hides the frame during focused reading. |
 
