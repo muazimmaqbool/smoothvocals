@@ -21,3 +21,24 @@ export async function getTodaySummary(now = new Date()) {
   const sessions = await db.getAll('sessions')
   return summarizeToday(sessions, now)
 }
+
+/** Read related stores in one consistent snapshot. */
+export async function getPracticeHistory() {
+  const db = await getDB()
+  const tx = db.transaction(['sessions', 'reflections'], 'readonly')
+  const [sessions, reflections] = await Promise.all([tx.objectStore('sessions').getAll(), tx.objectStore('reflections').getAll()])
+  await tx.done
+  return { sessions, reflections }
+}
+
+export async function deletePracticeSession(id) {
+  const db = await getDB()
+  const tx = db.transaction(['sessions', 'reflections'], 'readwrite')
+  const reflections = await tx.objectStore('reflections').getAll()
+  await Promise.all([
+    tx.objectStore('sessions').delete(id),
+    ...reflections.filter(reflection => reflection.sessionId === id).map(reflection => tx.objectStore('reflections').delete(reflection.id)),
+    tx.done,
+  ])
+  window.dispatchEvent(new Event('practice-session-saved'))
+}

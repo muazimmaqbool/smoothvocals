@@ -24,11 +24,11 @@ export function DashboardPage() {
       <section className={styles.stats} aria-label="Today's practice summary">
         <article className={styles.stat}>
           <span className={styles.statIcon}><Clock3 size={20} aria-hidden="true" /></span>
-          <div><h2 className={styles.statLabel}>Today's practice</h2><p className={styles.statValue}><span>{loading ? '...' : practiceMinutes}</span> <span className={styles.statUnit}>minutes</span></p><p className={styles.statNote}>A little time for yourself goes a long way.</p></div>
+          <div><h2 className={styles.statLabel}>Today's practice</h2><p className={styles.statValue}><span>{loading ? '...' : error ? '—' : practiceMinutes}</span> <span className={styles.statUnit}>minutes</span></p><p className={styles.statNote}>A little time for yourself goes a long way.</p></div>
         </article>
         <article className={styles.stat}>
           <span className={styles.statIcon}><CheckCheck size={20} aria-hidden="true" /></span>
-          <div><h2 className={styles.statLabel}>Completed activities</h2><p className={styles.statValue}><span>{loading ? '...' : completedActivities}</span> <span className={styles.statUnit}>today</span></p><p className={styles.statNote}>{completedActivities ? 'Saved practice sessions, including reading.' : 'No completed sessions yet. Start where you are.'}</p></div>
+          <div><h2 className={styles.statLabel}>Completed activities</h2><p className={styles.statValue}><span>{loading ? '...' : error ? '—' : completedActivities}</span> <span className={styles.statUnit}>today</span></p><p className={styles.statNote}>{completedActivities ? 'Saved practice sessions, including reading.' : 'No completed sessions yet. Start where you are.'}</p></div>
         </article>
       </section>
 

@@ -1,87 +1,47 @@
 # SpeakSteady
 
-A frontend-only speech practice companion built with React, Vite, and JavaScript. This foundation provides navigation and placeholder pages for future speech exercises, reading practice, recordings, and progress tracking.
+A calm, frontend-only speech practice companion. Practice at your own pace with gentle exercises, reading, optional reflections, and private recordings. Exercises are practice activities, with no treatment or cure claims.
 
-## Setup
+## Run locally
 
-Use Node.js 22.12+ (or a supported newer version) and npm.
+Requires a current Node.js release supported by Vite 8 (Node 20.19+ or 22.12+).
 
 ```sh
 npm install
 npm run dev
-```
-
-## Checks and production preview
-
-```sh
 npm test
 npm run lint
 npm run build
 npm run preview
 ```
 
-The build produces `dist/`. Deploy this directory to static hosting with a fallback to `index.html` for React Router deep links.
+Open the localhost URL printed by Vite. Production hosting must serve `index.html` for application routes such as `/progress` and `/practice/breathing`.
 
-## Stack and structure
+This project uses JavaScript and JSX, React, Vite, React Router, CSS Modules with shared global styles, Lucide icons, Recharts, and IndexedDB via `idb`. TypeScript was removed by request; there is no type-check script. Shared data shapes are documented with JSDoc in `src/types/index.js`.
 
-- React, Vite, and JavaScript
-- Plain CSS Modules (`*.module.css`) beside their components; shared styles, resets, and light/dark theme variables in `src/styles/index.css`
-- React Router in `src/app/router.jsx`; shell in `src/components/layout/`
-- Lucide React icons; reusable components in `src/components/ui/`
-- Feature placeholders in `src/features/{dashboard,exercises,reading,recordings,progress}/`
-- Shared JSDoc model documentation in `src/types/index.js`; reserved `src/hooks/` and `src/data/` directories
-- Recharts installed for future progress charts
-- `idb` connection helper in `src/lib/db.js`
+## Features
 
-## Routes
+- Responsive desktop sidebar and mobile bottom navigation, keyboard focus styles, and persistent light/dark themes.
+- Dashboard with real local-day practice minutes and completed sessions. The suggested routine does not invent completed activity.
+- Searchable exercise library with breathing, mirror speaking, reading aloud, and tongue twister categories.
+- Guided practice with adjustable countdown, start/pause/resume/reset, and early completion. Active time derives from timestamps; pauses are excluded and interval drift does not accumulate.
+- Short, medium, and long reading passages, a locally preserved custom text draft, adjustable type and line spacing, distraction-free view, and active-time stopwatch. Pasted text is rendered as plain text.
+- Optional confidence and comfort ratings (1–5, explicitly self-reported) and a short reflection. Saves are atomic and retries do not duplicate sessions.
+- Microphone recording on explicit request, elapsed time, preview/playback, editable names, creation dates, and confirmed deletion. MIME types are detected at runtime. Microphone tracks and object URLs are cleaned up.
+- Progress with all-time minutes and session counts, seven local-calendar days of practice (including zero days), time by category, and history filters by category and inclusive date range. Charts have textual summaries and a daily data table with self-reported rating averages. Missing ratings are excluded. Confirmed session deletion also removes its reflection and updates totals.
 
-| Path | Page |
-| --- | --- |
-| `/` | Dashboard |
-| `/exercises` | Exercise Library |
-| `/practice/:exerciseId` | Guided Practice |
-| `/reading` | Reading Practice |
-| `/recordings` | Recordings |
-| `/progress` | Progress |
+History filters affect history only. Reading sessions contribute to Reading aloud; standalone recordings never contribute to practice totals. Unsaved practice is not counted. Leaving active or unsaved work prompts for confirmation.
 
-The dashboard and library share four suggested activities: breathing, mirror speaking, reading aloud, and tongue twisters. Suggested minutes never count as completed practice. Dashboard totals come from saved sessions completed today in the local time of this device. `/practice/breathing` opens guided countdown practice; unknown exercise IDs and unknown addresses show helpful fallback states.
+## Local data and limitations
 
-## Local storage foundation
+Sessions, reflections, recording metadata, and audio Blobs are saved in IndexedDB in this browser and origin. Audio is never stored in localStorage. The custom reading draft and theme preference use localStorage. No data or audio is uploaded; there are no accounts, backend, cloud sync, AI, transcription, automatic speech evaluation, or video features.
 
-`getDB()` lazily opens the versioned `speaksteady` IndexedDB database with stores for exercises, sessions, reflections, recording metadata, and audio Blobs. Audio is keyed by recording ID in the separate `audio` store, never stored in localStorage. The reading workflow saves completed sessions and optional reflections atomically. No sample sessions are seeded. Future callers should catch database errors and provide user feedback. Browser storage is device/origin specific and can be cleared; it is not a backup.
+Browser storage is not a backup. Clearing site data, private browsing, storage eviction, changing devices, or changing the hostname/port can remove or separate your data. Storage denial and quota failures show errors and allow retry. There is no export or recovery feature. Calendar grouping uses the device's current local timezone and session completion date; changing timezone can move sessions between days. Sub-minute practice remains in totals even when rounded for display.
 
-Progress charts are not implemented yet. There is no backend, login, AI integration, or external service. The app uses local system fonts and has no runtime service requests.
+Microphone access requires **localhost or HTTPS**, browser support for `getUserMedia` and `MediaRecorder`, and permission. A missing device, denied access, or unsupported browser produces a useful message. Audio format and playback support vary by browser. Sleeping devices and closing a tab can interrupt recording or discard unsaved work; microphone tracks stop on stop or navigation.
 
-The header theme button switches between light and dark mode across all pages. It starts with your system preference until you choose a theme, then remembers your choice in localStorage. The theme preference and custom reading draft use localStorage; session data and reflections use IndexedDB, and audio is reserved for IndexedDB.
+## Verification
 
-The responsive shell uses a desktop sidebar and mobile bottom navigation. Shared page headings, activity lists, link buttons, empty states, input styles, and theme tokens keep pages consistent. Keyboard users have a skip link and visible focus indicators. No separate type-check command is configured because this project uses JavaScript; lint and the production build validate the current source.
+`npm test` runs Node's built-in test runner for stopwatch/countdown timing, local-day session totals, exercise filtering, recording lifecycle/error cleanup, and progress aggregation. Progress tests cover zero days, unrounded time totals, reading categories, missing ratings, inclusive filters, deletion recalculation, local midnight, daylight-saving changes, and year boundaries.
 
-## Reading practice
-
-Choose an original short, medium, or long passage, or paste plain text. The custom draft is saved locally as you edit it and survives reloads and passage changes. Font size (16-36px) and line spacing are adjustable. Focus view hides the shell; exit with its button or Escape.
-
-The stopwatch uses a monotonic clock to sum active intervals rather than counting timer ticks. Start, pause, resume, and finish track active reading time only. Passage selection and custom editing stay locked until the session is saved or reset. Reset discards unsaved time/reflections after confirmation; navigating away warns about an unsaved session and pauses it. Refreshing cannot restore an unfinished session.
-
-Finish opens the shared `SessionReflectionForm`. Ratings and notes are optional and clearly self-reported. `savePracticeSession()` writes session metadata and reflection in one IndexedDB transaction with stable IDs, so retrying does not duplicate sessions. Storage errors leave the form available for retry. Custom passage contents remain in the draft and are not copied into session metadata.
-
-The dashboard sums real saved reading and exercise sessions completed today using the device's local calendar date. Each saved session counts as one completed activity; suggested routine items are never treated as completed. Minutes display to one decimal place. The progress charts remain a placeholder.
-
-`npm test` checks the stopwatch, countdown, catalog filters, and local-day session totals (including daylight-saving boundaries). No type-check script is configured for this JavaScript project. Browser verification covers built-in/custom text, safe text rendering, draft restoration, lock/reset, focus mode, pause/resume, atomic saves and retries, and dashboard totals.
-## Exercise library and guided practice
-
-The library contains eight gentle activities across breathing, mirror speaking, reading aloud, and tongue twisters. Filter by category and search by title; every card opens `/practice/:exerciseId`. Existing suggested routine URLs remain valid. Unknown IDs show a helpful fallback.
-
-Guided practice displays instructions and allows a duration of 1-3600 whole seconds before starting. Start, pause, resume, reset, and finish early are available. A monotonic timestamp-based countdown derives active time independently of UI refresh intervals. A late browser callback caps active time at the chosen duration and records the timer's actual deadline as completion time, including pauses. Finishing early saves actual active time. No session is automatically saved when the timer ends.
-
-Completed practice uses the shared reflection form and atomic IndexedDB save helper. Self-reported comfort/confidence ratings (1-5) and a reflection up to 1000 characters are optional. Stable session IDs and an in-flight submit guard prevent duplicate saves. Unsaved-session navigation and refresh guards help prevent accidental loss. Reset requires confirmation while there is unsaved practice.
-
-Dashboard totals combine actual saved reading and exercise sessions using the completion date in the user's local timezone. Each saved session counts once. Suggested durations and self-reported ratings never add practice time. TypeScript remains removed; there is no separate type-check command.
-## Voice recordings
-
-Open Recordings and choose Record to request microphone access. Recording requires localhost or HTTPS and a browser with `getUserMedia` and `MediaRecorder`. The app checks supported audio MIME types and falls back to the browser default instead of assuming WebM. Permission denial, missing/busy microphones, unsupported browsers, empty recordings, and storage/playback failures have visible guidance.
-
-Stop releases the microphone and prepares a preview. Save with a name of up to 120 characters; creation time is captured when recording starts. Saved recordings have native playback controls, duration, rename, and confirmed deletion. Audio Blobs and metadata are written/deleted together in IndexedDB transactions. Stable IDs and save guards protect against duplicate submissions; failed saves preserve the preview for retry.
-
-Recordings never write practice sessions, so they do not double-count dashboard time. Audio is never uploaded, transcribed, or analyzed. Recordings stay in this browser and can be lost if its storage is cleared. Unsaved previews do not survive reloads. Microphone tracks, timers, listeners, and playback object URLs are cleaned up on stop, discard, deletion, or unmount as appropriate. Pending permission requests that resolve after leaving/cancelling immediately release their tracks.
-
-Tests include MIME negotiation, recorder lifecycle, empty recordings, overlapping requests, cancelled/late permission requests, denied/missing microphones, and cleanup. Automated browser recording checks use Chrome's synthetic microphone; they do not verify a physical microphone, operating-system permission prompts, or real-world audio quality.
+Headless Chromium checks exercise and reading save flows, reflections, dashboard/progress totals, history filtering and deletion, reload persistence, themes, and mobile/desktop layouts. Recording checks use Chromium's synthetic microphone to test preview/playback, IndexedDB Blob persistence, rename/delete, and resource cleanup. Physical microphone hardware, operating-system permission prompts, audio quality, and cross-browser codec compatibility require manual testing on target devices.
