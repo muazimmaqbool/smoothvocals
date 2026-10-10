@@ -2,7 +2,7 @@
  * Shared data models for future features. Timestamps use ISO 8601 strings;
  * durations use seconds. These JSDoc definitions provide editor documentation.
  *
- * @typedef {'breathing' | 'pacing' | 'articulation' | 'reading'} ExerciseCategory
+ * @typedef {'breathing' | 'mirror-speaking' | 'reading-aloud' | 'tongue-twisters'} ExerciseCategory
  * @typedef {1 | 2 | 3 | 4 | 5} PracticeRating
  */
 
@@ -21,6 +21,9 @@
  * @property {string} id
  * @property {'exercise' | 'reading'} kind
  * @property {string} [exerciseId]
+ * @property {string} [exerciseTitle]
+ * @property {number} [plannedDurationSeconds]
+ * @property {'timer' | 'early'} [completionReason]
  * @property {string} startedAt
  * @property {string} [completedAt]
  * @property {number} durationSeconds

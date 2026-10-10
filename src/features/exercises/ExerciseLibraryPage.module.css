@@ -1,3 +1,20 @@
-.panel { composes: surface-card from global; margin-top: 2rem; padding: 1.5rem; }
-.title { composes: card-title from global; font-size: 1.1rem; }
-.note { composes: body-copy from global; margin-top: 0.5rem; margin-bottom: 0.5rem; font-size: 0.875rem; }
+.filters { composes: surface-card from global; display: grid; gap: 1rem; padding: 1.25rem; margin-top: 2rem; }
+.search { position: relative; }
+.search svg { position: absolute; top: 50%; left: 0.8rem; transform: translateY(-50%); color: var(--theme-muted); pointer-events: none; }
+.search input { padding-left: 2.4rem; }
+.resultCount { composes: muted-text from global; margin: 1.25rem 0; }
+.grid { display: grid; gap: 1rem; }
+.card { composes: surface-card from global; display: flex; flex-direction: column; padding: 1.5rem; }
+.card:hover { border-color: var(--theme-accent); }
+.cardTop { display: flex; align-items: center; justify-content: space-between; color: var(--theme-accent); }
+.icon { composes: icon-badge from global; }
+.category { composes: eyebrow from global; margin-top: 1.25rem; font-size: 0.65rem; }
+.card h2 { font-size: 1.1rem; font-weight: 600; margin-top: 0.5rem; }
+.description { composes: body-copy from global; font-size: 0.875rem; margin: 0.65rem 0 1.25rem; }
+.duration { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--theme-muted); margin-top: auto; }
+.empty { composes: surface-card from global; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 3rem 1.5rem; text-align: center; }
+.empty h2 { font-size: 1.2rem; }
+.empty p { max-width: 32rem; color: var(--theme-copy); }
+.note { composes: muted-text from global; margin-top: 1.5rem; line-height: 1.75; }
+@media (min-width: 640px) { .filters { grid-template-columns: 2fr 1fr; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

@@ -44,13 +44,13 @@ The build produces `dist/`. Deploy this directory to static hosting with a fallb
 | `/recordings` | Recordings |
 | `/progress` | Progress |
 
-The dashboard and library share four suggested activities: breathing, mirror speaking, reading aloud, and tongue twisters. Suggested minutes never count as completed practice. Dashboard totals come from saved sessions completed today in the local time of this device. `/practice/breathing` displays a guided practice preview; unknown exercise IDs and unknown addresses show helpful fallback states.
+The dashboard and library share four suggested activities: breathing, mirror speaking, reading aloud, and tongue twisters. Suggested minutes never count as completed practice. Dashboard totals come from saved sessions completed today in the local time of this device. `/practice/breathing` opens guided countdown practice; unknown exercise IDs and unknown addresses show helpful fallback states.
 
 ## Local storage foundation
 
 `getDB()` lazily opens the versioned `speaksteady` IndexedDB database with stores for exercises, sessions, reflections, recording metadata, and audio Blobs. Audio is keyed by recording ID in the separate `audio` store, never stored in localStorage. The reading workflow saves completed sessions and optional reflections atomically. No sample sessions are seeded. Future callers should catch database errors and provide user feedback. Browser storage is device/origin specific and can be cleared; it is not a backup.
 
-Guided exercise workflows, recording permissions, and charts are not implemented yet. There is no backend, login, AI integration, or external service. The app uses local system fonts and has no runtime service requests.
+Recording permissions and progress charts are not implemented yet. There is no backend, login, AI integration, or external service. The app uses local system fonts and has no runtime service requests.
 
 The header theme button switches between light and dark mode across all pages. It starts with your system preference until you choose a theme, then remembers your choice in localStorage. The theme preference and custom reading draft use localStorage; session data and reflections use IndexedDB, and audio is reserved for IndexedDB.
 
@@ -62,8 +62,17 @@ Choose an original short, medium, or long passage, or paste plain text. The cust
 
 The stopwatch uses a monotonic clock to sum active intervals rather than counting timer ticks. Start, pause, resume, and finish track active reading time only. Passage selection and custom editing stay locked until the session is saved or reset. Reset discards unsaved time/reflections after confirmation; navigating away warns about an unsaved session and pauses it. Refreshing cannot restore an unfinished session.
 
-Finish opens the shared `SessionReflectionForm`. Ratings and notes are optional. `savePracticeSession()` writes session metadata and reflection in one IndexedDB transaction with stable IDs, so retrying does not duplicate sessions. Storage errors leave the form available for retry. Custom passage contents remain in the draft and are not copied into session metadata.
+Finish opens the shared `SessionReflectionForm`. Ratings and notes are optional and clearly self-reported. `savePracticeSession()` writes session metadata and reflection in one IndexedDB transaction with stable IDs, so retrying does not duplicate sessions. Storage errors leave the form available for retry. Custom passage contents remain in the draft and are not copied into session metadata.
 
 The dashboard sums real saved reading and exercise sessions completed today using the device's local calendar date. Each saved session counts as one completed activity; suggested routine items are never treated as completed. Minutes display to one decimal place. The progress charts remain a placeholder.
 
-`npm test` checks stopwatch transitions and pause exclusion. No type-check script is configured for this JavaScript project. Browser verification covers built-in/custom text, safe text rendering, draft restoration, lock/reset, focus mode, pause/resume, atomic saves and retries, and dashboard totals.
+`npm test` checks the stopwatch, countdown, catalog filters, and local-day session totals (including daylight-saving boundaries). No type-check script is configured for this JavaScript project. Browser verification covers built-in/custom text, safe text rendering, draft restoration, lock/reset, focus mode, pause/resume, atomic saves and retries, and dashboard totals.
+## Exercise library and guided practice
+
+The library contains eight gentle activities across breathing, mirror speaking, reading aloud, and tongue twisters. Filter by category and search by title; every card opens `/practice/:exerciseId`. Existing suggested routine URLs remain valid. Unknown IDs show a helpful fallback.
+
+Guided practice displays instructions and allows a duration of 1-3600 whole seconds before starting. Start, pause, resume, reset, and finish early are available. A monotonic timestamp-based countdown derives active time independently of UI refresh intervals. A late browser callback caps active time at the chosen duration and records the timer's actual deadline as completion time, including pauses. Finishing early saves actual active time. No session is automatically saved when the timer ends.
+
+Completed practice uses the shared reflection form and atomic IndexedDB save helper. Self-reported comfort/confidence ratings (1-5) and a reflection up to 1000 characters are optional. Stable session IDs and an in-flight submit guard prevent duplicate saves. Unsaved-session navigation and refresh guards help prevent accidental loss. Reset requires confirmation while there is unsaved practice.
+
+Dashboard totals combine actual saved reading and exercise sessions using the completion date in the user's local timezone. Each saved session counts once. Suggested durations and self-reported ratings never add practice time. TypeScript remains removed; there is no separate type-check command.

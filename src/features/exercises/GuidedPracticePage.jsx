@@ -1,11 +1,89 @@
-import { useParams } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { useBlocker, useParams } from 'react-router-dom'
+import { Check, Pause, Play, RotateCcw } from 'lucide-react'
+import { PageHeading } from '../../components/ui/PageHeading'
 import { PlaceholderPage } from '../../components/ui/PlaceholderPage'
-import { suggestedRoutine } from '../../data/routine'
+import { Button } from '../../components/ui/Button'
+import { ButtonLink } from '../../components/ui/ButtonLink'
+import { SessionReflectionForm } from '../../components/ui/SessionReflectionForm'
+import { exerciseCategories, exercises } from '../../data/exercises'
+import { useCountdown } from '../../hooks/useCountdown'
+import { formatElapsed } from '../../lib/stopwatch'
+import styles from './GuidedPracticePage.module.css'
 
 export function GuidedPracticePage() {
   const { exerciseId } = useParams()
-  const activity = suggestedRoutine.find((item) => item.id === exerciseId)
+  const exercise = exercises.find((item) => item.id === exerciseId)
+  if (!exercise) return <PlaceholderPage title="Guided Practice" description="Find a comfortable activity in the exercise library." emptyTitle="Exercise not found" message="This exercise is not in the library. Choose an available activity to begin." actionLabel="Back to exercise library" />
+  return <PracticeSession key={exercise.id} exercise={exercise} />
+}
+
+function PracticeSession({ exercise }) {
+  const [duration, setDuration] = useState(String(exercise.estimatedDurationSeconds))
+  const [sessionId, setSessionId] = useState(() => crypto.randomUUID())
+  const [saved, setSaved] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const clock = useCountdown(exercise.estimatedDurationSeconds)
+  const { pause } = clock
+  const locked = clock.status !== 'idle' && !saved
+  const validDuration = Number.isInteger(Number(duration)) && Number(duration) >= 1 && Number(duration) <= 3600
+  const reflectionRef = useRef(null)
+  const warningRef = useRef(null)
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => locked && currentLocation.pathname !== nextLocation.pathname)
+  const session = clock.status === 'finished' ? { id: sessionId, kind: 'exercise', exerciseId: exercise.id, exerciseTitle: exercise.title, startedAt: clock.startedAt, completedAt: clock.completedAt, durationSeconds: clock.elapsedMs / 1000, plannedDurationSeconds: clock.durationSeconds, completionReason: clock.completionReason } : null
+
+  useEffect(() => {
+    if (clock.status === 'finished') reflectionRef.current?.focus()
+  }, [clock.status])
+
+  useEffect(() => {
+    if (blocker.state === 'blocked') { pause(); warningRef.current?.focus() }
+  }, [blocker.state, pause])
+
+  useEffect(() => {
+    if (!locked) return
+    function warn(event) { event.preventDefault(); event.returnValue = '' }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [locked])
+
+  function reset() {
+    if (saving) return
+    if (locked && !window.confirm('Reset this practice session? Unsaved time and reflections will be discarded.')) return
+    clock.reset()
+    setSessionId(crypto.randomUUID())
+    setSaved(false)
+  }
+
+  const remaining = clock.status === 'idle' ? (validDuration ? Number(duration) * 1000 : 0) : clock.remainingMs
+  const remainingDisplay = formatElapsed(Math.ceil(remaining / 1000) * 1000)
+
   return (
-    <PlaceholderPage title="Guided Practice" description={activity ? activity.description : 'Find an activity in the exercise library to explore a suggested practice.'} emptyTitle={activity ? `${activity.title}, at your own pace` : 'Exercise not found'} message={activity ? 'This suggested activity is ready to explore, but guided practice tools are still being built. No session has started and no practice time has been recorded.' : 'This exercise is not in the suggested routine. Head to the library to choose an available activity.'} actionLabel="Back to exercise library" />
+    <div className={styles.page}>
+      <PageHeading eyebrow={exerciseCategories.find((item) => item.id === exercise.category).label} title={exercise.title} description={exercise.description} />
+      <ButtonLink to="/exercises" variant="secondary">Back to exercise library</ButtonLink>
+      <div className={styles.columns}>
+        <section className={styles.instructions} aria-labelledby="instructions-title"><h2 id="instructions-title">A gentle guide</h2><ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol><p className={styles.note}>Practice in a way that feels comfortable. You can pause, finish early, or take a break at any time.</p>{exercise.category === 'reading-aloud' && <ButtonLink to="/reading" variant="secondary">Explore more reading passages</ButtonLink>}</section>
+        <section className={styles.timerPanel} aria-labelledby="timer-title">
+          <h2 id="timer-title">Your practice time</h2>
+          <label htmlFor="practice-duration">Duration (seconds)</label>
+          <input id="practice-duration" type="number" inputMode="numeric" min="1" max="3600" step="1" value={duration} disabled={clock.status !== 'idle'} aria-describedby="duration-help" aria-invalid={!validDuration} onChange={(event) => setDuration(event.target.value)} />
+          <p id="duration-help" className={styles.note}>{validDuration ? `Suggested: ${exercise.estimatedDurationSeconds / 60} minutes. Adjust before starting (1-3600 seconds).` : 'Choose a whole number from 1 to 3600 seconds before starting.'}</p>
+          <span className={styles.timeLabel}>Time remaining</span><span role="timer" aria-label={`Time remaining ${remainingDisplay}`} className={styles.time}>{remainingDisplay}</span>
+          <p className={styles.activeTime}>Active practice: {formatElapsed(clock.elapsedMs)}</p>
+          <div className={styles.controls}>
+            {clock.status === 'idle' && <Button disabled={!validDuration} onClick={() => clock.start(Number(duration))}><Play size={17} aria-hidden="true" />Start practice</Button>}
+            {clock.status === 'running' && <Button onClick={clock.pause}><Pause size={17} aria-hidden="true" />Pause</Button>}
+            {clock.status === 'paused' && <Button onClick={clock.resume}><Play size={17} aria-hidden="true" />Resume</Button>}
+            {(clock.status === 'running' || clock.status === 'paused') && <Button disabled={clock.elapsedMs <= 0} variant="secondary" onClick={clock.finish}>Finish early</Button>}
+            {clock.status !== 'idle' && <Button disabled={saving} variant="secondary" onClick={reset}><RotateCcw size={17} aria-hidden="true" />{saved ? 'Practice again' : 'Reset'}</Button>}
+          </div>
+          <p className={styles.status} role="status">{saved ? 'Session saved in this browser.' : clock.status === 'finished' ? clock.completionReason === 'timer' ? 'Your timer has ended. Save your practice below when you are ready.' : 'Practice finished early. Only your active practice time will be saved.' : clock.status === 'paused' ? 'Paused. This time does not count toward your practice.' : clock.status === 'running' ? 'Practice at your own pace. Pauses do not count.' : 'Ready when you are. Starting the timer does not save a session.'}</p>
+        </section>
+      </div>
+      {session && !saved && <section ref={reflectionRef} tabIndex={-1} className={styles.reflection}><p className={styles.completionSummary}>Active practice to save: {(session.durationSeconds / 60).toLocaleString(undefined, { maximumFractionDigits: 2 })} minutes ({session.completionReason === 'timer' ? 'timer completed' : 'finished early'}).</p><SessionReflectionForm key={session.id} session={session} onSaved={() => setSaved(true)} onSavingChange={setSaving} /></section>}
+      {saved && <section className={styles.success} role="status"><Check size={24} aria-hidden="true" /><div><h2>Practice session saved</h2><p>Your active practice time is included in today's dashboard totals.</p><ButtonLink to="/">View dashboard</ButtonLink></div></section>}
+      {blocker.state === 'blocked' && <div ref={warningRef} tabIndex={-1} role="alertdialog" aria-modal="false" aria-labelledby="leave-practice-title" className={styles.warning}><h2 id="leave-practice-title">Leave this unsaved session?</h2><p>Practice is paused or finished. Leaving discards the unsaved time and reflection.</p><div className={styles.controls}><Button disabled={saving} onClick={() => blocker.reset()}>Stay here</Button><Button disabled={saving} variant="secondary" onClick={() => blocker.proceed()}>Leave without saving</Button></div></div>}
+    </div>
   )
 }
