@@ -1,3 +1,4 @@
+import { useTodaySummary } from '../../hooks/useTodaySummary'
 import { ArrowRight, ArrowUpRight, BookOpen, CheckCheck, Clock3, Leaf, Mic, ShieldCheck, Waves } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHeading } from '../../components/ui/PageHeading'
@@ -6,9 +7,8 @@ import { ActivityList } from '../../components/ui/ActivityList'
 import styles from './DashboardPage.module.css'
 
 export function DashboardPage() {
-  // No session workflow exists yet. Never substitute suggested minutes for real activity.
-  const practiceMinutes = 0
-  const completedActivities = 0
+  const { durationSeconds, completedActivities, loading, error } = useTodaySummary()
+  const practiceMinutes = (durationSeconds / 60).toLocaleString(undefined, { maximumFractionDigits: 1 })
 
   return (
     <div className={styles.dashboard}>
@@ -20,14 +20,15 @@ export function DashboardPage() {
         <div className={styles.welcomeArt} aria-hidden="true"><span className={styles.artCircle}><Waves size={64} strokeWidth={1.2} /></span><span className={styles.artCaption}>Small steps, steady growth.</span></div>
       </section>
 
+      {error && <p role="alert">{error}</p>}
       <section className={styles.stats} aria-label="Today's practice summary">
         <article className={styles.stat}>
           <span className={styles.statIcon}><Clock3 size={20} aria-hidden="true" /></span>
-          <div><h2 className={styles.statLabel}>Today's practice</h2><p className={styles.statValue}><span>{practiceMinutes}</span> <span className={styles.statUnit}>minutes</span></p><p className={styles.statNote}>A little time for yourself goes a long way.</p></div>
+          <div><h2 className={styles.statLabel}>Today's practice</h2><p className={styles.statValue}><span>{loading ? '...' : practiceMinutes}</span> <span className={styles.statUnit}>minutes</span></p><p className={styles.statNote}>A little time for yourself goes a long way.</p></div>
         </article>
         <article className={styles.stat}>
           <span className={styles.statIcon}><CheckCheck size={20} aria-hidden="true" /></span>
-          <div><h2 className={styles.statLabel}>Completed activities</h2><p className={styles.statValue}><span>{completedActivities}</span> <span className={styles.statUnit}>of 4 today</span></p><p className={styles.statNote}>No completed sessions yet. Start where you are.</p></div>
+          <div><h2 className={styles.statLabel}>Completed activities</h2><p className={styles.statValue}><span>{loading ? '...' : completedActivities}</span> <span className={styles.statUnit}>today</span></p><p className={styles.statNote}>{completedActivities ? 'Saved practice sessions, including reading.' : 'No completed sessions yet. Start where you are.'}</p></div>
         </article>
       </section>
 
@@ -36,7 +37,7 @@ export function DashboardPage() {
           <div className={styles.sectionHeader}><div><p className={styles.eyebrow}>A gentle place to begin</p><h2 id="routine-title" className={styles.sectionTitle}>Your daily routine</h2></div><span className={styles.tag}>Suggested</span></div>
           <p className={styles.routineDescription}>Four small activities. About 11 minutes, with room to pause.</p>
           <ActivityList />
-          <p className={styles.routineNote}>Suggested times are a guide, not a goal. These activities have not been completed.</p>
+          <p className={styles.routineNote}>Suggested times are a guide, not a goal. Suggestions do not count toward your saved practice totals.</p>
         </section>
         <div className={styles.sideColumn}>
           <section aria-labelledby="quick-links-title">
@@ -54,7 +55,7 @@ export function DashboardPage() {
         </div>
       </div>
 
-      <aside className={styles.storageNote}><ShieldCheck size={22} aria-hidden="true" /><div><h2>Your practice stays with you</h2><p>Practice data is stored in this browser on this device, with no account or cloud sync. Clearing browser data can remove it. Nothing has been saved yet.</p></div></aside>
+      <aside className={styles.storageNote}><ShieldCheck size={22} aria-hidden="true" /><div><h2>Your practice stays with you</h2><p>Practice data is stored in this browser on this device, with no account or cloud sync. Clearing browser data can remove it. Only saved sessions contribute to your totals.</p></div></aside>
     </div>
   )
 }

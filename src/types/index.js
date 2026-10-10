@@ -24,6 +24,9 @@
  * @property {string} startedAt
  * @property {string} [completedAt]
  * @property {number} durationSeconds
+ * @property {string} [passageId]
+ * @property {string} [passageTitle]
+ * @property {'built-in' | 'custom'} [textSource]
  */
 
 /**

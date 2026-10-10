@@ -34,3 +34,11 @@
   .mobileBrand, .bottomNavigation { display: none; }
 }
 @media (max-width: 379px) { .brand { font-size: 1rem; gap: 0.5rem; } .header { padding-inline: 1rem; } }
+
+:global(html[data-reading-focus="true"]) .sidebar,
+:global(html[data-reading-focus="true"]) .header,
+:global(html[data-reading-focus="true"]) .bottomNavigation,
+:global(html[data-reading-focus="true"]) .footer { display: none; }
+:global(html[data-reading-focus="true"]) .shell { display: block; }
+:global(html[data-reading-focus="true"]) .content { padding-bottom: 0; }
+:global(html[data-reading-focus="true"]) .main { max-width: 64rem; }

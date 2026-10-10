@@ -1,6 +1,123 @@
-import { BookOpen } from 'lucide-react'
-import { PlaceholderPage } from '../../components/ui/PlaceholderPage'
+import { useEffect, useRef, useState } from 'react'
+import { useBlocker } from 'react-router-dom'
+import { Check, Maximize2, Minimize2, Pause, Play, RotateCcw } from 'lucide-react'
+import { PageHeading } from '../../components/ui/PageHeading'
+import { Button } from '../../components/ui/Button'
+import { ButtonLink } from '../../components/ui/ButtonLink'
+import { SessionReflectionForm } from '../../components/ui/SessionReflectionForm'
+import { passages } from '../../data/passages'
+import { useStopwatch } from '../../hooks/useStopwatch'
+import { formatElapsed } from '../../lib/stopwatch'
+import styles from './ReadingPage.module.css'
+
+const DRAFT_KEY = 'speaksteady-reading-draft'
+function loadDraft() {
+  try { return localStorage.getItem(DRAFT_KEY) ?? '' } catch { return '' }
+}
 
 export function ReadingPage() {
-  return <PlaceholderPage title="Reading Practice" description="Slow down, take a breath, and find a comfortable rhythm with a passage of text." icon={BookOpen} emptyTitle="Your next chapter starts here" message="Reading passages and practice tools are on their way. For now, explore the suggested routine and see where reading aloud could fit into your day." />
+  const [customText, setCustomText] = useState(loadDraft)
+  const [selection, setSelection] = useState(passages[0].id)
+  const [fontSize, setFontSize] = useState(22)
+  const [lineSpacing, setLineSpacing] = useState('1.8')
+  const [focused, setFocused] = useState(false)
+  const [draftError, setDraftError] = useState('')
+  const [session, setSession] = useState(null)
+  const [saved, setSaved] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const readingRef = useRef(null)
+  const reflectionRef = useRef(null)
+  const warningRef = useRef(null)
+  const clock = useStopwatch()
+  const { pause } = clock
+  const passage = passages.find((item) => item.id === selection)
+  const text = selection === 'custom' ? customText : passage.text
+  const title = selection === 'custom' ? 'Your own text' : passage.title
+  const locked = clock.status !== 'idle' && !saved
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => locked && currentLocation.pathname !== nextLocation.pathname)
+
+  function updateDraft(value) {
+    setCustomText(value)
+    try { localStorage.setItem(DRAFT_KEY, value); setDraftError('') } catch { setDraftError('Your draft could not be saved in this browser. Keep a copy before leaving this page.') }
+    if (saved) reset()
+  }
+
+  useEffect(() => {
+    if (focused) document.documentElement.dataset.readingFocus = 'true'
+    else delete document.documentElement.dataset.readingFocus
+    return () => { delete document.documentElement.dataset.readingFocus }
+  }, [focused])
+
+  useEffect(() => {
+    if (focused) readingRef.current?.focus()
+    function handleKey(event) { if (event.key === 'Escape') setFocused(false) }
+    window.addEventListener('keydown', handleKey)
+    return () => window.removeEventListener('keydown', handleKey)
+  }, [focused])
+
+  useEffect(() => {
+    if (!locked) return
+    function warn(event) { event.preventDefault(); event.returnValue = '' }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [locked])
+
+  useEffect(() => {
+    if (blocker.state === 'blocked') { pause(); warningRef.current?.focus() }
+  }, [blocker.state, pause])
+
+  function reset() {
+    if (saving) return
+    if (locked && !window.confirm('Reset this reading session? Unsaved time and reflections will be discarded. Your custom text draft will stay.')) return
+    clock.reset()
+    setSession(null)
+    setSaved(false)
+  }
+
+  function finish() {
+    const result = clock.finish()
+    setSession({ id: crypto.randomUUID(), kind: 'reading', startedAt: result.startedAt, completedAt: new Date().toISOString(), durationSeconds: result.elapsedMs / 1000, passageId: selection === 'custom' ? undefined : selection, passageTitle: title, textSource: selection === 'custom' ? 'custom' : 'built-in' })
+    setFocused(false)
+    window.setTimeout(() => reflectionRef.current?.focus(), 0)
+  }
+
+  return (
+    <div className={styles.page}>
+      {!focused && <PageHeading title="Reading Practice" description="Choose a passage or bring your own words. Read at your own pace, and pause whenever you need to." />}
+      {!focused && <section className={styles.setup} aria-labelledby="passage-heading">
+        <h2 id="passage-heading">Choose your text</h2>
+        <div className={styles.passageOptions}>
+          {passages.map((item) => <button key={item.id} type="button" className={[styles.passageOption, selection === item.id && styles.selected].filter(Boolean).join(' ')} aria-pressed={selection === item.id} disabled={locked} onClick={() => { setSelection(item.id); if (saved) reset() }}><span>{item.length}</span><strong>{item.title}</strong><small>{item.text.split(/\s+/).length} words</small></button>)}
+          <button type="button" className={[styles.passageOption, selection === 'custom' && styles.selected].filter(Boolean).join(' ')} aria-pressed={selection === 'custom'} disabled={locked} onClick={() => { setSelection('custom'); if (saved) reset() }}><span>Custom</span><strong>Your own text</strong><small>Paste or type a draft</small></button>
+        </div>
+        {selection === 'custom' && <div className={styles.custom}><label htmlFor="custom-text">Your text</label><textarea id="custom-text" value={customText} onChange={(event) => { updateDraft(event.target.value) }} disabled={locked} rows={7} placeholder="Paste or type anything you would like to read aloud..." /><p className={styles.help}>Your draft stays in this browser, even if you choose a built-in passage.</p></div>}
+        {locked && <p className={styles.help}>Passage selection is locked. Finish and save, or reset this session to change it.</p>}
+        {draftError && <p role="alert">{draftError}</p>}
+      </section>}
+
+      <section className={styles.reader} aria-label="Reading view">
+        <div className={styles.readerHeader}><h2>{title}</h2><Button variant="secondary" onClick={() => setFocused(!focused)}>{focused ? <Minimize2 size={17} aria-hidden="true" /> : <Maximize2 size={17} aria-hidden="true" />}{focused ? 'Exit focus view' : 'Focus view'}</Button></div>
+        <div className={styles.settings}>
+          <div><label htmlFor="font-size">Font size: {fontSize}px</label><input id="font-size" type="range" min="16" max="36" value={fontSize} onChange={(event) => setFontSize(Number(event.target.value))} /></div>
+          <div><label htmlFor="line-spacing">Line spacing</label><select id="line-spacing" value={lineSpacing} onChange={(event) => setLineSpacing(event.target.value)}><option value="1.5">Comfortable</option><option value="1.8">Relaxed</option><option value="2.2">Extra spacious</option></select></div>
+        </div>
+        <div ref={readingRef} tabIndex={-1} className={styles.passage} style={{ fontSize: `${fontSize}px`, lineHeight: lineSpacing }}>{text.trim() ? text : 'Add some text above to begin your reading practice.'}</div>
+        <div className={styles.stopwatch}>
+          <div><span className={styles.timeLabel}>Active reading time</span><span className={styles.time} role="timer" aria-label={`Active reading time ${formatElapsed(clock.elapsedMs)}`}>{formatElapsed(clock.elapsedMs)}</span></div>
+          <div className={styles.controls}>
+            {clock.status === 'idle' && <Button disabled={!text.trim()} onClick={clock.start}><Play size={17} aria-hidden="true" />Start reading</Button>}
+            {clock.status === 'running' && <Button onClick={clock.pause}><Pause size={17} aria-hidden="true" />Pause</Button>}
+            {clock.status === 'paused' && <Button onClick={clock.resume}><Play size={17} aria-hidden="true" />Resume</Button>}
+            {(clock.status === 'running' || clock.status === 'paused') && <Button variant="secondary" disabled={clock.elapsedMs <= 0} onClick={finish}>Finish reading</Button>}
+            {clock.status !== 'idle' && <Button variant="secondary" disabled={saving} onClick={reset}><RotateCcw size={17} aria-hidden="true" />{saved ? 'Read again' : 'Reset'}</Button>}
+          </div>
+        </div>
+        <p className={styles.help} role="status">{saved ? 'Session saved in this browser.' : clock.status === 'running' ? 'Reading in progress. Pause to take a break; paused time will not count.' : clock.status === 'paused' ? 'Paused. Take your time; the stopwatch is stopped.' : clock.status === 'finished' ? 'Reading finished. Save your session below.' : 'Ready when you are. Only active reading time counts.'}</p>
+      </section>
+
+      {session && !saved && <section ref={reflectionRef} tabIndex={-1} className={styles.reflection}><SessionReflectionForm key={session.id} session={session} onSaved={() => setSaved(true)} onSavingChange={setSaving} submitLabel="Save reading session" /></section>}
+      {saved && <section className={styles.success} role="status"><Check size={24} aria-hidden="true" /><div><h2>Reading session saved</h2><p className={styles.successDescription}>Your active reading time and reflection are included in today's dashboard totals.</p><ButtonLink to="/">View dashboard</ButtonLink></div></section>}
+      {blocker.state === 'blocked' && <div ref={warningRef} tabIndex={-1} className={styles.navigationWarning} role="alertdialog" aria-modal="false" aria-labelledby="leave-title"><h2 id="leave-title">Leave this unsaved session?</h2><p className={styles.warningDescription}>Your stopwatch is paused. Leaving discards this session's time and reflection; your custom text draft stays.</p><div className={styles.controls}><Button disabled={saving} onClick={() => blocker.reset()}>Stay here</Button><Button variant="secondary" disabled={saving} onClick={() => blocker.proceed()}>Leave without saving</Button></div></div>}
+    </div>
+  )
 }

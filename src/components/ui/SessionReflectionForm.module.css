@@ -1,0 +1,8 @@
+.form { display: grid; gap: 1rem; }
+.form h2 { font-size: 1.2rem; }
+.intro { composes: body-copy from global; font-size: 0.9rem; }
+.fields { margin: 0; padding: 0; border: 0; min-width: 0; }
+.legend { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.ratings { display: grid; gap: 1rem; margin-bottom: 1.25rem; }
+.error { color: var(--theme-heading); border-left: 3px solid var(--theme-accent); padding-left: 1rem; }
+@media (min-width: 640px) { .ratings { grid-template-columns: 1fr 1fr; } }

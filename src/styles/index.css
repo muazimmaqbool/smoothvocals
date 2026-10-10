@@ -97,3 +97,6 @@ select:focus-visible {
 input, textarea, select { width: 100%; min-height: 44px; padding: 0.7rem 0.85rem; border: 1px solid var(--theme-line); border-radius: 0.65rem; background: var(--theme-surface); color: var(--theme-heading); }
 input::placeholder, textarea::placeholder { color: var(--theme-muted); opacity: 1; }
 label { display: block; margin-bottom: 0.4rem; font-size: 0.85rem; font-weight: 500; color: var(--theme-copy); }
+
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+textarea { resize: vertical; }
