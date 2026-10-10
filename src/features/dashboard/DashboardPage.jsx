@@ -1,24 +1,60 @@
-import styles from './DashboardPage.module.css'
-import { ArrowUpRight, BookOpen, Library } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, CheckCheck, Clock3, Leaf, Mic, ShieldCheck, Waves } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { PlaceholderPage } from '../../components/ui/PlaceholderPage'
+import { PageHeading } from '../../components/ui/PageHeading'
+import { ButtonLink } from '../../components/ui/ButtonLink'
+import { ActivityList } from '../../components/ui/ActivityList'
+import styles from './DashboardPage.module.css'
 
 export function DashboardPage() {
+  // No session workflow exists yet. Never substitute suggested minutes for real activity.
+  const practiceMinutes = 0
+  const completedActivities = 0
+
   return (
-    <>
-      <PlaceholderPage title="Dashboard" description="Welcome to SpeakSteady. Build a practice routine that feels right for you." message="Your practice overview will live here. There are no sessions or progress stats to show yet." />
-      <div className={styles.cards}>
-        {[
-          { to: '/exercises', title: 'Exercise Library', description: 'A home for guided speech exercises.', icon: Library },
-          { to: '/reading', title: 'Reading Practice', description: 'A space to practice reading aloud.', icon: BookOpen },
-        ].map(({ to, title, description, icon: Icon }) => (
-          <Link key={to} to={to} className={styles.card}>
-            <div className={styles.icons}><Icon size={22} aria-hidden="true" /><ArrowUpRight size={20} aria-hidden="true" /></div>
-            <h2 className={styles.title}>{title}</h2>
-            <p className={styles.description}>{description}</p>
-          </Link>
-        ))}
+    <div className={styles.dashboard}>
+      <section className={styles.welcome}>
+        <PageHeading eyebrow="A fresh start, at your own pace" title="Hello, let's find your rhythm." description="A few quiet moments for your voice. Today's suggested practice brings together gentle breathing, speaking, and reading aloud.">
+          <ButtonLink to="/exercises">Explore exercises <ArrowRight size={17} aria-hidden="true" /></ButtonLink>
+          <ButtonLink to="/reading" variant="secondary">Try reading aloud</ButtonLink>
+        </PageHeading>
+        <div className={styles.welcomeArt} aria-hidden="true"><span className={styles.artCircle}><Waves size={64} strokeWidth={1.2} /></span><span className={styles.artCaption}>Small steps, steady growth.</span></div>
+      </section>
+
+      <section className={styles.stats} aria-label="Today's practice summary">
+        <article className={styles.stat}>
+          <span className={styles.statIcon}><Clock3 size={20} aria-hidden="true" /></span>
+          <div><h2 className={styles.statLabel}>Today's practice</h2><p className={styles.statValue}><span>{practiceMinutes}</span> <span className={styles.statUnit}>minutes</span></p><p className={styles.statNote}>A little time for yourself goes a long way.</p></div>
+        </article>
+        <article className={styles.stat}>
+          <span className={styles.statIcon}><CheckCheck size={20} aria-hidden="true" /></span>
+          <div><h2 className={styles.statLabel}>Completed activities</h2><p className={styles.statValue}><span>{completedActivities}</span> <span className={styles.statUnit}>of 4 today</span></p><p className={styles.statNote}>No completed sessions yet. Start where you are.</p></div>
+        </article>
+      </section>
+
+      <div className={styles.columns}>
+        <section className={styles.routine} aria-labelledby="routine-title">
+          <div className={styles.sectionHeader}><div><p className={styles.eyebrow}>A gentle place to begin</p><h2 id="routine-title" className={styles.sectionTitle}>Your daily routine</h2></div><span className={styles.tag}>Suggested</span></div>
+          <p className={styles.routineDescription}>Four small activities. About 11 minutes, with room to pause.</p>
+          <ActivityList />
+          <p className={styles.routineNote}>Suggested times are a guide, not a goal. These activities have not been completed.</p>
+        </section>
+        <div className={styles.sideColumn}>
+          <section aria-labelledby="quick-links-title">
+            <h2 id="quick-links-title" className={styles.quickHeading}>Make it your own</h2>
+            <div className={styles.quickLinks}>
+              {[
+                { to: '/reading', title: 'Reading practice', description: 'Find a comfortable rhythm, one passage at a time.', icon: BookOpen },
+                { to: '/recordings', title: 'Your recordings', description: 'A place to listen back and notice the small steps.', icon: Mic },
+              ].map(({ to, title, description, icon: Icon }) => (
+                <Link to={to} key={to} className={styles.quickLink}><div className={styles.quickIcons}><Icon size={22} aria-hidden="true" /><ArrowUpRight size={18} aria-hidden="true" /></div><h3 className={styles.quickTitle}>{title}</h3><p className={styles.quickDescription}>{description}</p></Link>
+              ))}
+            </div>
+          </section>
+          <aside className={styles.encouragement}><Leaf size={21} aria-hidden="true" /><p>You don't have to be perfect.<br />Just give your voice a little space.</p></aside>
+        </div>
       </div>
-    </>
+
+      <aside className={styles.storageNote}><ShieldCheck size={22} aria-hidden="true" /><div><h2>Your practice stays with you</h2><p>Practice data is stored in this browser on this device, with no account or cloud sync. Clearing browser data can remove it. Nothing has been saved yet.</p></div></aside>
+    </div>
   )
 }

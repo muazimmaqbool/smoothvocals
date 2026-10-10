@@ -43,7 +43,7 @@ The build produces `dist/`. Deploy this directory to static hosting with a fallb
 | `/recordings` | Recordings |
 | `/progress` | Progress |
 
-For example, `/practice/example` displays the guided practice placeholder and its exercise reference. Unknown addresses show a fallback page.
+The dashboard and library share four suggested activities: breathing, mirror speaking, reading aloud, and tongue twisters. Suggested minutes never count as completed practice. Dashboard totals stay at zero until session tracking is implemented. `/practice/breathing` displays a guided practice preview; unknown exercise IDs and unknown addresses show helpful fallback states.
 
 ## Local storage foundation
 
@@ -52,3 +52,5 @@ For example, `/practice/example` displays the guided practice placeholder and it
 Feature workflows, recording permissions, charts, and persistence UI are intentionally not implemented yet. There is no backend, login, AI integration, or external service. The app uses local system fonts and has no runtime service requests.
 
 The header theme button switches between light and dark mode across all pages. It starts with your system preference until you choose a theme, then remembers your choice in localStorage. Only the theme preference uses localStorage; audio remains in IndexedDB.
+
+The responsive shell uses a desktop sidebar and mobile bottom navigation. Shared page headings, activity lists, link buttons, empty states, input styles, and theme tokens keep pages consistent. Keyboard users have a skip link and visible focus indicators. No separate type-check command is configured because this project uses JavaScript; lint and the production build validate the current source.

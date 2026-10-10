@@ -1,98 +1,73 @@
+import { BookOpen, ChartNoAxesCombined, LayoutDashboard, Library, Mic, ShieldCheck, Waves } from 'lucide-react'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { ThemeToggle } from '../ui/ThemeToggle'
 import styles from './AppShell.module.css'
-import {
-  BookOpen,
-  ChartNoAxesCombined,
-  LayoutDashboard,
-  Library,
-  Mic,
-  Waves,
-} from "lucide-react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { useEffect, useRef } from "react";
-import { ThemeToggle } from "../ui/ThemeToggle";
 
 const navigation = [
-  { to: "/", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/exercises", label: "Exercise Library", icon: Library },
-  { to: "/reading", label: "Reading Practice", icon: BookOpen },
-  { to: "/recordings", label: "Recordings", icon: Mic },
-  { to: "/progress", label: "Progress", icon: ChartNoAxesCombined },
-];
+  { to: '/', label: 'Dashboard', shortLabel: 'Home', icon: LayoutDashboard },
+  { to: '/exercises', label: 'Exercise Library', shortLabel: 'Exercises', icon: Library },
+  { to: '/reading', label: 'Reading Practice', shortLabel: 'Reading', icon: BookOpen },
+  { to: '/recordings', label: 'Recordings', shortLabel: 'Recordings', icon: Mic },
+  { to: '/progress', label: 'Progress', shortLabel: 'Progress', icon: ChartNoAxesCombined },
+]
+
+function NavigationLinks({ mobile = false }) {
+  return navigation.map(({ to, label, shortLabel, icon: Icon }) => (
+    <NavLink key={to} to={to} end={to === '/'} aria-label={label} className={({ isActive }) => [styles.navLink, mobile && styles.mobileLink, isActive && styles.active].filter(Boolean).join(' ')}>
+      <Icon size={20} aria-hidden="true" />
+      <span>{mobile ? shortLabel : label}</span>
+    </NavLink>
+  ))
+}
+
+function Brand() {
+  return (
+    <NavLink to="/" className={styles.brand} aria-label="SpeakSteady home">
+      <span className={styles.brandIcon}><Waves size={23} aria-hidden="true" /></span>
+      <span>SpeakSteady<span className={styles.brandSubtitle}>Find your own rhythm</span></span>
+    </NavLink>
+  )
+}
 
 export function AppShell() {
-  const { pathname } = useLocation();
-  const mainRef = useRef(null);
+  const { pathname } = useLocation()
+  const mainRef = useRef(null)
+  const pageTitle = pathname.startsWith('/practice/') ? 'Guided Practice' : navigation.find((item) => item.to === pathname)?.label ?? 'Page not found'
 
   useEffect(() => {
-    mainRef.current?.focus();
-    document.title = `${pathname.startsWith("/practice/") ? "Guided Practice" : (navigation.find((item) => item.to === pathname)?.label ?? "Page not found")} | SpeakSteady`;
-  }, [pathname]);
+    mainRef.current?.focus()
+    window.scrollTo(0, 0)
+    document.title = `${pageTitle} | SpeakSteady`
+  }, [pathname, pageTitle])
 
   return (
     <div className={styles.shell}>
-      <a
-        className={styles.skipLink}
-        href="#main-content"
-      >
-        Skip to content
-      </a>
+      <a className={styles.skipLink} href="#main-content">Skip to content</a>
       <aside className={styles.sidebar}>
-        <NavLink
-          to="/"
-          className={styles.brand}
-          aria-label="SpeakSteady home"
-        >
-          <span className={styles.brandIcon}>
-            <Waves aria-hidden="true" size={24} />
-          </span>
-          SpeakSteady
-        </NavLink>
-        <p className={styles.tagline}>
-          A little practice. Your own pace.
-        </p>
-        <nav
-          aria-label="Main navigation"
-          className={styles.navigation}
-        >
-          {navigation.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === "/"}
-              className={({ isActive }) => [styles.navLink, isActive && styles.active].filter(Boolean).join(" ")}
-            >
-              <Icon size={19} aria-hidden="true" />
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-        <p className={styles.sidebarNote}>
-          Your space to build confidence,
-          <br />
-          one session at a time.
-        </p>
+        <Brand />
+        <p className={styles.navCaption}>YOUR SPACE</p>
+        <nav aria-label="Main navigation" className={styles.navigation}><NavigationLinks /></nav>
+        <div className={styles.sidebarNote}>
+          <ShieldCheck size={20} aria-hidden="true" />
+          <h2>A space that's yours</h2>
+          <p>Small steps. No pressure.<br />Practice at your own pace.</p>
+        </div>
+        <p className={styles.sidebarFooter}>A little practice, every day.</p>
       </aside>
       <div className={styles.content}>
         <header className={styles.header}>
-          <span className={styles.headerCaption}>
-            Your speech practice companion
-          </span>
+          <div className={styles.mobileBrand}><Brand /></div>
+          <span className={styles.headerCaption}>Your space <span aria-hidden="true">/</span> <strong>{pageTitle}</strong></span>
           <div className={styles.headerActions}>
-            <span className={styles.badge}>
-              Personal practice space
-            </span>
+            <span className={styles.localBadge}><ShieldCheck size={15} aria-hidden="true" /> Stored on this browser</span>
             <ThemeToggle />
           </div>
         </header>
-        <main
-          id="main-content"
-          ref={mainRef}
-          tabIndex={-1}
-          className={styles.main}
-        >
-          <Outlet />
-        </main>
+        <main id="main-content" ref={mainRef} tabIndex={-1} className={styles.main}><Outlet /></main>
+        <footer className={styles.footer}>Your voice. Your pace. Your progress.</footer>
       </div>
+      <nav aria-label="Mobile navigation" className={styles.bottomNavigation}><NavigationLinks mobile /></nav>
     </div>
-  );
+  )
 }

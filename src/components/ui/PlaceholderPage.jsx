@@ -1,19 +1,18 @@
-import styles from './PlaceholderPage.module.css'
 import { Sprout } from 'lucide-react'
+import { PageHeading } from './PageHeading'
+import { ButtonLink } from './ButtonLink'
+import styles from './PlaceholderPage.module.css'
 
-
-export function PlaceholderPage({ title, description, message, children }) {
+export function PlaceholderPage({ title, description, message, emptyTitle = 'A fresh space to begin', icon: Icon = Sprout, actionTo = '/exercises', actionLabel = 'Explore suggested exercises', children }) {
   return (
     <section>
-      <p className={styles.eyebrow}>Your practice space</p>
-      <h1 className={styles.title}>{title}</h1>
-      <p className={styles.description}>{description}</p>
+      <PageHeading title={title} description={description} />
       <div className={styles.panel}>
-        <span className={styles.icon}><Sprout aria-hidden="true" size={26} /></span>
-        <h2 className={styles.subtitle}>Room to grow</h2>
+        <span className={styles.icon}><Icon aria-hidden="true" size={30} strokeWidth={1.5} /></span>
+        <h2 className={styles.subtitle}>{emptyTitle}</h2>
         <p className={styles.message}>{message}</p>
-        <p className={styles.note}>This is a placeholder. Practice tools are coming in a future update.</p>
         {children}
+        <div className={styles.action}><ButtonLink to={actionTo} variant="secondary">{actionLabel}</ButtonLink></div>
       </div>
     </section>
   )
