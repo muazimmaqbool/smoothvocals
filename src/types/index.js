@@ -46,7 +46,7 @@
  * Audio bytes are stored separately as IndexedDB Blobs, never localStorage.
  * @typedef {Object} RecordingMetadata
  * @property {string} id
- * @property {string} sessionId
+ * @property {string} [sessionId]
  * @property {string} title
  * @property {string} createdAt
  * @property {number} durationSeconds

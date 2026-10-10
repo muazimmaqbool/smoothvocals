@@ -50,7 +50,7 @@ The dashboard and library share four suggested activities: breathing, mirror spe
 
 `getDB()` lazily opens the versioned `speaksteady` IndexedDB database with stores for exercises, sessions, reflections, recording metadata, and audio Blobs. Audio is keyed by recording ID in the separate `audio` store, never stored in localStorage. The reading workflow saves completed sessions and optional reflections atomically. No sample sessions are seeded. Future callers should catch database errors and provide user feedback. Browser storage is device/origin specific and can be cleared; it is not a backup.
 
-Recording permissions and progress charts are not implemented yet. There is no backend, login, AI integration, or external service. The app uses local system fonts and has no runtime service requests.
+Progress charts are not implemented yet. There is no backend, login, AI integration, or external service. The app uses local system fonts and has no runtime service requests.
 
 The header theme button switches between light and dark mode across all pages. It starts with your system preference until you choose a theme, then remembers your choice in localStorage. The theme preference and custom reading draft use localStorage; session data and reflections use IndexedDB, and audio is reserved for IndexedDB.
 
@@ -76,3 +76,12 @@ Guided practice displays instructions and allows a duration of 1-3600 whole seco
 Completed practice uses the shared reflection form and atomic IndexedDB save helper. Self-reported comfort/confidence ratings (1-5) and a reflection up to 1000 characters are optional. Stable session IDs and an in-flight submit guard prevent duplicate saves. Unsaved-session navigation and refresh guards help prevent accidental loss. Reset requires confirmation while there is unsaved practice.
 
 Dashboard totals combine actual saved reading and exercise sessions using the completion date in the user's local timezone. Each saved session counts once. Suggested durations and self-reported ratings never add practice time. TypeScript remains removed; there is no separate type-check command.
+## Voice recordings
+
+Open Recordings and choose Record to request microphone access. Recording requires localhost or HTTPS and a browser with `getUserMedia` and `MediaRecorder`. The app checks supported audio MIME types and falls back to the browser default instead of assuming WebM. Permission denial, missing/busy microphones, unsupported browsers, empty recordings, and storage/playback failures have visible guidance.
+
+Stop releases the microphone and prepares a preview. Save with a name of up to 120 characters; creation time is captured when recording starts. Saved recordings have native playback controls, duration, rename, and confirmed deletion. Audio Blobs and metadata are written/deleted together in IndexedDB transactions. Stable IDs and save guards protect against duplicate submissions; failed saves preserve the preview for retry.
+
+Recordings never write practice sessions, so they do not double-count dashboard time. Audio is never uploaded, transcribed, or analyzed. Recordings stay in this browser and can be lost if its storage is cleared. Unsaved previews do not survive reloads. Microphone tracks, timers, listeners, and playback object URLs are cleaned up on stop, discard, deletion, or unmount as appropriate. Pending permission requests that resolve after leaving/cancelling immediately release their tracks.
+
+Tests include MIME negotiation, recorder lifecycle, empty recordings, overlapping requests, cancelled/late permission requests, denied/missing microphones, and cleanup. Automated browser recording checks use Chrome's synthetic microphone; they do not verify a physical microphone, operating-system permission prompts, or real-world audio quality.

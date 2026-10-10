@@ -1,0 +1,2 @@
+.player { display: block; width: 100%; min-width: 0; margin-top: 1rem; }
+.message { composes: muted-text from global; margin-top: 1rem; }

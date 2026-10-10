@@ -1,0 +1,7 @@
+.card { composes: surface-card from global; padding: 1.25rem; min-width: 0; }
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.heading h3 { font-size: 1rem; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+form .actions { margin-top: 0.75rem; }
+.metadata { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 0.8rem; color: var(--theme-muted); font-size: 0.8rem; }
+.error { color: var(--theme-copy); margin-top: 1rem; font-size: 0.85rem; }
