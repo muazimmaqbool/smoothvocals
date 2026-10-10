@@ -2,6 +2,8 @@
 
 A calm, frontend-only speech practice companion. Practice at your own pace with gentle exercises, reading, optional reflections, and private recordings. Exercises are practice activities, with no treatment or cure claims.
 
+New to the code? Read the [simple project guide](PROJECT_GUIDE.md) for packages, file roles, and how the app works.
+
 ## Run locally
 
 Requires a current Node.js release supported by Vite 8 (Node 20.19+ or 22.12+).
