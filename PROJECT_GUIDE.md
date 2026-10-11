@@ -102,6 +102,8 @@ speaksteady/
 |   |       |-- Button.jsx
 |   |       |-- ButtonLink.jsx
 |   |       |-- ButtonLink.module.css
+|   |       |-- RouteErrorPage.jsx
+|   |       |-- RouteErrorPage.module.css
 |   |       |-- PageHeading.jsx
 |   |       |-- PageHeading.module.css
 |   |       |-- PlaceholderPage.jsx
@@ -145,6 +147,8 @@ speaksteady/
 |   |   |-- audioRecorder.test.js
 |   |   |-- countdown.js
 |   |   |-- countdown.test.js
+|   |   |-- id.js
+|   |   |-- id.test.js
 |   |   |-- db.js
 |   |   |-- progress.js
 |   |   |-- progress.test.js
@@ -201,8 +205,8 @@ Paths in the tables below are relative to the folder shown in each heading.
 
 | File | Role |
 | --- | --- |
-| `DevelopmentNotice.jsx` | Shows the development message and links to the developer's LinkedIn profile and email. It appears above the app layout. |
-| `DevelopmentNotice.module.css` | Styles the notice for mobile and desktop, uses theme colors, and hides it in focused reading. |
+| `DevelopmentNotice.jsx` | Shows a welcome modal with the development message and links to the developer's LinkedIn profile and email. Opens on each app load, can be closed with Escape or a button, and stays closed during page navigation. |
+| `DevelopmentNotice.module.css` | Styles the welcome modal and its backdrop for mobile and desktop using theme colors. |
 | `AppShell.jsx` | The frame around pages: brand, desktop sidebar, header, theme button, mobile navigation, and footer. Its `Outlet` is where the current page appears. Also updates the document title and moves focus when the route changes. |
 | `AppShell.module.css` | Styles that frame, switches between desktop and mobile navigation, and hides the frame during focused reading. |
 
@@ -217,6 +221,8 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `Button.jsx` | A shared button for actions such as saving, pausing, or deleting. Uses `ButtonLink.module.css`. |
 | `ButtonLink.jsx` | A navigation link that looks like a button. Uses React Router's `Link`. |
 | `ButtonLink.module.css` | Shared primary and secondary button styles used by both button components. |
+| `RouteErrorPage.jsx` | Shows a friendly recovery screen if a route crashes, with reload and dashboard actions. Connected through `router.jsx`. |
+| `RouteErrorPage.module.css` | Styles the recovery page for small and large screens. |
 | `PageHeading.jsx` | A consistent page title, short description, optional small heading, and optional action area. |
 | `PageHeading.module.css` | Styles page headings and their actions. |
 | `PlaceholderPage.jsx` | A reusable explanatory page with an icon and an action link. Used for unknown routes and invalid exercise IDs. |
@@ -270,6 +276,8 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 | `audioRecorder.test.js` | Checks recording lifecycle, permission errors, format selection, empty recordings, overlapping requests, and resource cleanup using controlled test objects. |
 | `countdown.js` | Adds a planned duration and timer completion to the stopwatch logic. Tracks actual active time and supports finishing early. |
 | `countdown.test.js` | Checks pause/resume, early completion, delayed updates, duration validation, and reset behavior. |
+| `id.js` | Creates IDs for sessions and recordings. Uses native UUIDs where supported, with a fallback for HTTP mobile access. |
+| `id.test.js` | Checks native and fallback IDs, their format, and uniqueness. |
 | `db.js` | Opens the `speaksteady` IndexedDB database when needed, creates its stores, and manages the connection. |
 | `progress.js` | Calculates totals, local-date daily data, category time, rating averages, and filtered history. Has no screen-rendering code. |
 | `progress.test.js` | Checks zero days, categories, missing ratings, local dates, filtering, deletion recalculation, and daylight-saving/year boundaries. |

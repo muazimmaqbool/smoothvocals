@@ -1,4 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom'
+import { RouteErrorPage } from '../components/ui/RouteErrorPage'
 import { AppShell } from '../components/layout/AppShell'
 import { PlaceholderPage } from '../components/ui/PlaceholderPage'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
@@ -11,6 +12,7 @@ import { ProgressPage } from '../features/progress/ProgressPage'
 export const router = createBrowserRouter([
   {
     element: <AppShell />,
+    errorElement: <RouteErrorPage />,
     children: [
       { index: true, element: <DashboardPage /> },
       { path: 'exercises', element: <ExerciseLibraryPage /> },

@@ -1,0 +1,6 @@
+.page { display: grid; place-items: center; min-height: 100dvh; padding: 1.25rem; }
+.card { composes: surface-card from global; width: 100%; max-width: 38rem; padding: clamp(1.25rem, 5vw, 2.5rem); }
+.icon { color: var(--theme-accent); margin-bottom: 1rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.link { composes: button from global; border-color: var(--theme-line); color: var(--theme-accent-strong); }
+.link:hover { background: var(--theme-surface-hover); }

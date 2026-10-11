@@ -1,3 +1,4 @@
+import { createId } from '../../lib/id'
 import { useEffect, useRef, useState } from 'react'
 import { useBlocker } from 'react-router-dom'
 import { Check, Maximize2, Minimize2, Pause, Play, RotateCcw } from 'lucide-react'
@@ -76,7 +77,7 @@ export function ReadingPage() {
 
   function finish() {
     const result = clock.finish()
-    setSession({ id: crypto.randomUUID(), kind: 'reading', startedAt: result.startedAt, completedAt: new Date().toISOString(), durationSeconds: result.elapsedMs / 1000, passageId: selection === 'custom' ? undefined : selection, passageTitle: title, textSource: selection === 'custom' ? 'custom' : 'built-in' })
+    setSession({ id: createId(), kind: 'reading', startedAt: result.startedAt, completedAt: new Date().toISOString(), durationSeconds: result.elapsedMs / 1000, passageId: selection === 'custom' ? undefined : selection, passageTitle: title, textSource: selection === 'custom' ? 'custom' : 'built-in' })
     setFocused(false)
     window.setTimeout(() => reflectionRef.current?.focus(), 0)
   }

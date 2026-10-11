@@ -1,3 +1,4 @@
+import { createId } from './id.js'
 export function selectAudioMimeType(Recorder) {
   const candidates = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm', 'audio/ogg']
   return candidates.find((type) => Recorder.isTypeSupported?.(type)) ?? ''
@@ -82,7 +83,7 @@ export function createAudioRecorder({ getUserMedia, Recorder, onChange, onError,
           const audio = new Blob(chunks, { type: currentRecorder.mimeType || chunks[0]?.type || '' })
           release()
           if (audio.size === 0 || elapsedMs <= 0) { status = 'idle'; onError('No audio was captured. Try recording for a little longer and check your microphone.'); publish(); return }
-          preview = { id: crypto.randomUUID(), blob: audio, createdAt, durationSeconds: elapsedMs / 1000 }
+          preview = { id: createId(), blob: audio, createdAt, durationSeconds: elapsedMs / 1000 }
           status = 'preview'; publish()
         }
         const onFailure = (event) => fail(event.error)

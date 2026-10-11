@@ -17,7 +17,7 @@ npm run build
 npm run preview
 ```
 
-Open the localhost URL printed by Vite. Production hosting must serve `index.html` for application routes such as `/progress` and `/practice/breathing`.
+Open the localhost URL printed by Vite. To test on a phone on the same network, run `npm run dev -- --host 0.0.0.0` and open the computer's LAN address and port. Exercise and reading sessions support HTTP LAN access; microphone recording still requires HTTPS on the phone. Record IDs use an HTTP-compatible fallback when `crypto.randomUUID` is unavailable. Production hosting must serve `index.html` for application routes such as `/progress` and `/practice/breathing`.
 
 This project uses JavaScript and JSX, React, Vite, React Router, CSS Modules with shared global styles, Lucide icons, Recharts, and IndexedDB via `idb`. TypeScript was removed by request; there is no type-check script. Shared data shapes are documented with JSDoc in `src/types/index.js`.
 

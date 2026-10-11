@@ -1,3 +1,4 @@
+import { createId } from '../../lib/id'
 import { useEffect, useRef, useState } from 'react'
 import { useBlocker, useParams } from 'react-router-dom'
 import { Check, Pause, Play, RotateCcw } from 'lucide-react'
@@ -20,7 +21,7 @@ export function GuidedPracticePage() {
 
 function PracticeSession({ exercise }) {
   const [duration, setDuration] = useState(String(exercise.estimatedDurationSeconds))
-  const [sessionId, setSessionId] = useState(() => crypto.randomUUID())
+  const [sessionId, setSessionId] = useState(() => createId())
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
   const clock = useCountdown(exercise.estimatedDurationSeconds)
@@ -51,7 +52,7 @@ function PracticeSession({ exercise }) {
     if (saving) return
     if (locked && !window.confirm('Reset this practice session? Unsaved time and reflections will be discarded.')) return
     clock.reset()
-    setSessionId(crypto.randomUUID())
+    setSessionId(createId())
     setSaved(false)
   }
 
