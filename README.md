@@ -49,3 +49,15 @@ Microphone access requires **localhost or HTTPS**, browser support for `getUserM
 `npm test` runs Node's built-in test runner for stopwatch/countdown timing, local-day session totals, exercise filtering, recording lifecycle/error cleanup, and progress aggregation. Progress tests cover zero days, unrounded time totals, reading categories, missing ratings, inclusive filters, deletion recalculation, local midnight, daylight-saving changes, and year boundaries.
 
 Headless Chromium checks exercise and reading save flows, reflections, dashboard/progress totals, history filtering and deletion, reload persistence, themes, and mobile/desktop layouts. Recording checks use Chromium's synthetic microphone to test preview/playback, IndexedDB Blob persistence, rename/delete, and resource cleanup. Physical microphone hardware, operating-system permission prompts, audio quality, and cross-browser codec compatibility require manual testing on target devices.
+
+## SEO and deployment
+
+The public site URL is `https://smoothvocals.com`, configured as `SITE_URL` in `src/lib/seo.js`. That file contains shared page titles, descriptions, indexing rules, canonical URLs, Open Graph/Twitter metadata, and WebSite/WebApplication structured data. It uses built-in exercise information only, never saved sessions, pasted text, ratings, or recordings.
+
+`npm run build` generates an HTML entry for each known route with its own metadata already in the HTML response. This supports sharing previews that do not execute JavaScript. The app's interactive page content still renders in the browser; this is not full server rendering or a guarantee of search ranking. Route navigation updates metadata without duplicates.
+
+The build also generates `dist/robots.txt` and `dist/sitemap.xml`. The sitemap includes the homepage, exercise library, reading page, and valid built-in exercises. Personal recordings/progress pages and unknown/error routes use `noindex, follow`. Indexing rules are not access controls; the app's personal data remains in IndexedDB. The share image is `public/og-image.png` (1200 by 630) and the favicon is `public/favicon.svg`.
+
+Deploy the entire `dist` directory. Configure hosting to serve existing route HTML files first and use the root `index.html` only as the fallback for other client-side routes. Avoid an unconditional rewrite of every request to the root HTML, which would discard page-specific metadata. Keep asset, robots, and sitemap URLs publicly accessible. Unknown routes should ideally return HTTP 404 at the hosting layer; the frontend can show a not-found page and `noindex` but cannot control HTTP status codes. Redirect alternate hostnames (such as www) to the chosen canonical hostname using hosting settings.
+
+After deployment, verify a public route's HTML source and share preview, and submit `https://smoothvocals.com/sitemap.xml` in your search engine webmaster tools if desired. No analytics or external tracking service is included.

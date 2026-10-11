@@ -1,6 +1,7 @@
 import { BookOpen, ChartNoAxesCombined, LayoutDashboard, Library, Mic, ShieldCheck, Waves } from 'lucide-react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
+import { applyPageSeo } from '../../lib/seo'
 import { DevelopmentNotice } from './DevelopmentNotice'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import styles from './AppShell.module.css'
@@ -39,7 +40,7 @@ export function AppShell() {
   useEffect(() => {
     mainRef.current?.focus()
     window.scrollTo(0, 0)
-    document.title = `${pageTitle} | SmoothVocals`
+    applyPageSeo(pathname)
   }, [pathname, pageTitle])
 
   return (

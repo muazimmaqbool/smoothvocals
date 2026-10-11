@@ -1,9 +1,12 @@
+import { useEffect } from 'react'
+import { applyPageSeo } from '../../lib/seo'
 import { TriangleAlert } from 'lucide-react'
 import { Button } from './Button'
 import { PageHeading } from './PageHeading'
 import styles from './RouteErrorPage.module.css'
 
 export function RouteErrorPage() {
+  useEffect(() => { applyPageSeo('/__error__') }, [])
   return (
     <main className={styles.page}>
       <section className={styles.card} role="alert">

@@ -73,7 +73,7 @@ Microphone recording needs localhost or HTTPS, a supported browser, and permissi
 ## 3. File structure
 
 ```text
-speaksteady/
+smoothvocals/
 |-- .gitignore
 |-- .oxlintrc.json
 |-- index.html
@@ -82,7 +82,11 @@ speaksteady/
 |-- vite.config.js
 |-- README.md
 |-- PROJECT_GUIDE.md
-|-- public/                         Static files, if added later; currently empty
+|-- build/
+|   `-- seoPlugin.js                Generates route metadata and indexing files
+|-- public/
+|   |-- favicon.svg
+|   `-- og-image.png
 |-- src/
 |   |-- main.jsx
 |   |-- app/
@@ -150,6 +154,8 @@ speaksteady/
 |   |   |-- id.js
 |   |   |-- id.test.js
 |   |   |-- db.js
+|   |   |-- seo.js
+|   |   |-- seo.test.js
 |   |   |-- progress.js
 |   |   |-- progress.test.js
 |   |   |-- recordings.js
@@ -185,13 +191,16 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `index.html` | The starting HTML page. Contains the `root` element where React places the app and loads `src/main.jsx`. |
 | `package.json` | Lists direct dependencies and commands such as `dev`, `build`, `lint`, and `test`. |
 | `package-lock.json` | Records exact installed package versions, including packages needed by other packages. npm maintains it. |
-| `vite.config.js` | Configures Vite and enables its React plugin. |
+| `vite.config.js` | Configures Vite, React support, and the SEO build plugin. |
+| `build/seoPlugin.js` | Gives each built route its own HTML metadata and generates robots.txt and sitemap.xml in dist. |
+| `public/favicon.svg` | The small SmoothVocals icon shown in browser tabs. |
+| `public/og-image.png` | The image used when a public page is shared on social platforms. |
 | `.oxlintrc.json` | Configures the linter, including React hook rules. |
 | `.gitignore` | Tells Git to ignore generated files, dependencies, logs, and certain editor files. |
 | `README.md` | Quick introduction, setup commands, features, and browser/storage limitations. |
 | `PROJECT_GUIDE.md` | This longer explanation of the code and how to navigate it. |
 
-`node_modules`, `dist`, and `.git` contain tool-managed files. You normally edit `src` and configuration files rather than changing those generated/internal files by hand. `public` is a place for static assets that should be served directly; it is currently empty.
+`node_modules`, `dist`, and `.git` contain tool-managed files. You normally edit `src` and configuration files rather than changing those generated/internal files by hand. `public` holds static assets such as the favicon and sharing image. Vite copies them into the production build.
 
 ### Startup: `src` and `src/app`
 
@@ -279,6 +288,8 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 | `id.js` | Creates IDs for sessions and recordings. Uses native UUIDs where supported, with a fallback for HTTP mobile access. |
 | `id.test.js` | Checks native and fallback IDs, their format, and uniqueness. |
 | `db.js` | Opens the `speaksteady` IndexedDB database when needed, creates its stores, and manages the connection. |
+| `seo.js` | Defines public titles, descriptions, canonical URLs, sharing metadata, structured data, and which pages can be indexed. Updates the browser head when navigating. |
+| `seo.test.js` | Checks public/private route metadata, canonical URLs, sitemap route choices, and sharing information. |
 | `progress.js` | Calculates totals, local-date daily data, category time, rating averages, and filtered history. Has no screen-rendering code. |
 | `progress.test.js` | Checks zero days, categories, missing ratings, local dates, filtering, deletion recalculation, and daylight-saving/year boundaries. |
 | `recordings.js` | Reads, saves, renames, and deletes recording metadata and audio Blobs in IndexedDB. Does not change practice sessions. |
@@ -403,7 +414,7 @@ Vite gives these local classes unique names so different components can use a na
 
 ## 6. Where saved information lives
 
-SmoothVocals keeps the original `speaksteady` database name and storage keys below for compatibility. Renaming the app does not erase existing saved sessions, audio, drafts, or preferences. The local project folder is still named `speaksteady`, as shown in the file tree.
+SmoothVocals keeps the original `speaksteady` database name and storage keys below for compatibility. Renaming the app does not erase existing saved sessions, audio, drafts, or preferences. The project folder is now named `smoothvocals`, as shown in the file tree.
 
 `lib/db.js` creates these stores inside the `speaksteady` IndexedDB database. A store is like a labeled drawer for one kind of information.
 
@@ -462,3 +473,19 @@ There is no type-check command because this is a JavaScript project. Automated l
 | Change timer behavior | `src/lib/stopwatch.js` or `src/lib/countdown.js`, with their tests. |
 
 A useful reading order is `index.html`, `main.jsx`, `App.jsx`, `router.jsx`, `AppShell.jsx`, and then one feature page. Follow its imports into hooks and helpers to see how that page works.
+
+## 9. How SEO connects
+
+SEO helps search engines and sharing services understand public pages. `lib/seo.js` is the shared source of descriptions, titles, the `https://smoothvocals.com` address, and indexing rules.
+
+```text
+src/lib/seo.js -> build/seoPlugin.js -> route HTML + robots.txt + sitemap.xml
+src/lib/seo.js -> AppShell -> updated metadata during page navigation
+src/lib/seo.js -> RouteErrorPage -> noindex after unexpected failures
+public/og-image.png -> social sharing preview
+public/favicon.svg -> browser tab icon
+```
+
+The build puts metadata directly in each route's HTML so a sharing service can read it without running React. Actual interactive content still needs JavaScript. Search engines are asked not to index personal progress, recordings, or error pages. The sitemap lists only public pages and built-in exercises. Saved personal information is never copied into SEO metadata.
+
+If the public domain changes, update `SITE_URL` in `src/lib/seo.js`, the domain text in the sharing image, and documentation, then rebuild. Follow the README deployment instructions so hosting serves each route's generated HTML.
