@@ -1,4 +1,4 @@
-# SpeakSteady
+# SmoothVocals
 
 A calm, frontend-only speech practice companion. Practice at your own pace with gentle exercises, reading, optional reflections, and private recordings. Exercises are practice activities, with no treatment or cure claims.
 
@@ -37,6 +37,8 @@ History filters affect history only. Reading sessions contribute to Reading alou
 ## Local data and limitations
 
 Sessions, reflections, recording metadata, and audio Blobs are saved in IndexedDB in this browser and origin. Audio is never stored in localStorage. The custom reading draft and theme preference use localStorage. No data or audio is uploaded; there are no accounts, backend, cloud sync, AI, transcription, automatic speech evaluation, or video features.
+
+The app retains its original `speaksteady` database name and `speaksteady-*` storage keys so data saved before the SmoothVocals rename stays accessible on the same browser and origin.
 
 Browser storage is not a backup. Clearing site data, private browsing, storage eviction, changing devices, or changing the hostname/port can remove or separate your data. Storage denial and quota failures show errors and allow retry. There is no export or recovery feature. Calendar grouping uses the device's current local timezone and session completion date; changing timezone can move sessions between days. Sub-minute practice remains in totals even when rounded for display.
 

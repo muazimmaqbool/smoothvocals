@@ -24,9 +24,9 @@ function NavigationLinks({ mobile = false }) {
 
 function Brand() {
   return (
-    <NavLink to="/" className={styles.brand} aria-label="SpeakSteady home">
+    <NavLink to="/" className={styles.brand} aria-label="SmoothVocals home">
       <span className={styles.brandIcon}><Waves size={23} aria-hidden="true" /></span>
-      <span>SpeakSteady<span className={styles.brandSubtitle}>Find your own rhythm</span></span>
+      <span>SmoothVocals<span className={styles.brandSubtitle}>Calm and confident speech.</span></span>
     </NavLink>
   )
 }
@@ -39,7 +39,7 @@ export function AppShell() {
   useEffect(() => {
     mainRef.current?.focus()
     window.scrollTo(0, 0)
-    document.title = `${pageTitle} | SpeakSteady`
+    document.title = `${pageTitle} | SmoothVocals`
   }, [pathname, pageTitle])
 
   return (

@@ -20,7 +20,7 @@ export const router = createBrowserRouter([
       { path: 'progress', element: <ProgressPage /> },
       {
         path: '*',
-        element: <PlaceholderPage title="Page not found" description="This address doesn't match a SpeakSteady page." message="Use the navigation to return to your practice space." />,
+        element: <PlaceholderPage title="Page not found" description="This address doesn't match a SmoothVocals page." message="Use the navigation to return to your practice space." />,
       },
     ],
   },

@@ -1,10 +1,10 @@
-# SpeakSteady: a simple project guide
+# SmoothVocals: a simple project guide
 
 This guide explains what the project does, why its packages are needed, where files live, and how those files work together. You can read it without knowing every React term.
 
 ## 1. Basic information
 
-SpeakSteady is a speech practice companion that runs in a web browser. Users can choose an exercise, read a passage, record their voice, save a reflection, and review their practice history.
+SmoothVocals is a speech practice companion that runs in a web browser. Users can choose an exercise, read a passage, record their voice, save a reflection, and review their practice history.
 
 The main pages are:
 
@@ -394,6 +394,8 @@ import styles from './PageHeading.module.css'
 Vite gives these local classes unique names so different components can use a name such as `title` without accidentally sharing its styles. Repeated styles live in `styles/index.css`; modules can reuse them with `composes`.
 
 ## 6. Where saved information lives
+
+SmoothVocals keeps the original `speaksteady` database name and storage keys below for compatibility. Renaming the app does not erase existing saved sessions, audio, drafts, or preferences. The local project folder is still named `speaksteady`, as shown in the file tree.
 
 `lib/db.js` creates these stores inside the `speaksteady` IndexedDB database. A store is like a labeled drawer for one kind of information.
 
