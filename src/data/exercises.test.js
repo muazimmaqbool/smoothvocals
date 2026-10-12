@@ -15,6 +15,7 @@ test('catalog has unique IDs and complete exercises for all four categories', ()
 
 test('category filtering combines with case-insensitive, trimmed title search', () => {
   assert.equal(filterExercises().length, exercises.length)
+  assert.equal(filterExercises('tongue-twisters').length, 1)
   assert.equal(filterExercises('breathing').length, 2)
   assert.equal(filterExercises('breathing', ' ONE BREATH ').length, 1)
   assert.equal(filterExercises('mirror-speaking', 'breath').length, 0)

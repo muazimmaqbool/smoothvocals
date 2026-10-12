@@ -100,3 +100,10 @@ test('removed activities retain their saved sessions and totals under Other prac
   assert.equal(result.history.find(item => item.id === 'jaw').title, 'Previously saved activity')
   assert.equal(result.categories.find(category => category.id === 'breathing').durationSeconds, 60)
 })
+
+test('legacy tongue twister sessions keep their category and saved title after consolidation', () => {
+  const result = summarizeProgress([session('legacy', 10, 60, { exerciseId: 'little-lambs', exerciseTitle: 'Little lambs and lemon leaves' })], [], now)
+  assert.equal(result.history[0].category, 'tongue-twisters')
+  assert.equal(result.history[0].title, 'Little lambs and lemon leaves')
+  assert.equal(result.categories.find(item => item.id === 'tongue-twisters').durationSeconds, 60)
+})

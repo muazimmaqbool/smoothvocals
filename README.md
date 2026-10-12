@@ -69,3 +69,5 @@ Mirror-speaking exercises offer an **Open camera mirror** button. Camera permiss
 Live preview only. Nothing is recorded or uploaded. Closing the camera or leaving the page stops all tracks, including streams arriving after a delayed permission response. Camera errors do not prevent practice. HTTPS or localhost is required; an HTTP LAN address on a phone will not support camera access.
 
 Manual checks: open either mirror-speaking activity, open/close the camera, scroll on desktop, and check the stacked mobile layout. Try denying permission and navigating away while permission is pending. Finish and save practice, then check dashboard and progress totals. Other activities should have no camera button. Previously saved sessions and recordings are preserved; sessions for removed activities appear under Other practice.
+
+Tongue twisters use one exercise with two built-in phrases and a custom text option. Custom drafts stay in this browser. Phrase selection is locked until you reset or start a new session; saved sessions retain the practiced text.

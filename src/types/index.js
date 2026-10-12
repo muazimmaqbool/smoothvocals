@@ -21,6 +21,7 @@
  * @property {string} id
  * @property {'exercise' | 'reading'} kind
  * @property {string} [exerciseId]
+ * @property {string} [practiceText] Plain text used for tongue twister practice.
  * @property {string} [exerciseTitle]
  * @property {ExerciseCategory} [exerciseCategory]
  * @property {number} [plannedDurationSeconds]

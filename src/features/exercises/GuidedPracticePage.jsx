@@ -1,6 +1,6 @@
 import { createId } from '../../lib/id'
 import { useEffect, useRef, useState } from 'react'
-import { useBlocker, useParams } from 'react-router-dom'
+import { Navigate, useBlocker, useParams } from 'react-router-dom'
 import { Check, Pause, Play, RotateCcw } from 'lucide-react'
 import { PageHeading } from '../../components/ui/PageHeading'
 import { PlaceholderPage } from '../../components/ui/PlaceholderPage'
@@ -9,12 +9,15 @@ import { ButtonLink } from '../../components/ui/ButtonLink'
 import { CameraMirror } from '../../components/ui/CameraMirror'
 import { SessionReflectionForm } from '../../components/ui/SessionReflectionForm'
 import { exerciseCategories, exercises } from '../../data/exercises'
+import { TongueTwisterPicker } from './TongueTwisterPicker'
+import { tongueTwisters, loadTongueTwisterDraft, saveTongueTwisterDraft } from '../../data/tongueTwisters'
 import { useCountdown } from '../../hooks/useCountdown'
 import { formatElapsed } from '../../lib/stopwatch'
 import styles from './GuidedPracticePage.module.css'
 
 export function GuidedPracticePage() {
   const { exerciseId } = useParams()
+  if (exerciseId === 'little-lambs') return <Navigate to="/practice/tongue-twisters" replace />
   const exercise = exercises.find((item) => item.id === exerciseId)
   if (!exercise) return <PlaceholderPage title="Guided Practice" description="Find a comfortable activity in the exercise library." emptyTitle="Exercise not found" message="This exercise is not in the library. Choose an available activity to begin." actionLabel="Back to exercise library" />
   return <PracticeSession key={exercise.id} exercise={exercise} />
@@ -25,6 +28,13 @@ function PracticeSession({ exercise }) {
   const [sessionId, setSessionId] = useState(() => createId())
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [twisterSelection, setTwisterSelection] = useState(tongueTwisters[0].id)
+  const [customTwister, setCustomTwister] = useState(loadTongueTwisterDraft)
+  const [draftError, setDraftError] = useState('')
+  const isTwister = exercise.category === 'tongue-twisters'
+  const selectedTwister = tongueTwisters.find(item => item.id === twisterSelection)
+  const twisterText = twisterSelection === 'custom' ? customTwister : selectedTwister.text
+  const validText = !isTwister || Boolean(twisterText.trim())
   const clock = useCountdown(exercise.estimatedDurationSeconds)
   const { pause } = clock
   const hasMirror = exercise.category === 'mirror-speaking'
@@ -33,7 +43,7 @@ function PracticeSession({ exercise }) {
   const reflectionRef = useRef(null)
   const warningRef = useRef(null)
   const blocker = useBlocker(({ currentLocation, nextLocation }) => locked && currentLocation.pathname !== nextLocation.pathname)
-  const session = clock.status === 'finished' ? { id: sessionId, kind: 'exercise', exerciseId: exercise.id, exerciseTitle: exercise.title, exerciseCategory: exercise.category, startedAt: clock.startedAt, completedAt: clock.completedAt, durationSeconds: clock.elapsedMs / 1000, plannedDurationSeconds: clock.durationSeconds, completionReason: clock.completionReason } : null
+  const session = clock.status === 'finished' ? { id: sessionId, kind: 'exercise', exerciseId: exercise.id, exerciseTitle: isTwister ? `Tongue twisters: ${twisterSelection === 'custom' ? 'Your own phrase' : selectedTwister.title}` : exercise.title, ...(isTwister ? { practiceText: twisterText, textSource: twisterSelection === 'custom' ? 'custom' : 'built-in' } : {}), exerciseCategory: exercise.category, startedAt: clock.startedAt, completedAt: clock.completedAt, durationSeconds: clock.elapsedMs / 1000, plannedDurationSeconds: clock.durationSeconds, completionReason: clock.completionReason } : null
 
   useEffect(() => {
     if (clock.status === 'finished') reflectionRef.current?.focus()
@@ -68,7 +78,7 @@ function PracticeSession({ exercise }) {
       <div className={`${styles.practiceLayout} ${hasMirror ? styles.withMirror : ''}`}>
         <div className={styles.practiceContent}>
           <div className={`${styles.columns} ${hasMirror ? styles.mirrorInformation : ''}`}>
-            <section className={styles.instructions} aria-labelledby="instructions-title"><h2 id="instructions-title">A gentle guide</h2><ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol><p className={styles.note}>Practice in a way that feels comfortable. You can pause, finish early, or take a break at any time.</p>{exercise.category === 'reading-aloud' && <ButtonLink to="/reading" variant="secondary">Explore more reading passages</ButtonLink>}</section>
+            <section className={styles.instructions} aria-labelledby="instructions-title"><h2 id="instructions-title">A gentle guide</h2><ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol>{isTwister && <TongueTwisterPicker selection={twisterSelection} customText={customTwister} text={twisterText} disabled={clock.status !== 'idle'} error={draftError} onSelect={setTwisterSelection} onCustomText={value => { setCustomTwister(value); setDraftError(saveTongueTwisterDraft(value) ? '' : 'Your draft could not be saved. Keep a copy before leaving this page.') }} />}<p className={styles.note}>Practice in a way that feels comfortable. You can pause, finish early, or take a break at any time.</p>{exercise.category === 'reading-aloud' && <ButtonLink to="/reading" variant="secondary">Explore more reading passages</ButtonLink>}</section>
             <section className={styles.timerPanel} aria-labelledby="timer-title">
               <h2 id="timer-title">Your practice time</h2>
               <label htmlFor="practice-duration">Duration (seconds)</label>
@@ -77,7 +87,7 @@ function PracticeSession({ exercise }) {
               <span className={styles.timeLabel}>Time remaining</span><span role="timer" aria-label={`Time remaining ${remainingDisplay}`} className={styles.time}>{remainingDisplay}</span>
               <p className={styles.activeTime}>Active practice: {formatElapsed(clock.elapsedMs)}</p>
               <div className={styles.controls}>
-                {clock.status === 'idle' && <Button disabled={!validDuration} onClick={() => clock.start(Number(duration))}><Play size={17} aria-hidden="true" />Start practice</Button>}
+                {clock.status === 'idle' && <Button disabled={!validDuration || !validText} onClick={() => { if (validDuration && validText) clock.start(Number(duration)) }}><Play size={17} aria-hidden="true" />Start practice</Button>}
                 {clock.status === 'running' && <Button onClick={clock.pause}><Pause size={17} aria-hidden="true" />Pause</Button>}
                 {clock.status === 'paused' && <Button onClick={clock.resume}><Play size={17} aria-hidden="true" />Resume</Button>}
                 {(clock.status === 'running' || clock.status === 'paused') && <Button disabled={clock.elapsedMs <= 0} variant="secondary" onClick={clock.finish}>Finish early</Button>}

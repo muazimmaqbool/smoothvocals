@@ -505,3 +505,7 @@ If the public domain changes, update `SITE_URL` in `src/lib/seo.js`, the domain 
 - `features/exercises/GuidedPracticePage.jsx` includes the camera only for mirror-speaking exercises. Its CSS module places all practice information on the left and a sticky camera on the right on desktop. Mobile panels stack.
 
 Connection: GuidedPracticePage ? CameraMirror ? useCameraMirror ? cameraMirror ? browser camera permission. Camera viewing is independent of practice timing and saving. No images or video are saved. Previously saved sessions remain in IndexedDB even when an activity is removed from the library.
+
+## Tongue twister choices
+
+`data/tongueTwisters.js` holds the built-in phrases and saves the custom text draft locally. `features/exercises/TongueTwisterPicker.jsx` and its CSS module show the phrase selector, custom text box, and plain-text preview. `GuidedPracticePage` locks choices during practice and saves the selected text with the existing session workflow. The library has one tongue twister exercise; old saved sessions remain in their original category.

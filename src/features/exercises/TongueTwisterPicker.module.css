@@ -1,0 +1,4 @@
+.picker, .custom { display: grid; gap: 0.75rem; min-width: 0; }
+.picker { margin: 1.5rem 0; }
+.help { composes: muted-text from global; font-size: 0.8rem; line-height: 1.75; margin: 0; }
+.preview { border: 1px solid var(--theme-accent-line); border-radius: 0.75rem; background: var(--theme-accent-soft); color: var(--theme-accent-strong); padding: 1.25rem; font-size: 1.3rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
