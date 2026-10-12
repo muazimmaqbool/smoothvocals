@@ -1,4 +1,6 @@
 .reader { display: grid; gap: 0.75rem; min-width: 0; margin-top: 1.5rem; }
 .help { composes: muted-text from global; font-size: 0.8rem; line-height: 1.75; }
-.viewport { height: 22rem; max-height: 55dvh; min-height: 12rem; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--theme-accent-line); border-radius: 0.75rem; background: var(--theme-accent-soft); padding: 1.25rem; scroll-behavior: auto; }
-.text { color: var(--theme-heading); font-size: 1.4rem; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; padding-bottom: 18rem; }
+.viewport { --reader-height: clamp(12rem, 55dvh, 22rem); height: var(--reader-height); scrollbar-width: none; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--theme-accent-line); border-radius: 0.75rem; background: var(--theme-accent-soft); padding: 1.25rem; scroll-behavior: auto; }
+.viewport::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.text { color: var(--theme-heading); font-size: clamp(1rem, 3vw, 1.4rem); line-height: 1.9; text-align: center; overflow-wrap: anywhere; padding-block: max(0px, calc(var(--reader-height) - 2.5rem - 2px - 1lh)); }
+.row { min-height: 1lh; }

@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { passages } from '../../data/passages'
-import { readingScrollOffset } from '../../lib/readingScroll'
+import { readingRows, readingScrollOffset } from '../../lib/readingScroll'
 import styles from './ScrollingReading.module.css'
 
 export function ScrollingReading({ selection, customText, text, onSelect, onCustomText, disabled, error, clock, speed }) {
   const viewportRef = useRef(null)
+  const rows = readingRows(text)
   useEffect(() => {
     const viewport = viewportRef.current
     const anchor = performance.now()
@@ -31,9 +32,9 @@ export function ScrollingReading({ selection, customText, text, onSelect, onCust
         <p className={styles.help}>Your draft stays in this browser. Empty text cannot start a session.</p>
       </div>}
       {error && <p role="alert" className={styles.help}>{error}</p>}
-      <p id="scrolling-help" className={styles.help}>{disabled ? 'Text and speed are locked for this session. Reset to change them.' : 'Text moves upward only after you start. Choose a pace that feels comfortable.'} Pause to stop the movement and use the arrow keys to review the text.</p>
+      <p id="scrolling-help" className={styles.help}>{disabled ? 'Text and speed are locked for this session. Reset to change them.' : 'Text starts at the bottom and moves upward only after you start. Choose a pace that feels comfortable.'} Pause to stop the movement and use the arrow keys to review the text.</p>
       <div ref={viewportRef} tabIndex={0} className={styles.viewport} role="region" aria-label="Scrolling passage" aria-describedby="scrolling-help">
-        <div className={styles.text}>{text.trim() ? text : 'Add your text above to begin.'}</div>
+        <div className={styles.text}>{rows.length ? rows.map((row, index) => <div key={index} className={styles.row}>{row}</div>) : 'Add your text above to begin.'}</div>
       </div>
       <p className={styles.help}>The text stops scrolling at the end. You can finish early or keep practicing until the timer ends.</p>
     </div>
