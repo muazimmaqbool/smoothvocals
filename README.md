@@ -25,7 +25,7 @@ This project uses JavaScript and JSX, React, Vite, React Router, CSS Modules wit
 
 - Responsive desktop sidebar and mobile bottom navigation, keyboard focus styles, and persistent light/dark themes.
 - Dashboard with real local-day practice minutes and completed sessions. The suggested routine does not invent completed activity.
-- Searchable exercise library with breathing, mirror speaking, reading aloud, tongue twisters, and Mouth & Jaw categories.
+- Searchable exercise library with breathing, mirror speaking, reading aloud, and tongue twisters categories.
 - Guided practice with adjustable countdown, start/pause/resume/reset, and early completion. Active time derives from timestamps; pauses are excluded and interval drift does not accumulate.
 - Short, medium, and long reading passages, a locally preserved custom text draft, adjustable type and line spacing, distraction-free view, and active-time stopwatch. Pasted text is rendered as plain text.
 - Optional confidence and comfort ratings (1–5, explicitly self-reported) and a short reflection. Saves are atomic and retries do not duplicate sessions.
@@ -62,22 +62,10 @@ Deploy the entire `dist` directory. Configure hosting to serve existing route HT
 
 After deployment, verify a public route's HTML source and share preview, and submit `https://smoothvocals.com/sitemap.xml` in your search engine webmaster tools if desired. No analytics or external tracking service is included.
 
-## Optional camera mirror and Mouth & Jaw practice
+## Optional camera mirror
 
-Mirror speaking and Mouth & Jaw practice screens offer an optional **Open camera mirror** button. Permission is requested only when clicked, with front-facing video preferred and `audio: false`. The muted inline preview is horizontally flipped. **Close camera**, leaving the practice page, or unmounting stops all tracks. Delayed streams after closing/leaving are stopped as soon as permission resolves. A pending request cannot be duplicated; close the browser's permission prompt if it remains unanswered. Camera errors do not prevent the timer or instructions from being used.
+Mirror-speaking exercises offer an **Open camera mirror** button. Camera permission is requested only on click, with front-facing video preferred and audio disabled. The preview is mirrored, muted, and inline. Instructions, the timer, and reflection stay on the left on desktop; the camera stays visible on the right as you scroll. On mobile the panels stack.
 
-Live preview only. Nothing is recorded or uploaded. There is no photo capture, video recording, saved camera feed, or camera analysis. The camera requires HTTPS or localhost; an HTTP LAN address opened on a phone can use exercises but cannot access the camera. Denied access, missing/busy cameras, unsupported browsers, interrupted streams, and playback failures show explanatory messages.
+Live preview only. Nothing is recorded or uploaded. Closing the camera or leaving the page stops all tracks, including streams arriving after a delayed permission response. Camera errors do not prevent practice. HTTPS or localhost is required; an HTTP LAN address on a phone will not support camera access.
 
-Mouth & Jaw contains relaxed jaw release, gentle mouth opening/closing, lip rounding/relaxing, and slow vowel shapes. Local SVG guides have accessible descriptions and labelled start/end positions. These are optional movement activities, not treatment, fluency training, or clinically validated routines. Stay in a small comfortable range, stop for pain/discomfort, and seek professional guidance before trying them if you have existing jaw problems. There are no prescribed repetition counts. Suggested times remain adjustable.
-
-These activities reuse the guided timer, reflection form, session store, dashboard totals, and progress filters/charts. New session metadata includes `exerciseCategory`; older saved sessions still work through their exercise ID. The database name, version, existing records, and audio stores are preserved. New exercise URLs also enter the build-generated sitemap automatically.
-
-### Manual camera checks on target devices
-
-1. Open the app on localhost or HTTPS in desktop and mobile browsers. Choose a mirror or Mouth & Jaw exercise. Confirm no permission request appears until **Open camera mirror** is clicked.
-2. Allow the camera. Check that the view is flipped, stays inline on mobile, has no audio, and leaves instructions and timer usable. Close it and confirm the browser camera indicator turns off. Reopen it.
-3. Leave the page while the camera is active; confirm it stops. Also leave or close while permission is pending, then allow permission: the late stream must stop immediately. The browser's own prompt may remain until dismissed.
-4. Deny permission and try a missing or busy camera. Confirm the explanation is useful and practice still works without a preview. Check HTTP LAN access shows the HTTPS/localhost explanation.
-5. Complete a Mouth & Jaw activity, save a reflection, check dashboard totals and the Mouth & Jaw progress filter, and reload. Existing sessions and recordings should still be present.
-
-Automated camera checks use a synthetic Chromium device and controlled permission responses. Physical cameras, operating-system prompts, mobile Safari/Chrome behavior, front-camera preference, and device-specific camera contention still need these manual checks.
+Manual checks: open either mirror-speaking activity, open/close the camera, scroll on desktop, and check the stacked mobile layout. Try denying permission and navigating away while permission is pending. Finish and save practice, then check dashboard and progress totals. Other activities should have no camera button. Previously saved sessions and recordings are preserved; sessions for removed activities appear under Other practice.

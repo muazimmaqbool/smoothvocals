@@ -6,7 +6,7 @@ import { Button } from '../../components/ui/Button'
 import { exerciseCategories, filterExercises } from '../../data/exercises'
 import styles from './ExerciseLibraryPage.module.css'
 
-const categoryIcons = { breathing: Wind, 'mirror-speaking': ScanFace, 'reading-aloud': BookOpen, 'tongue-twisters': MessageCircle, 'mouth-jaw': ScanFace }
+const categoryIcons = { breathing: Wind, 'mirror-speaking': ScanFace, 'reading-aloud': BookOpen, 'tongue-twisters': MessageCircle }
 
 export function ExerciseLibraryPage() {
   const [category, setCategory] = useState('all')
