@@ -1,7 +1,7 @@
 .guide { border-top: 1px solid var(--theme-line); margin-top: 1.5rem; padding-top: 1.25rem; }
 .guide h3 { font-size: 1rem; }
 .help { composes: muted-text from global; font-size: 0.8rem; line-height: 1.75; margin-top: 0.5rem; }
-.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
 .figure { margin: 0; min-width: 0; border: 1px solid var(--theme-line); border-radius: 0.75rem; overflow: hidden; }
 .figure img { display: block; width: 100%; height: auto; background: #f7f5ef; }
 .figure figcaption { padding: 0.75rem; }

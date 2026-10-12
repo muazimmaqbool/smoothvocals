@@ -86,7 +86,8 @@ smoothvocals/
 |   `-- seoPlugin.js                Generates route metadata and indexing files
 |-- public/
 |   |-- favicon.svg
-|   `-- og-image.png
+|   |-- og-image.png
+|   `-- illustrations/             Nine local SVG mouth/jaw position drawings
 |-- src/
 |   |-- main.jsx
 |   |-- app/
@@ -99,6 +100,10 @@ smoothvocals/
 |   |   |   |-- AppShell.jsx
 |   |   |   `-- AppShell.module.css
 |   |   `-- ui/
+|   |       |-- CameraMirror.jsx
+|   |       |-- CameraMirror.module.css
+|   |       |-- ExerciseVisuals.jsx
+|   |       |-- ExerciseVisuals.module.css
 |   |       |-- ActivityList.jsx
 |   |       |-- ActivityList.module.css
 |   |       |-- AudioPlayer.jsx
@@ -139,6 +144,7 @@ smoothvocals/
 |   |       `-- PracticeChart.jsx
 |   |-- hooks/
 |   |   |-- .gitkeep
+|   |   |-- useCameraMirror.js
 |   |   |-- useAudioRecorder.js
 |   |   |-- useCountdown.js
 |   |   |-- usePracticeHistory.js
@@ -147,6 +153,8 @@ smoothvocals/
 |   |   |-- useTheme.js
 |   |   `-- useTodaySummary.js
 |   |-- lib/
+|   |   |-- cameraMirror.js
+|   |   |-- cameraMirror.test.js
 |   |   |-- audioRecorder.js
 |   |   |-- audioRecorder.test.js
 |   |   |-- countdown.js
@@ -489,3 +497,34 @@ public/favicon.svg -> browser tab icon
 The build puts metadata directly in each route's HTML so a sharing service can read it without running React. Actual interactive content still needs JavaScript. Search engines are asked not to index personal progress, recordings, or error pages. The sitemap lists only public pages and built-in exercises. Saved personal information is never copied into SEO metadata.
 
 If the public domain changes, update `SITE_URL` in `src/lib/seo.js`, the domain text in the sharing image, and documentation, then rebuild. Follow the README deployment instructions so hosting serves each route's generated HTML.
+
+## 10. Camera mirror and movement guides
+
+| File | Role |
+| --- | --- |
+| `src/lib/cameraMirror.js` | Owns the live camera stream. Requests only video on an explicit open action, prevents overlapping requests, stops tracks, and rejects late permission results after close/unmount. Includes support/error messages. |
+| `src/lib/cameraMirror.test.js` | Tests camera constraints, duplicate prevention, errors, retries, late responses, disconnection, and cleanup without physical hardware. |
+| `src/hooks/useCameraMirror.js` | Connects the camera helper to React and disposes it when leaving the screen. Also closes it on pagehide. |
+| `src/components/ui/CameraMirror.jsx` | Shows open/close buttons, status, live mirrored video, privacy information, and errors. Attaches and clears the video's stream. It does not record or save media. |
+| `src/components/ui/CameraMirror.module.css` | Styles the camera card, controls, placeholder, and horizontally flipped video. |
+| `src/components/ui/ExerciseVisuals.jsx` | Displays the exercise's local illustrations, alternative text, labels, and explanations. |
+| `src/components/ui/ExerciseVisuals.module.css` | Styles the movement guide's responsive figure cards. |
+| `public/illustrations/jaw-rest.svg` | A natural resting mouth/jaw position. |
+| `public/illustrations/jaw-release.svg` | A slightly parted mouth for gentle jaw softening. |
+| `public/illustrations/mouth-open.svg` | A small comfortable mouth opening. |
+| `public/illustrations/lips-rounded.svg` | A soft rounded lip position. |
+| `public/illustrations/vowel-a.svg` | An example small ah shape. |
+| `public/illustrations/vowel-e.svg` | An example eh shape. |
+| `public/illustrations/vowel-i.svg` | An example ee shape. |
+| `public/illustrations/vowel-o.svg` | An example oh shape. |
+| `public/illustrations/vowel-u.svg` | An example oo shape. |
+
+`data/exercises.js` defines four Mouth & Jaw activities, their optional safety note, and their `visuals` arrays. Each visual has a local `src`, accessible `alt`, a `label`, and a short `description`. Letter shapes are examples, not pronunciation targets.
+
+`GuidedPracticePage` includes `CameraMirror` for mirror-speaking and mouth-jaw categories, and includes `ExerciseVisuals` when an exercise has illustrations. The camera is independent of the timer. The existing reflection form saves the completed session, now including optional `exerciseCategory` metadata. `progress.js` recognizes the new category and can use that metadata if an exercise is no longer in the catalog; older sessions still work without the new field. No database migration is needed.
+
+```text
+GuidedPracticePage -> CameraMirror -> useCameraMirror -> cameraMirror.js -> live video only
+GuidedPracticePage -> exercise.visuals -> ExerciseVisuals -> local SVG files
+GuidedPracticePage -> existing timer/reflection -> sessions -> dashboard and progress
+```
