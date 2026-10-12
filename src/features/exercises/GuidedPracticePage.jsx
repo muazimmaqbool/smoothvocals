@@ -9,6 +9,8 @@ import { ButtonLink } from '../../components/ui/ButtonLink'
 import { CameraMirror } from '../../components/ui/CameraMirror'
 import { SessionReflectionForm } from '../../components/ui/SessionReflectionForm'
 import { exerciseCategories, exercises } from '../../data/exercises'
+import { ScrollingReading } from './ScrollingReading'
+import { passages } from '../../data/passages'
 import { TongueTwisterPicker } from './TongueTwisterPicker'
 import { tongueTwisters, loadTongueTwisterDraft, saveTongueTwisterDraft } from '../../data/tongueTwisters'
 import { useCountdown } from '../../hooks/useCountdown'
@@ -17,6 +19,7 @@ import styles from './GuidedPracticePage.module.css'
 
 export function GuidedPracticePage() {
   const { exerciseId } = useParams()
+  if (['reading-aloud', 'reading-conversation'].includes(exerciseId)) return <Navigate to="/practice/scrolling-reading" replace />
   if (exerciseId === 'little-lambs') return <Navigate to="/practice/tongue-twisters" replace />
   const exercise = exercises.find((item) => item.id === exerciseId)
   if (!exercise) return <PlaceholderPage title="Guided Practice" description="Find a comfortable activity in the exercise library." emptyTitle="Exercise not found" message="This exercise is not in the library. Choose an available activity to begin." actionLabel="Back to exercise library" />
@@ -34,7 +37,14 @@ function PracticeSession({ exercise }) {
   const isTwister = exercise.category === 'tongue-twisters'
   const selectedTwister = tongueTwisters.find(item => item.id === twisterSelection)
   const twisterText = twisterSelection === 'custom' ? customTwister : selectedTwister.text
-  const validText = !isTwister || Boolean(twisterText.trim())
+  const isScrolling = exercise.id === 'scrolling-reading'
+  const [passageSelection, setPassageSelection] = useState(passages[0].id)
+  const [customReading, setCustomReading] = useState(() => { try { return localStorage.getItem('smoothvocals-scrolling-draft') ?? '' } catch { return '' } })
+  const [readingDraftError, setReadingDraftError] = useState('')
+  const [scrollSpeed, setScrollSpeed] = useState(24)
+  const selectedPassage = passages.find(item => item.id === passageSelection)
+  const readingText = passageSelection === 'custom' ? customReading : selectedPassage.text
+  const validText = (!isTwister || Boolean(twisterText.trim())) && (!isScrolling || Boolean(readingText.trim()))
   const clock = useCountdown(exercise.estimatedDurationSeconds)
   const { pause } = clock
   const hasMirror = exercise.category === 'mirror-speaking'
@@ -43,7 +53,7 @@ function PracticeSession({ exercise }) {
   const reflectionRef = useRef(null)
   const warningRef = useRef(null)
   const blocker = useBlocker(({ currentLocation, nextLocation }) => locked && currentLocation.pathname !== nextLocation.pathname)
-  const session = clock.status === 'finished' ? { id: sessionId, kind: 'exercise', exerciseId: exercise.id, exerciseTitle: isTwister ? `Tongue twisters: ${twisterSelection === 'custom' ? 'Your own phrase' : selectedTwister.title}` : exercise.title, ...(isTwister ? { practiceText: twisterText, textSource: twisterSelection === 'custom' ? 'custom' : 'built-in' } : {}), exerciseCategory: exercise.category, startedAt: clock.startedAt, completedAt: clock.completedAt, durationSeconds: clock.elapsedMs / 1000, plannedDurationSeconds: clock.durationSeconds, completionReason: clock.completionReason } : null
+  const session = clock.status === 'finished' ? { id: sessionId, kind: 'exercise', exerciseId: exercise.id, exerciseTitle: isScrolling ? `Scrolling reading: ${passageSelection === 'custom' ? 'Your own text' : selectedPassage.title}` : isTwister ? `Tongue twisters: ${twisterSelection === 'custom' ? 'Your own phrase' : selectedTwister.title}` : exercise.title, ...(isScrolling ? { practiceText: readingText, passageId: passageSelection === 'custom' ? undefined : passageSelection, textSource: passageSelection === 'custom' ? 'custom' : 'built-in', scrollSpeed } : {}), ...(isTwister ? { practiceText: twisterText, textSource: twisterSelection === 'custom' ? 'custom' : 'built-in' } : {}), exerciseCategory: exercise.category, startedAt: clock.startedAt, completedAt: clock.completedAt, durationSeconds: clock.elapsedMs / 1000, plannedDurationSeconds: clock.durationSeconds, completionReason: clock.completionReason } : null
 
   useEffect(() => {
     if (clock.status === 'finished') reflectionRef.current?.focus()
@@ -77,10 +87,11 @@ function PracticeSession({ exercise }) {
       <ButtonLink to="/exercises" variant="secondary">Back to exercise library</ButtonLink>
       <div className={`${styles.practiceLayout} ${hasMirror ? styles.withMirror : ''}`}>
         <div className={styles.practiceContent}>
-          <div className={`${styles.columns} ${hasMirror ? styles.mirrorInformation : ''}`}>
-            <section className={styles.instructions} aria-labelledby="instructions-title"><h2 id="instructions-title">A gentle guide</h2><ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol>{isTwister && <TongueTwisterPicker selection={twisterSelection} customText={customTwister} text={twisterText} disabled={clock.status !== 'idle'} error={draftError} onSelect={setTwisterSelection} onCustomText={value => { setCustomTwister(value); setDraftError(saveTongueTwisterDraft(value) ? '' : 'Your draft could not be saved. Keep a copy before leaving this page.') }} />}<p className={styles.note}>Practice in a way that feels comfortable. You can pause, finish early, or take a break at any time.</p>{exercise.category === 'reading-aloud' && <ButtonLink to="/reading" variant="secondary">Explore more reading passages</ButtonLink>}</section>
-            <section className={styles.timerPanel} aria-labelledby="timer-title">
+          <div className={`${styles.columns} ${hasMirror ? styles.mirrorInformation : ''} ${isScrolling ? styles.scrollingColumns : ''}`}>
+            <section className={styles.instructions} aria-labelledby="instructions-title"><h2 id="instructions-title">A gentle guide</h2><ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol>{isTwister && <TongueTwisterPicker selection={twisterSelection} customText={customTwister} text={twisterText} disabled={clock.status !== 'idle'} error={draftError} onSelect={setTwisterSelection} onCustomText={value => { setCustomTwister(value); setDraftError(saveTongueTwisterDraft(value) ? '' : 'Your draft could not be saved. Keep a copy before leaving this page.') }} />}{isScrolling && <ScrollingReading selection={passageSelection} customText={customReading} text={readingText} disabled={clock.status !== 'idle'} error={readingDraftError} clock={clock} speed={scrollSpeed} onSelect={setPassageSelection} onCustomText={value => { setCustomReading(value); try { localStorage.setItem('smoothvocals-scrolling-draft', value); setReadingDraftError('') } catch { setReadingDraftError('Your draft could not be saved. Keep a copy before leaving.') } }} />}<p className={styles.note}>Practice in a way that feels comfortable. You can pause, finish early, or take a break at any time.</p>{exercise.category === 'reading-aloud' && <ButtonLink to="/reading" variant="secondary">Explore more reading passages</ButtonLink>}</section>
+            <section className={`${styles.timerPanel} ${isScrolling ? styles.scrollingTimer : ''}`} aria-labelledby="timer-title">
               <h2 id="timer-title">Your practice time</h2>
+              {isScrolling && <div><label htmlFor="scroll-speed">Scroll speed: {scrollSpeed} pixels/second</label><input id="scroll-speed" type="range" min="5" max="100" step="1" value={scrollSpeed} disabled={clock.status !== 'idle'} onChange={event => setScrollSpeed(Number(event.target.value))} /><p className={styles.note}>Lower values move the text more slowly. Choose before starting; this is a scroll setting, not a measured reading speed.</p></div>}
               <label htmlFor="practice-duration">Duration (seconds)</label>
               <input id="practice-duration" type="number" inputMode="numeric" min="1" max="3600" step="1" value={duration} disabled={clock.status !== 'idle'} aria-describedby="duration-help" aria-invalid={!validDuration} onChange={(event) => setDuration(event.target.value)} />
               <p id="duration-help" className={styles.note}>{validDuration ? `Suggested: ${exercise.estimatedDurationSeconds / 60} minutes. Adjust before starting (1-3600 seconds).` : 'Choose a whole number from 1 to 3600 seconds before starting.'}</p>

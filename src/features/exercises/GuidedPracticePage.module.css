@@ -29,3 +29,6 @@
   .mirrorInformation { grid-template-columns: minmax(0, 1fr); }
   .cameraColumn { position: sticky; top: 1rem; align-self: start; max-height: calc(100dvh - 2rem); overflow-y: auto; border-radius: 1rem; }
 }
+
+@media (min-width: 1100px) { .scrollingTimer { position: sticky; top: 1rem; } }
+@media (max-width: 1099px) { .scrollingColumns .scrollingTimer { grid-row: 1; } }

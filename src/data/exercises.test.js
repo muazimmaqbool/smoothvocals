@@ -20,5 +20,5 @@ test('category filtering combines with case-insensitive, trimmed title search', 
   assert.equal(filterExercises('breathing', ' ONE BREATH ').length, 1)
   assert.equal(filterExercises('mirror-speaking', 'breath').length, 0)
   assert.equal(filterExercises('all', 'not a real exercise').length, 0)
-  assert.equal(filterExercises('reading-aloud', '  ').length, 2)
+  assert.equal(filterExercises('reading-aloud', '  ').length, 1)
 })

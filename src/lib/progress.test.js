@@ -107,3 +107,14 @@ test('legacy tongue twister sessions keep their category and saved title after c
   assert.equal(result.history[0].title, 'Little lambs and lemon leaves')
   assert.equal(result.categories.find(item => item.id === 'tongue-twisters').durationSeconds, 60)
 })
+
+test('both replaced reading exercises retain their history titles and category', () => {
+  const result = summarizeProgress([
+    session('old-paragraph', 10, 60, { exerciseId: 'reading-aloud', exerciseTitle: 'A quiet morning' }),
+    session('old-dialogue', 10, 90, { exerciseId: 'reading-conversation', exerciseTitle: 'Two friendly voices' }),
+  ], [], now)
+  assert.equal(result.categories.find(item => item.id === 'reading-aloud').durationSeconds, 150)
+  assert.equal(filterSessionHistory(result.history, { category: 'reading-aloud' }).length, 2)
+  assert.ok(result.history.some(item => item.title === 'A quiet morning'))
+  assert.ok(result.history.some(item => item.title === 'Two friendly voices'))
+})

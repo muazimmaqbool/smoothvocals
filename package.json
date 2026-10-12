@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "node --test src/lib/stopwatch.test.js src/lib/countdown.test.js src/lib/sessionCalculations.test.js src/lib/audioRecorder.test.js src/data/exercises.test.js src/lib/progress.test.js src/lib/id.test.js src/lib/seo.test.js src/lib/cameraMirror.test.js"
+    "test": "node --test src/lib/stopwatch.test.js src/lib/countdown.test.js src/lib/sessionCalculations.test.js src/lib/audioRecorder.test.js src/data/exercises.test.js src/lib/progress.test.js src/lib/id.test.js src/lib/seo.test.js src/lib/cameraMirror.test.js src/lib/readingScroll.test.js"
   },
   "dependencies": {
     "idb": "^8.0.4",

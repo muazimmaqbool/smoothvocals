@@ -1,0 +1,41 @@
+import { useEffect, useRef } from 'react'
+import { passages } from '../../data/passages'
+import { readingScrollOffset } from '../../lib/readingScroll'
+import styles from './ScrollingReading.module.css'
+
+export function ScrollingReading({ selection, customText, text, onSelect, onCustomText, disabled, error, clock, speed }) {
+  const viewportRef = useRef(null)
+  useEffect(() => {
+    const viewport = viewportRef.current
+    const anchor = performance.now()
+    let frame
+    function update() {
+      const elapsed = clock.elapsedMs + (clock.status === 'running' ? performance.now() - anchor : 0)
+      viewport.scrollTop = readingScrollOffset(Math.min(elapsed, clock.durationSeconds * 1000), speed, viewport.scrollHeight - viewport.clientHeight)
+      if (clock.status === 'running') frame = requestAnimationFrame(update)
+    }
+    update()
+    return () => cancelAnimationFrame(frame)
+  }, [clock.elapsedMs, clock.status, clock.durationSeconds, speed, text])
+
+  return (
+    <div className={styles.reader}>
+      <label htmlFor="scrolling-passage">Choose your text</label>
+      <select id="scrolling-passage" value={selection} disabled={disabled} onChange={event => onSelect(event.target.value)}>
+        {passages.map(item => <option key={item.id} value={item.id}>{item.length}: {item.title}</option>)}
+        <option value="custom">Your own text</option>
+      </select>
+      {selection === 'custom' && <div>
+        <label htmlFor="scrolling-custom-text">Your text</label>
+        <textarea id="scrolling-custom-text" rows={4} value={customText} disabled={disabled} onChange={event => onCustomText(event.target.value)} placeholder="Type or paste the text you want to practice..." />
+        <p className={styles.help}>Your draft stays in this browser. Empty text cannot start a session.</p>
+      </div>}
+      {error && <p role="alert" className={styles.help}>{error}</p>}
+      <p id="scrolling-help" className={styles.help}>{disabled ? 'Text and speed are locked for this session. Reset to change them.' : 'Text moves upward only after you start. Choose a pace that feels comfortable.'} Pause to stop the movement and use the arrow keys to review the text.</p>
+      <div ref={viewportRef} tabIndex={0} className={styles.viewport} role="region" aria-label="Scrolling passage" aria-describedby="scrolling-help">
+        <div className={styles.text}>{text.trim() ? text : 'Add your text above to begin.'}</div>
+      </div>
+      <p className={styles.help}>The text stops scrolling at the end. You can finish early or keep practicing until the timer ends.</p>
+    </div>
+  )
+}

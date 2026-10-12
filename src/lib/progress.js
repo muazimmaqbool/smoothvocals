@@ -9,7 +9,7 @@ const average = values => values.length ? values.reduce((sum, value) => sum + va
 export function summarizeProgress(sessions, reflections, now = new Date()) {
   const reflectionsBySession = new Map(reflections.map(reflection => [reflection.sessionId, reflection]))
   const history = sessions.filter(session => Number.isFinite(session.durationSeconds) && session.durationSeconds > 0 && Number.isFinite(Date.parse(session.completedAt))).map(session => {
-    const exercise = exercises.find(item => item.id === (session.exerciseId === 'little-lambs' ? 'tongue-twisters' : session.exerciseId))
+    const exercise = exercises.find(item => item.id === (session.exerciseId === 'little-lambs' ? 'tongue-twisters' : ['reading-aloud', 'reading-conversation'].includes(session.exerciseId) ? 'scrolling-reading' : session.exerciseId))
     const reflection = reflectionsBySession.get(session.id)
     return {
       ...session,

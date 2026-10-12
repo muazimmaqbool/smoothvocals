@@ -509,3 +509,7 @@ Connection: GuidedPracticePage ? CameraMirror ? useCameraMirror ? cameraMirror ?
 ## Tongue twister choices
 
 `data/tongueTwisters.js` holds the built-in phrases and saves the custom text draft locally. `features/exercises/TongueTwisterPicker.jsx` and its CSS module show the phrase selector, custom text box, and plain-text preview. `GuidedPracticePage` locks choices during practice and saves the selected text with the existing session workflow. The library has one tongue twister exercise; old saved sessions remain in their original category.
+
+## Scrolling reading exercise
+
+`features/exercises/ScrollingReading.jsx` and its CSS module show passage selection and an upward scrolling text panel. It uses the existing passages from `data/passages.js`. `GuidedPracticePage` supplies the shared countdown, speed, draft, and session-saving flow. `lib/readingScroll.js` converts active time to a scroll position and stops at the end; its test checks pause, resume, completion, and reset. The old reading exercise links redirect to this exercise, and old sessions keep their category and title.
