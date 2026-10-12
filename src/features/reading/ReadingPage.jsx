@@ -26,6 +26,8 @@ export function ReadingPage() {
   const [session, setSession] = useState(null)
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
+  const pageRef = useRef(null)
+  const timerRef = useRef(null)
   const readingRef = useRef(null)
   const reflectionRef = useRef(null)
   const warningRef = useRef(null)
@@ -36,6 +38,19 @@ export function ReadingPage() {
   const title = selection === 'custom' ? 'Your own text' : passage.title
   const locked = clock.status !== 'idle' && !saved
   const blocker = useBlocker(({ currentLocation, nextLocation }) => locked && currentLocation.pathname !== nextLocation.pathname)
+
+  useEffect(() => {
+    const timer = timerRef.current
+    const page = pageRef.current
+    function reserveTimerSpace() {
+      page.style.setProperty('--reading-timer-height', timer.getBoundingClientRect().height + 'px')
+    }
+    reserveTimerSpace()
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(reserveTimerSpace) : null
+    observer?.observe(timer)
+    window.addEventListener('resize', reserveTimerSpace)
+    return () => { observer?.disconnect(); window.removeEventListener('resize', reserveTimerSpace) }
+  }, [])
 
   function updateDraft(value) {
     setCustomText(value)
@@ -83,7 +98,7 @@ export function ReadingPage() {
   }
 
   return (
-    <div className={styles.page}>
+    <div ref={pageRef} className={styles.page}>
       {!focused && <PageHeading title="Reading Practice" description="Choose a passage or bring your own words. Read at your own pace, and pause whenever you need to." />}
       {!focused && <section className={styles.setup} aria-labelledby="passage-heading">
         <h2 id="passage-heading">Choose your text</h2>
@@ -103,6 +118,9 @@ export function ReadingPage() {
           <div><label htmlFor="line-spacing">Line spacing</label><select id="line-spacing" value={lineSpacing} onChange={(event) => setLineSpacing(event.target.value)}><option value="1.5">Comfortable</option><option value="1.8">Relaxed</option><option value="2.2">Extra spacious</option></select></div>
         </div>
         <div ref={readingRef} tabIndex={-1} className={styles.passage} style={{ fontSize: `${fontSize}px`, lineHeight: lineSpacing }}>{text.trim() ? text : 'Add some text above to begin your reading practice.'}</div>
+      </section>
+
+      <section ref={timerRef} className={styles.timerDock} aria-label="Reading timer and controls">
         <div className={styles.stopwatch}>
           <div><span className={styles.timeLabel}>Active reading time</span><span className={styles.time} role="timer" aria-label={`Active reading time ${formatElapsed(clock.elapsedMs)}`}>{formatElapsed(clock.elapsedMs)}</span></div>
           <div className={styles.controls}>
