@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ExternalLink, Mail, MessageCircle, X } from 'lucide-react'
+import { ExternalLink, Info, Mail, MessageCircle, X } from 'lucide-react'
 import { Button } from '../ui/Button'
 import styles from './DevelopmentNotice.module.css'
 
@@ -7,26 +7,35 @@ export function DevelopmentNotice() {
   const dialogRef = useRef(null)
   const previousOverflow = useRef('')
 
+  const triggerRef = useRef(null)
+
   useEffect(() => {
     const dialog = dialogRef.current
-    previousOverflow.current = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    dialog.showModal()
     return () => {
-      dialog.close()
-      document.body.style.overflow = previousOverflow.current
+      if (dialog.open) {
+        dialog.close()
+        document.body.style.overflow = previousOverflow.current
+      }
     }
   }, [])
 
+  function openDialog() {
+    if (dialogRef.current.open) return
+    previousOverflow.current = document.body.style.overflow
+    dialogRef.current.showModal()
+    document.body.style.overflow = 'hidden'
+  }
+
   function handleClose() {
-    // StrictMode may queue a close event before opening the dialog again.
     if (dialogRef.current.open) return
     document.body.style.overflow = previousOverflow.current
-    document.getElementById('main-content')?.focus()
+    triggerRef.current?.focus()
   }
 
   return (
-    <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="development-title" aria-describedby="development-description" onClose={handleClose}>
+    <>
+      <button ref={triggerRef} type="button" className={styles.trigger} onClick={openDialog} aria-label="About SmoothVocals and contact developer" title="About SmoothVocals" aria-haspopup="dialog" aria-controls="development-dialog"><Info size={19} aria-hidden="true" /></button>
+    <dialog id="development-dialog" ref={dialogRef} className={styles.dialog} aria-labelledby="development-title" aria-describedby="development-description" onClose={handleClose}>
       <button type="button" className={styles.close} onClick={() => dialogRef.current.close()} aria-label="Close welcome message"><X size={20} aria-hidden="true" /></button>
       <span className={styles.icon}><MessageCircle size={25} aria-hidden="true" /></span>
       <p className={styles.eyebrow}>Welcome to SmoothVocals</p>
@@ -38,5 +47,6 @@ export function DevelopmentNotice() {
       </div>
       <div className={styles.continue}><Button onClick={() => dialogRef.current.close()}>Start practicing</Button></div>
     </dialog>
+    </>
   )
 }

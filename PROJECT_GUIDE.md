@@ -214,7 +214,7 @@ Paths in the tables below are relative to the folder shown in each heading.
 
 | File | Role |
 | --- | --- |
-| `DevelopmentNotice.jsx` | Shows a welcome modal with the development message and links to the developer's LinkedIn profile and email. Opens on each app load, can be closed with Escape or a button, and stays closed during page navigation. |
+| `DevelopmentNotice.jsx` | Shows an information icon to the right of the theme button. Clicking it opens the development message and developer contact links in a modal. The modal stays closed on load/reload, closes with Escape or a button, and returns focus to the information icon. |
 | `DevelopmentNotice.module.css` | Styles the welcome modal and its backdrop for mobile and desktop using theme colors. |
 | `AppShell.jsx` | The frame around pages: brand, desktop sidebar, header, theme button, mobile navigation, and footer. Its `Outlet` is where the current page appears. Also updates the document title and moves focus when the route changes. |
 | `AppShell.module.css` | Styles that frame, switches between desktop and mobile navigation, and hides the frame during focused reading. |

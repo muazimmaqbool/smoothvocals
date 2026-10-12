@@ -45,7 +45,6 @@ export function AppShell() {
 
   return (
     <>
-      <DevelopmentNotice />
     <div className={styles.shell}>
       <a className={styles.skipLink} href="#main-content">Skip to content</a>
       <aside className={styles.sidebar}>
@@ -66,6 +65,7 @@ export function AppShell() {
           <div className={styles.headerActions}>
             <span className={styles.localBadge}><ShieldCheck size={15} aria-hidden="true" /> Stored on this browser</span>
             <ThemeToggle />
+            <DevelopmentNotice />
           </div>
         </header>
         <main id="main-content" ref={mainRef} tabIndex={-1} className={styles.main}><Outlet /></main>
