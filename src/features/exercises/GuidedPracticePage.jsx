@@ -6,6 +6,8 @@ import { PageHeading } from '../../components/ui/PageHeading'
 import { PlaceholderPage } from '../../components/ui/PlaceholderPage'
 import { Button } from '../../components/ui/Button'
 import { ButtonLink } from '../../components/ui/ButtonLink'
+import { CameraMirror } from '../../components/ui/CameraMirror'
+import { ExerciseVisuals } from '../../components/ui/ExerciseVisuals'
 import { SessionReflectionForm } from '../../components/ui/SessionReflectionForm'
 import { exerciseCategories, exercises } from '../../data/exercises'
 import { useCountdown } from '../../hooks/useCountdown'
@@ -26,12 +28,13 @@ function PracticeSession({ exercise }) {
   const [saving, setSaving] = useState(false)
   const clock = useCountdown(exercise.estimatedDurationSeconds)
   const { pause } = clock
+  const hasMirror = ['mirror-speaking', 'mouth-jaw'].includes(exercise.category)
   const locked = clock.status !== 'idle' && !saved
   const validDuration = Number.isInteger(Number(duration)) && Number(duration) >= 1 && Number(duration) <= 3600
   const reflectionRef = useRef(null)
   const warningRef = useRef(null)
   const blocker = useBlocker(({ currentLocation, nextLocation }) => locked && currentLocation.pathname !== nextLocation.pathname)
-  const session = clock.status === 'finished' ? { id: sessionId, kind: 'exercise', exerciseId: exercise.id, exerciseTitle: exercise.title, startedAt: clock.startedAt, completedAt: clock.completedAt, durationSeconds: clock.elapsedMs / 1000, plannedDurationSeconds: clock.durationSeconds, completionReason: clock.completionReason } : null
+  const session = clock.status === 'finished' ? { id: sessionId, kind: 'exercise', exerciseId: exercise.id, exerciseTitle: exercise.title, exerciseCategory: exercise.category, startedAt: clock.startedAt, completedAt: clock.completedAt, durationSeconds: clock.elapsedMs / 1000, plannedDurationSeconds: clock.durationSeconds, completionReason: clock.completionReason } : null
 
   useEffect(() => {
     if (clock.status === 'finished') reflectionRef.current?.focus()
@@ -63,8 +66,9 @@ function PracticeSession({ exercise }) {
     <div className={styles.page}>
       <PageHeading eyebrow={exerciseCategories.find((item) => item.id === exercise.category).label} title={exercise.title} description={exercise.description} />
       <ButtonLink to="/exercises" variant="secondary">Back to exercise library</ButtonLink>
-      <div className={styles.columns}>
-        <section className={styles.instructions} aria-labelledby="instructions-title"><h2 id="instructions-title">A gentle guide</h2><ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol><p className={styles.note}>Practice in a way that feels comfortable. You can pause, finish early, or take a break at any time.</p>{exercise.category === 'reading-aloud' && <ButtonLink to="/reading" variant="secondary">Explore more reading passages</ButtonLink>}</section>
+      <div className={`${styles.columns} ${hasMirror ? styles.hasMirror : ''}`}>
+        <section className={styles.instructions} aria-labelledby="instructions-title"><h2 id="instructions-title">A gentle guide</h2><ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol>{exercise.safetyNote && <p className={styles.safety}>{exercise.safetyNote}</p>}{exercise.visuals && <ExerciseVisuals visuals={exercise.visuals} />}<p className={styles.note}>Practice in a way that feels comfortable. You can pause, finish early, or take a break at any time.</p>{exercise.category === 'reading-aloud' && <ButtonLink to="/reading" variant="secondary">Explore more reading passages</ButtonLink>}</section>
+        {hasMirror && <CameraMirror />}
         <section className={styles.timerPanel} aria-labelledby="timer-title">
           <h2 id="timer-title">Your practice time</h2>
           <label htmlFor="practice-duration">Duration (seconds)</label>

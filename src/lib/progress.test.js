@@ -85,3 +85,17 @@ test('seven-day windows use calendar arithmetic across daylight saving and year 
     assert.equal(result.days[6].dateKey, '2027-01-02')
   } finally { process.env.TZ = 'Asia/Kolkata' }
 })
+
+test('mouth/jaw sessions join existing activity totals, daily chart data, and category history', () => {
+  const result = summarizeProgress([
+    session('existing', 10, 60),
+    session('jaw', 10, 90, { exerciseId: 'relaxed-jaw-release', exerciseCategory: 'mouth-jaw' }),
+    session('archived-jaw', 10, 30, { exerciseId: 'retired-jaw-activity', exerciseCategory: 'mouth-jaw' }),
+  ], [], now)
+  assert.equal(result.completedSessions, 3)
+  assert.equal(result.durationSeconds, 180)
+  assert.equal(result.days[6].minutes, 3)
+  assert.equal(result.categories.find(category => category.id === 'mouth-jaw').durationSeconds, 120)
+  assert.equal(filterSessionHistory(result.history, { category: 'mouth-jaw' }).length, 2)
+  assert.equal(result.categories.find(category => category.id === 'breathing').durationSeconds, 60)
+})

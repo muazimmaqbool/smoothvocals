@@ -20,3 +20,5 @@
 .warning h2 { font-size: 1.15rem; }
 .warning p { color: var(--theme-copy); margin: 0.75rem 0 1rem; font-size: 0.85rem; }
 @media (min-width: 1100px) { .columns { grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); } }
+.safety { margin-top: 1rem; padding: 1rem; border: 1px solid var(--theme-accent-line); border-radius: 0.75rem; background: var(--theme-accent-soft); color: var(--theme-accent-strong); font-size: 0.85rem; line-height: 1.8; }
+@media (min-width: 1100px) { .hasMirror { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hasMirror .timerPanel { grid-column: 1 / -1; } }

@@ -13,7 +13,7 @@ export function summarizeProgress(sessions, reflections, now = new Date()) {
     const reflection = reflectionsBySession.get(session.id)
     return {
       ...session,
-      category: session.kind === 'reading' ? 'reading-aloud' : exercise?.category ?? 'other',
+      category: session.kind === 'reading' ? 'reading-aloud' : exercise?.category ?? (exerciseCategories.some(category => category.id === session.exerciseCategory) ? session.exerciseCategory : 'other'),
       title: session.kind === 'reading' ? session.passageTitle || 'Reading practice' : session.exerciseTitle || exercise?.title || 'Practice session',
       dateKey: localDateKey(new Date(session.completedAt)),
       confidence: rating(reflection?.confidenceRating),
