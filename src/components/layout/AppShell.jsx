@@ -2,6 +2,7 @@ import { BookOpen, ChartNoAxesCombined, LayoutDashboard, Library, Mic, ShieldChe
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
 import { applyPageSeo } from '../../lib/seo'
+import { AppFooter } from './AppFooter'
 import { DevelopmentNotice } from './DevelopmentNotice'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import styles from './AppShell.module.css'
@@ -69,7 +70,7 @@ export function AppShell() {
           </div>
         </header>
         <main id="main-content" ref={mainRef} tabIndex={-1} className={styles.main}><Outlet /></main>
-        <footer className={styles.footer}>Your voice. Your pace. Your progress.</footer>
+        <AppFooter className={styles.footer} />
       </div>
       <nav aria-label="Mobile navigation" className={styles.bottomNavigation}><NavigationLinks mobile /></nav>
     </div>
