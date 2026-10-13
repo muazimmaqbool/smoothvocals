@@ -73,3 +73,21 @@ Manual checks: open either mirror-speaking activity, open/close the camera, scro
 Tongue twisters use one exercise with two built-in phrases and a custom text option. Custom drafts stay in this browser. Phrase selection is locked until you reset or start a new session; saved sessions retain the practiced text.
 
 Scrolling reading replaces the two reading-aloud library activities. Choose a built-in passage or a local custom draft, then choose scroll speed (pixels/second) and duration. Text moves on the left with timer controls on the right on desktop; mobile shows timer controls first. Pause stops movement and active time. Text stays at the end rather than looping. Sessions use the existing reflection and local storage flow; no reading-speed score is measured. The separate Reading Practice page remains available.
+
+## Phone camera and microphone testing
+
+An HTTP Wi-Fi URL such as http://192.168.29.58:5173 cannot access a phone camera or microphone. Both need a trusted HTTPS page and permission. This restriction comes from the browser, not the app. Opening localhost on the phone points to the phone itself, not the development computer.
+
+For local testing, install mkcert following its official instructions at https://github.com/FiloSottile/mkcert. In the project folder run:
+
+~~~powershell
+mkcert -install
+New-Item -ItemType Directory -Force .certs
+mkcert -key-file .certs/dev-key.pem -cert-file .certs/dev-cert.pem localhost 127.0.0.1 192.168.29.58
+mkcert -CAROOT
+npm run dev:https
+~~~
+
+Stop the existing HTTP dev server first. Copy only rootCA.pem from the directory printed by mkcert -CAROOT to your test phone and install/trust it as a CA certificate using the phone's certificate settings. On iOS also enable full trust for that root certificate in Certificate Trust Settings. Never copy rootCA-key.pem or dev-key.pem to the phone or share them. The .certs directory is ignored by Git. Then open https://192.168.29.58:5173 on the phone and allow camera/microphone access. A certificate warning means the certificate is not yet trusted; complete the trust setup rather than relying on bypassing the warning. Regenerate the certificate if your computer's LAN IP changes. Use the phone's full browser rather than an embedded in-app browser.
+
+HTTP and HTTPS have separate browser storage, so existing HTTP sessions and recordings remain at the HTTP address and will not automatically appear at the HTTPS address. A deployed HTTPS version is another way to test without installing a local certificate. Physical iOS/Android camera and audio behavior still needs testing on those devices.

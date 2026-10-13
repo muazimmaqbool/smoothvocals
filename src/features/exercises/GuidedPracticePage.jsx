@@ -50,10 +50,28 @@ function PracticeSession({ exercise }) {
   const hasMirror = exercise.category === 'mirror-speaking'
   const locked = clock.status !== 'idle' && !saved
   const validDuration = Number.isInteger(Number(duration)) && Number(duration) >= 1 && Number(duration) <= 3600
+  const pageRef = useRef(null)
+  const timerRef = useRef(null)
   const reflectionRef = useRef(null)
   const warningRef = useRef(null)
   const blocker = useBlocker(({ currentLocation, nextLocation }) => locked && currentLocation.pathname !== nextLocation.pathname)
   const session = clock.status === 'finished' ? { id: sessionId, kind: 'exercise', exerciseId: exercise.id, exerciseTitle: isScrolling ? `Scrolling reading: ${passageSelection === 'custom' ? 'Your own text' : selectedPassage.title}` : isTwister ? `Tongue twisters: ${twisterSelection === 'custom' ? 'Your own phrase' : selectedTwister.title}` : exercise.title, ...(isScrolling ? { practiceText: readingText, passageId: passageSelection === 'custom' ? undefined : passageSelection, textSource: passageSelection === 'custom' ? 'custom' : 'built-in', scrollSpeed } : {}), ...(isTwister ? { practiceText: twisterText, textSource: twisterSelection === 'custom' ? 'custom' : 'built-in' } : {}), exerciseCategory: exercise.category, startedAt: clock.startedAt, completedAt: clock.completedAt, durationSeconds: clock.elapsedMs / 1000, plannedDurationSeconds: clock.durationSeconds, completionReason: clock.completionReason } : null
+
+  useEffect(() => {
+    const panel = timerRef.current
+    const update = () => pageRef.current?.style.setProperty('--practice-timer-height', panel.getBoundingClientRect().height + 'px')
+    update()
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(update) : null
+    observer?.observe(panel)
+    window.addEventListener('resize', update)
+    return () => { observer?.disconnect(); window.removeEventListener('resize', update) }
+  }, [])
+
+  function startPractice() {
+    if (!validDuration || !validText) return
+    clock.start(Number(duration))
+    if (isScrolling || hasMirror) requestAnimationFrame(() => document.getElementById(isScrolling ? 'scrolling-reader' : 'camera-panel')?.scrollIntoView({ block: 'start' }))
+  }
 
   useEffect(() => {
     if (clock.status === 'finished') reflectionRef.current?.focus()
@@ -82,23 +100,23 @@ function PracticeSession({ exercise }) {
   const remainingDisplay = formatElapsed(Math.ceil(remaining / 1000) * 1000)
 
   return (
-    <div className={styles.page}>
+    <div ref={pageRef} className={`${styles.page} ${(isScrolling || hasMirror) && (clock.status === 'running' || clock.status === 'paused') ? styles.mobileActive : ''}`}>
       <PageHeading eyebrow={exerciseCategories.find((item) => item.id === exercise.category).label} title={exercise.title} description={exercise.description} />
       <ButtonLink to="/exercises" variant="secondary">Back to exercise library</ButtonLink>
       <div className={`${styles.practiceLayout} ${hasMirror ? styles.withMirror : ''}`}>
         <div className={styles.practiceContent}>
           <div className={`${styles.columns} ${hasMirror ? styles.mirrorInformation : ''} ${isScrolling ? styles.scrollingColumns : ''}`}>
-            <section className={styles.instructions} aria-labelledby="instructions-title"><h2 id="instructions-title">A gentle guide</h2><ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol>{isTwister && <TongueTwisterPicker selection={twisterSelection} customText={customTwister} text={twisterText} disabled={clock.status !== 'idle'} error={draftError} onSelect={setTwisterSelection} onCustomText={value => { setCustomTwister(value); setDraftError(saveTongueTwisterDraft(value) ? '' : 'Your draft could not be saved. Keep a copy before leaving this page.') }} />}{isScrolling && <ScrollingReading selection={passageSelection} customText={customReading} text={readingText} disabled={clock.status !== 'idle'} error={readingDraftError} clock={clock} speed={scrollSpeed} onSelect={setPassageSelection} onCustomText={value => { setCustomReading(value); try { localStorage.setItem('smoothvocals-scrolling-draft', value); setReadingDraftError('') } catch { setReadingDraftError('Your draft could not be saved. Keep a copy before leaving.') } }} />}<p className={styles.note}>Practice in a way that feels comfortable. You can pause, finish early, or take a break at any time.</p>{exercise.category === 'reading-aloud' && <ButtonLink to="/reading" variant="secondary">Explore more reading passages</ButtonLink>}</section>
-            <section className={`${styles.timerPanel} ${isScrolling ? styles.scrollingTimer : ''}`} aria-labelledby="timer-title">
+            <section className={styles.instructions} aria-labelledby="instructions-title"><details open={isScrolling || hasMirror ? undefined : true}><summary id="instructions-title" className={styles.guideHeading}>A gentle guide</summary><ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol></details>{isTwister && <TongueTwisterPicker selection={twisterSelection} customText={customTwister} text={twisterText} disabled={clock.status !== 'idle'} error={draftError} onSelect={setTwisterSelection} onCustomText={value => { setCustomTwister(value); setDraftError(saveTongueTwisterDraft(value) ? '' : 'Your draft could not be saved. Keep a copy before leaving this page.') }} />}{isScrolling && <ScrollingReading selection={passageSelection} customText={customReading} text={readingText} disabled={clock.status !== 'idle'} error={readingDraftError} clock={clock} speed={scrollSpeed} onSelect={setPassageSelection} onCustomText={value => { setCustomReading(value); try { localStorage.setItem('smoothvocals-scrolling-draft', value); setReadingDraftError('') } catch { setReadingDraftError('Your draft could not be saved. Keep a copy before leaving.') } }} />}<p className={styles.note}>Practice in a way that feels comfortable. You can pause, finish early, or take a break at any time.</p>{exercise.category === 'reading-aloud' && <ButtonLink to="/reading" variant="secondary">Explore more reading passages</ButtonLink>}</section>
+            <section ref={timerRef} className={`${styles.timerPanel} ${isScrolling ? styles.scrollingTimer : ''}`} aria-labelledby="timer-title">
               <h2 id="timer-title">Your practice time</h2>
-              {isScrolling && <div><label htmlFor="scroll-speed">Scroll speed: {scrollSpeed} pixels/second</label><input id="scroll-speed" type="range" min="5" max="100" step="1" value={scrollSpeed} disabled={clock.status !== 'idle'} onChange={event => setScrollSpeed(Number(event.target.value))} /><p className={styles.note}>Lower values move the text more slowly. Choose before starting; this is a scroll setting, not a measured reading speed.</p></div>}
+              {isScrolling && <div className={styles.scrollSettings}><label htmlFor="scroll-speed">Scroll speed: {scrollSpeed} pixels/second</label><input id="scroll-speed" type="range" min="5" max="100" step="1" value={scrollSpeed} disabled={clock.status !== 'idle'} onChange={event => setScrollSpeed(Number(event.target.value))} /><p className={styles.note}>Lower values move the text more slowly. Choose before starting; this is a scroll setting, not a measured reading speed.</p></div>}
               <label htmlFor="practice-duration">Duration (seconds)</label>
               <input id="practice-duration" type="number" inputMode="numeric" min="1" max="3600" step="1" value={duration} disabled={clock.status !== 'idle'} aria-describedby="duration-help" aria-invalid={!validDuration} onChange={(event) => setDuration(event.target.value)} />
               <p id="duration-help" className={styles.note}>{validDuration ? `Suggested: ${exercise.estimatedDurationSeconds / 60} minutes. Adjust before starting (1-3600 seconds).` : 'Choose a whole number from 1 to 3600 seconds before starting.'}</p>
               <span className={styles.timeLabel}>Time remaining</span><span role="timer" aria-label={`Time remaining ${remainingDisplay}`} className={styles.time}>{remainingDisplay}</span>
               <p className={styles.activeTime}>Active practice: {formatElapsed(clock.elapsedMs)}</p>
               <div className={styles.controls}>
-                {clock.status === 'idle' && <Button disabled={!validDuration || !validText} onClick={() => { if (validDuration && validText) clock.start(Number(duration)) }}><Play size={17} aria-hidden="true" />Start practice</Button>}
+                {clock.status === 'idle' && <Button disabled={!validDuration || !validText} onClick={startPractice}><Play size={17} aria-hidden="true" />Start practice</Button>}
                 {clock.status === 'running' && <Button onClick={clock.pause}><Pause size={17} aria-hidden="true" />Pause</Button>}
                 {clock.status === 'paused' && <Button onClick={clock.resume}><Play size={17} aria-hidden="true" />Resume</Button>}
                 {(clock.status === 'running' || clock.status === 'paused') && <Button disabled={clock.elapsedMs <= 0} variant="secondary" onClick={clock.finish}>Finish early</Button>}
@@ -110,7 +128,7 @@ function PracticeSession({ exercise }) {
           {session && !saved && <section ref={reflectionRef} tabIndex={-1} className={styles.reflection}><p className={styles.completionSummary}>Active practice to save: {(session.durationSeconds / 60).toLocaleString(undefined, { maximumFractionDigits: 2 })} minutes ({session.completionReason === 'timer' ? 'timer completed' : 'finished early'}).</p><SessionReflectionForm key={session.id} session={session} onSaved={() => setSaved(true)} onSavingChange={setSaving} /></section>}
           {saved && <section className={styles.success} role="status"><Check size={24} aria-hidden="true" /><div><h2>Practice session saved</h2><p>Your active practice time is included in today's dashboard totals.</p><ButtonLink to="/">View dashboard</ButtonLink></div></section>}
         </div>
-        {hasMirror && <div className={styles.cameraColumn}><CameraMirror /></div>}
+        {hasMirror && <div id="camera-panel" className={styles.cameraColumn}><CameraMirror /></div>}
       </div>
       {blocker.state === 'blocked' && <div ref={warningRef} tabIndex={-1} role="alertdialog" aria-modal="false" aria-labelledby="leave-practice-title" className={styles.warning}><h2 id="leave-practice-title">Leave this unsaved session?</h2><p>Practice is paused or finished. Leaving discards the unsaved time and reflection.</p><div className={styles.controls}><Button disabled={saving} onClick={() => blocker.reset()}>Stay here</Button><Button disabled={saving} variant="secondary" onClick={() => blocker.proceed()}>Leave without saving</Button></div></div>}
     </div>

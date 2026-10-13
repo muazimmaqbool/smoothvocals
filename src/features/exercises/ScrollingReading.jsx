@@ -20,7 +20,7 @@ export function ScrollingReading({ selection, customText, text, onSelect, onCust
   }, [clock.elapsedMs, clock.status, clock.durationSeconds, speed, text])
 
   return (
-    <div className={styles.reader}>
+    <div className={`${styles.reader} ${clock.status === 'running' || clock.status === 'paused' ? styles.active : ''}`}>
       <label htmlFor="scrolling-passage">Choose your text</label>
       <select id="scrolling-passage" value={selection} disabled={disabled} onChange={event => onSelect(event.target.value)}>
         {passages.map(item => <option key={item.id} value={item.id}>{item.length}: {item.title}</option>)}
@@ -33,7 +33,7 @@ export function ScrollingReading({ selection, customText, text, onSelect, onCust
       </div>}
       {error && <p role="alert" className={styles.help}>{error}</p>}
       <p id="scrolling-help" className={styles.help}>{disabled ? 'Text and speed are locked for this session. Reset to change them.' : 'Text starts at the bottom and moves upward only after you start. Choose a pace that feels comfortable.'} Pause to stop the movement and use the arrow keys to review the text.</p>
-      <div ref={viewportRef} tabIndex={0} className={styles.viewport} role="region" aria-label="Scrolling passage" aria-describedby="scrolling-help">
+      <div id="scrolling-reader" ref={viewportRef} tabIndex={0} className={styles.viewport} role="region" aria-label="Scrolling passage" aria-describedby="scrolling-help">
         <div className={styles.text}>{rows.length ? rows.map((row, index) => <div key={index} className={styles.row}>{row}</div>) : 'Add your text above to begin.'}</div>
       </div>
       <p className={styles.help}>The text stops scrolling at the end. You can finish early or keep practicing until the timer ends.</p>

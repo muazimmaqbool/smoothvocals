@@ -5,7 +5,7 @@ export function selectAudioMimeType(Recorder) {
 }
 
 export function recordingSupportMessage(environment = globalThis) {
-  if (!environment.isSecureContext) return 'Microphone recording requires localhost or HTTPS. Open this app on localhost or a secure HTTPS address.'
+  if (!environment.isSecureContext) return 'Microphone recording requires localhost or HTTPS. On a phone, an HTTP Wi-Fi address (such as http://192.168.x.x) is blocked. Open a trusted HTTPS address instead; changing microphone permissions cannot enable recording over HTTP.'
   if (!environment.navigator?.mediaDevices?.getUserMedia || typeof environment.MediaRecorder !== 'function') return 'This browser does not support microphone recording. Try a current browser with MediaRecorder and microphone support. Saved recordings are still available below.'
   return ''
 }

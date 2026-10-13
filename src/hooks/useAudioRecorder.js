@@ -8,7 +8,9 @@ export function useAudioRecorder() {
   useEffect(() => {
     const instance = createAudioRecorder({ getUserMedia: (constraints) => navigator.mediaDevices.getUserMedia(constraints), Recorder: globalThis.MediaRecorder, onChange: setState, onError: setError })
     controller.current = instance
-    return () => { instance.dispose(); controller.current = null }
+    const stopOnLeave = () => { instance.cancelRequest(); instance.stop() }
+    window.addEventListener('pagehide', stopOnLeave)
+    return () => { window.removeEventListener('pagehide', stopOnLeave); instance.dispose(); controller.current = null }
   }, [])
   const record = useCallback(() => { void controller.current?.record() }, [])
   const stop = useCallback(() => controller.current?.stop(), [])

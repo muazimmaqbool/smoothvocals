@@ -32,3 +32,22 @@
 
 @media (min-width: 1100px) { .scrollingTimer { position: sticky; top: 1rem; } }
 @media (max-width: 1099px) { .scrollingColumns .scrollingTimer { grid-row: 1; } }
+
+.guideHeading { font-size: 1.15rem; font-weight: 600; cursor: pointer; margin-bottom: 1rem; }
+.guideHeading:focus-visible { outline: 2px solid var(--theme-focus); outline-offset: 4px; }
+@media (max-width: 1099px) {
+  .withMirror .cameraColumn { grid-row: 1; }
+  .scrollingColumns .scrollingTimer { grid-row: auto; }
+}
+@media (max-width: 639px) {
+  .page, .columns, .practiceContent, .practiceLayout { gap: 1rem; }
+  .instructions, .timerPanel, .reflection { padding: 1rem; }
+  .mobileActive { padding-bottom: calc(var(--practice-timer-height, 10rem) + 1.5rem); }
+  .mobileActive .timerPanel { position: fixed; z-index: 25; left: 0.75rem; right: 0.75rem; bottom: calc(5.5rem + env(safe-area-inset-bottom)); padding: 0.75rem; max-height: 35dvh; overflow-y: auto; box-shadow: 0 -4px 24px #0002; }
+  .mobileActive .timerPanel h2, .mobileActive .timerPanel > label, .mobileActive .timerPanel > input, .mobileActive .scrollSettings, .mobileActive .timerPanel .note, .mobileActive .status, .mobileActive .activeTime { display: none; }
+  .mobileActive .timerPanel .controls { display: flex; gap: 0.5rem; }
+  .mobileActive .timeLabel { display: inline; margin: 0 0.5rem 0 0; }
+  .mobileActive .time { display: inline; font-size: 1.5rem; }
+  .mobileActive .controls { margin-top: 0.5rem; }
+  .cameraColumn { scroll-margin-top: 0.75rem; }
+}
