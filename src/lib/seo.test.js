@@ -16,7 +16,7 @@ test('every public page has a distinct title, description, and clean absolute ca
 })
 
 test('private pages, invalid exercise IDs and unknown routes are not indexable', () => {
-  for (const path of ['/recordings', '/progress', '/practice/invalid', '/unknown', '/__error__']) {
+  for (const path of ['/dashboard', '/recordings', '/progress', '/practice/invalid', '/unknown', '/__error__']) {
     assert.equal(getPageSeo(path).robots, 'noindex, follow')
     assert.equal(getPageSeo(path).canonical, null)
     assert.ok(!publicPaths.includes(path))

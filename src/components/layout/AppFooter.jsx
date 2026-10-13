@@ -11,6 +11,7 @@ export function AppFooter({ className = '' }) {
         <div className={styles.identity}>
           <Link to="/" className={styles.brand} aria-label="SmoothVocals home"><Waves size={20} aria-hidden="true" />SmoothVocals</Link>
           <p>Your voice. Your pace. Your progress.</p>
+          <p className={styles.development}><strong>SmoothVocals is still under development.</strong> Feel free to share your feedback and suggestions.</p>
           <p className={styles.privacy}><ShieldCheck size={15} aria-hidden="true" />Your practice data stays in this browser.</p>
         </div>
         <div className={styles.details}>
@@ -18,7 +19,7 @@ export function AppFooter({ className = '' }) {
             <a href="https://www.linkedin.com/in/muazim-maqbool" target="_blank" rel="noopener noreferrer" aria-label="Contact developer on LinkedIn (opens in a new tab)">Contact developer<ExternalLink size={14} aria-hidden="true" /></a>
             <a href="mailto:muazimmaqbool7@gmail.com?subject=SmoothVocals%20feedback"><Mail size={15} aria-hidden="true" />Email feedback</a>
           </nav>
-          <p>? {copyrightYear} SmoothVocals ? Built by Muazim Maqbool</p>
+          <p>&copy; {copyrightYear} SmoothVocals &middot; Built by Muazim Maqbool</p>
         </div>
       </div>
     </footer>

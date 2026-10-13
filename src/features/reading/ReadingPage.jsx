@@ -135,7 +135,7 @@ export function ReadingPage() {
       </section>
 
       {session && !saved && <section ref={reflectionRef} tabIndex={-1} className={styles.reflection}><SessionReflectionForm key={session.id} session={session} onSaved={() => setSaved(true)} onSavingChange={setSaving} submitLabel="Save reading session" /></section>}
-      {saved && <section className={styles.success} role="status"><Check size={24} aria-hidden="true" /><div><h2>Reading session saved</h2><p className={styles.successDescription}>Your active reading time and reflection are included in today's dashboard totals.</p><ButtonLink to="/">View dashboard</ButtonLink></div></section>}
+      {saved && <section className={styles.success} role="status"><Check size={24} aria-hidden="true" /><div><h2>Reading session saved</h2><p className={styles.successDescription}>Your active reading time and reflection are included in today's dashboard totals.</p><ButtonLink to="/dashboard">View dashboard</ButtonLink></div></section>}
       {blocker.state === 'blocked' && <div ref={warningRef} tabIndex={-1} className={styles.navigationWarning} role="alertdialog" aria-modal="false" aria-labelledby="leave-title"><h2 id="leave-title">Leave this unsaved session?</h2><p className={styles.warningDescription}>Your stopwatch is paused. Leaving discards this session's time and reflection; your custom text draft stays.</p><div className={styles.controls}><Button disabled={saving} onClick={() => blocker.reset()}>Stay here</Button><Button variant="secondary" disabled={saving} onClick={() => blocker.proceed()}>Leave without saving</Button></div></div>}
     </div>
   )

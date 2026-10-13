@@ -126,7 +126,7 @@ function PracticeSession({ exercise }) {
             </section>
           </div>
           {session && !saved && <section ref={reflectionRef} tabIndex={-1} className={styles.reflection}><p className={styles.completionSummary}>Active practice to save: {(session.durationSeconds / 60).toLocaleString(undefined, { maximumFractionDigits: 2 })} minutes ({session.completionReason === 'timer' ? 'timer completed' : 'finished early'}).</p><SessionReflectionForm key={session.id} session={session} onSaved={() => setSaved(true)} onSavingChange={setSaving} /></section>}
-          {saved && <section className={styles.success} role="status"><Check size={24} aria-hidden="true" /><div><h2>Practice session saved</h2><p>Your active practice time is included in today's dashboard totals.</p><ButtonLink to="/">View dashboard</ButtonLink></div></section>}
+          {saved && <section className={styles.success} role="status"><Check size={24} aria-hidden="true" /><div><h2>Practice session saved</h2><p>Your active practice time is included in today's dashboard totals.</p><ButtonLink to="/dashboard">View dashboard</ButtonLink></div></section>}
         </div>
         {hasMirror && <div id="camera-panel" className={styles.cameraColumn}><CameraMirror /></div>}
       </div>

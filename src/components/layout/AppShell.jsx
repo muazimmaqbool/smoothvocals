@@ -1,4 +1,4 @@
-import { BookOpen, ChartNoAxesCombined, LayoutDashboard, Library, Mic, ShieldCheck, Waves } from 'lucide-react'
+import { BookOpen, ChartNoAxesCombined, House, LayoutDashboard, Library, Mic, ShieldCheck, Waves } from 'lucide-react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
 import { applyPageSeo } from '../../lib/seo'
@@ -8,7 +8,8 @@ import { ThemeToggle } from '../ui/ThemeToggle'
 import styles from './AppShell.module.css'
 
 const navigation = [
-  { to: '/', label: 'Dashboard', shortLabel: 'Home', icon: LayoutDashboard },
+  { to: '/', label: 'Home', shortLabel: 'Home', icon: House },
+  { to: '/dashboard', label: 'Dashboard', shortLabel: 'Today', icon: LayoutDashboard },
   { to: '/exercises', label: 'Exercise Library', shortLabel: 'Exercises', icon: Library },
   { to: '/reading', label: 'Reading Practice', shortLabel: 'Reading', icon: BookOpen },
   { to: '/recordings', label: 'Recordings', shortLabel: 'Recordings', icon: Mic },

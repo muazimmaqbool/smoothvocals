@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import { RouteErrorPage } from '../components/ui/RouteErrorPage'
 import { AppShell } from '../components/layout/AppShell'
 import { PlaceholderPage } from '../components/ui/PlaceholderPage'
+import { HomePage } from '../features/home/HomePage'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
 import { ExerciseLibraryPage } from '../features/exercises/ExerciseLibraryPage'
 import { GuidedPracticePage } from '../features/exercises/GuidedPracticePage'
@@ -14,7 +15,8 @@ export const router = createBrowserRouter([
     element: <AppShell />,
     errorElement: <RouteErrorPage />,
     children: [
-      { index: true, element: <DashboardPage /> },
+      { index: true, element: <HomePage /> },
+      { path: 'dashboard', element: <DashboardPage /> },
       { path: 'exercises', element: <ExerciseLibraryPage /> },
       { path: 'practice/:exerciseId', element: <GuidedPracticePage /> },
       { path: 'reading', element: <ReadingPage /> },

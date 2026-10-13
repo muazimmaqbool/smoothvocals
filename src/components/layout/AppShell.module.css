@@ -22,7 +22,7 @@
 .localBadge { display: none; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--theme-muted); }
 .main { flex: 1; width: 100%; max-width: 80rem; margin: 0 auto; padding: 2rem 1.25rem; outline: none; }
 .footer { margin-top: auto; }
-.bottomNavigation { position: fixed; bottom: 0; inset-inline: 0; z-index: 20; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.15rem; padding: 0.5rem 0.35rem calc(0.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--theme-line); background: var(--theme-surface); }
+.bottomNavigation { position: fixed; bottom: 0; inset-inline: 0; z-index: 20; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.15rem; padding: 0.5rem 0.35rem calc(0.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--theme-line); background: var(--theme-surface); }
 .mobileLink { flex-direction: column; gap: 0.35rem; min-width: 0; padding: 0.5rem 0.1rem; font-size: 0.65rem; }
 @media (min-width: 640px) { .main { padding: 2.5rem; } .header { padding-inline: 2.5rem; } .localBadge { display: inline-flex; } }
 @media (min-width: 1024px) {

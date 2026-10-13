@@ -9,3 +9,6 @@
 .links a:hover { color: var(--theme-accent); text-decoration: underline; text-underline-offset: 4px; }
 @media (min-width: 640px) { .inner { padding-inline: 2.5rem; } }
 @media (min-width: 1100px) { .inner { flex-direction: row; align-items: center; justify-content: space-between; } .details { text-align: right; } .links { justify-content: flex-end; } }
+
+.development { max-width: 32rem; }
+.development strong { color: var(--theme-copy); font-weight: 600; }

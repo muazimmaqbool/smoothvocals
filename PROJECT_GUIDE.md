@@ -513,3 +513,7 @@ Connection: GuidedPracticePage ? CameraMirror ? useCameraMirror ? cameraMirror ?
 ## Scrolling reading exercise
 
 `features/exercises/ScrollingReading.jsx` and its CSS module show passage selection and an upward scrolling text panel. It uses the existing passages from `data/passages.js`. `GuidedPracticePage` supplies the shared countdown, speed, draft, and session-saving flow. `lib/readingScroll.js` converts active time to a scroll position and stops at the end; its test checks pause, resume, completion, and reset. The old reading exercise links redirect to this exercise, and old sessions keep their category and title.
+
+## Home and Dashboard
+
+`features/home/HomePage.jsx` introduces the app, explains its tools and local privacy, and links to the main features. `HomePage.module.css` handles its responsive styling. The router opens Home at `/` and keeps daily practice totals at `/dashboard`. AppShell lists Home above Dashboard; saved-session buttons lead directly to Dashboard.
