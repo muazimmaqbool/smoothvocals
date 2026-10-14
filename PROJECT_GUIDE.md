@@ -10,7 +10,8 @@ The main pages are:
 
 | Address | What the user sees |
 | --- | --- |
-| `/` | Dashboard: today's saved practice and suggested activities. |
+| `/` | Home: introduction, About section, feature links, and FAQs. |
+| `/dashboard` | Dashboard: today's saved practice and suggested activities. |
 | `/exercises` | Exercise library: search and filter the available exercises. |
 | `/practice/:exerciseId` | Guided practice for one exercise. For example, `/practice/breathing`. |
 | `/reading` | Reading practice with built-in passages or the user's own text. |
@@ -63,12 +64,12 @@ CSS Modules are supported by Vite; they do not need another package here. Tests 
 ### Browser features that are not installed packages
 
 - **IndexedDB** stores practice sessions, reflections, and audio in the browser.
-- **localStorage** stores small text settings: the theme preference and custom reading draft.
-- **getUserMedia** asks for permission to use the microphone.
+- **localStorage** stores small text settings: the theme, sidebar preference, and custom text drafts.
+- **getUserMedia** asks for camera or microphone permission, only after the user chooses to open or record.
 - **MediaRecorder** turns microphone input into recorded audio.
 - **Object URLs** give an audio Blob a temporary address so an audio player can play it. The app releases these addresses when finished.
 
-Microphone recording needs localhost or HTTPS, a supported browser, and permission. No package uploads recordings.
+Camera access and microphone recording need a trusted HTTPS address (or localhost on the same device), a supported browser, and permission. An HTTP LAN address on a phone cannot access either device. No package uploads recordings.
 
 ## 3. File structure
 
@@ -83,22 +84,23 @@ smoothvocals/
 |-- README.md
 |-- PROJECT_GUIDE.md
 |-- build/
-|   `-- seoPlugin.js                Generates route metadata and indexing files
+|   `-- seoPlugin.js
 |-- public/
+|   |-- illustrations/
 |   |-- favicon.svg
-|   |-- og-image.png
+|   `-- og-image.png
 |-- src/
-|   |-- main.jsx
 |   |-- app/
 |   |   |-- App.jsx
 |   |   `-- router.jsx
+|   |-- assets/
 |   |-- components/
 |   |   |-- layout/
+|   |   |   |-- AppFooter.jsx
+|   |   |   |-- AppFooter.module.css
 |   |   |   |-- AppShell.jsx
 |   |   |   `-- AppShell.module.css
 |   |   `-- ui/
-|   |       |-- CameraMirror.jsx
-|   |       |-- CameraMirror.module.css
 |   |       |-- ActivityList.jsx
 |   |       |-- ActivityList.module.css
 |   |       |-- AudioPlayer.jsx
@@ -106,16 +108,26 @@ smoothvocals/
 |   |       |-- Button.jsx
 |   |       |-- ButtonLink.jsx
 |   |       |-- ButtonLink.module.css
-|   |       |-- RouteErrorPage.jsx
-|   |       |-- RouteErrorPage.module.css
+|   |       |-- CameraMirror.jsx
+|   |       |-- CameraMirror.module.css
 |   |       |-- PageHeading.jsx
 |   |       |-- PageHeading.module.css
 |   |       |-- PlaceholderPage.jsx
 |   |       |-- PlaceholderPage.module.css
+|   |       |-- RouteErrorPage.jsx
+|   |       |-- RouteErrorPage.module.css
 |   |       |-- SessionReflectionForm.jsx
 |   |       |-- SessionReflectionForm.module.css
 |   |       |-- ThemeToggle.jsx
 |   |       `-- ThemeToggle.module.css
+|   |-- data/
+|   |   |-- .gitkeep
+|   |   |-- exercises.js
+|   |   |-- exercises.test.js
+|   |   |-- faqs.js
+|   |   |-- passages.js
+|   |   |-- routine.js
+|   |   `-- tongueTwisters.js
 |   |-- features/
 |   |   |-- dashboard/
 |   |   |   |-- DashboardPage.jsx
@@ -124,23 +136,30 @@ smoothvocals/
 |   |   |   |-- ExerciseLibraryPage.jsx
 |   |   |   |-- ExerciseLibraryPage.module.css
 |   |   |   |-- GuidedPracticePage.jsx
-|   |   |   `-- GuidedPracticePage.module.css
+|   |   |   |-- GuidedPracticePage.module.css
+|   |   |   |-- ScrollingReading.jsx
+|   |   |   |-- ScrollingReading.module.css
+|   |   |   |-- TongueTwisterPicker.jsx
+|   |   |   `-- TongueTwisterPicker.module.css
+|   |   |-- home/
+|   |   |   |-- HomePage.jsx
+|   |   |   `-- HomePage.module.css
+|   |   |-- progress/
+|   |   |   |-- PracticeChart.jsx
+|   |   |   |-- ProgressPage.jsx
+|   |   |   `-- ProgressPage.module.css
 |   |   |-- reading/
 |   |   |   |-- ReadingPage.jsx
 |   |   |   `-- ReadingPage.module.css
-|   |   |-- recordings/
-|   |   |   |-- RecordingsPage.jsx
-|   |   |   |-- RecordingsPage.module.css
-|   |   |   |-- RecordingCard.jsx
-|   |   |   `-- RecordingCard.module.css
-|   |   `-- progress/
-|   |       |-- ProgressPage.jsx
-|   |       |-- ProgressPage.module.css
-|   |       `-- PracticeChart.jsx
+|   |   `-- recordings/
+|   |       |-- RecordingCard.jsx
+|   |       |-- RecordingCard.module.css
+|   |       |-- RecordingsPage.jsx
+|   |       `-- RecordingsPage.module.css
 |   |-- hooks/
 |   |   |-- .gitkeep
-|   |   |-- useCameraMirror.js
 |   |   |-- useAudioRecorder.js
+|   |   |-- useCameraMirror.js
 |   |   |-- useCountdown.js
 |   |   |-- usePracticeHistory.js
 |   |   |-- useRecordings.js
@@ -148,39 +167,37 @@ smoothvocals/
 |   |   |-- useTheme.js
 |   |   `-- useTodaySummary.js
 |   |-- lib/
-|   |   |-- cameraMirror.js
-|   |   |-- cameraMirror.test.js
 |   |   |-- audioRecorder.js
 |   |   |-- audioRecorder.test.js
+|   |   |-- cameraMirror.js
+|   |   |-- cameraMirror.test.js
 |   |   |-- countdown.js
 |   |   |-- countdown.test.js
+|   |   |-- db.js
 |   |   |-- id.js
 |   |   |-- id.test.js
-|   |   |-- db.js
-|   |   |-- seo.js
-|   |   |-- seo.test.js
 |   |   |-- progress.js
 |   |   |-- progress.test.js
+|   |   |-- readingScroll.js
+|   |   |-- readingScroll.test.js
 |   |   |-- recordings.js
+|   |   |-- seo.js
+|   |   |-- seo.test.js
 |   |   |-- sessionCalculations.js
 |   |   |-- sessionCalculations.test.js
 |   |   |-- sessions.js
 |   |   |-- stopwatch.js
 |   |   |-- stopwatch.test.js
 |   |   `-- theme.js
-|   |-- data/
-|   |   |-- .gitkeep
-|   |   |-- exercises.js
-|   |   |-- exercises.test.js
-|   |   |-- passages.js
-|   |   `-- routine.js
 |   |-- styles/
 |   |   `-- index.css
-|   `-- types/
-|       `-- index.js
-|-- node_modules/                   Downloaded packages; generated by npm
+|   |-- types/
+|   |   `-- index.js
+|   `-- main.jsx
+|-- .certs/                         Optional private HTTPS certificates; ignored by Git
+|-- node_modules/                   Installed packages; generated by npm
 |-- dist/                           Production output; generated by Vite
-`-- .git/                           Git's version history and internal files
+`-- .git/                           Git history and internal files
 ```
 
 ## 4. Role of each file
@@ -192,9 +209,9 @@ Paths in the tables below are relative to the folder shown in each heading.
 | File | Role |
 | --- | --- |
 | `index.html` | The starting HTML page. Contains the `root` element where React places the app and loads `src/main.jsx`. |
-| `package.json` | Lists direct dependencies and commands such as `dev`, `build`, `lint`, and `test`. |
+| `package.json` | Lists direct dependencies and commands such as `dev`, `dev:https`, `build`, `lint`, and `test`. |
 | `package-lock.json` | Records exact installed package versions, including packages needed by other packages. npm maintains it. |
-| `vite.config.js` | Configures Vite, React support, and the SEO build plugin. |
+| `vite.config.js` | Configures Vite, React, SEO generation, and optional HTTPS using local certificates. Uses port 5173 and reports if that port is already busy. |
 | `build/seoPlugin.js` | Gives each built route its own HTML metadata and generates robots.txt and sitemap.xml in dist. |
 | `public/favicon.svg` | The small SmoothVocals icon shown in browser tabs. |
 | `public/og-image.png` | The image used when a public page is shared on social platforms. |
@@ -217,13 +234,17 @@ Paths in the tables below are relative to the folder shown in each heading.
 
 | File | Role |
 | --- | --- |
-| `AppShell.jsx` | The frame around pages: brand, desktop sidebar, header, theme button, mobile navigation, and footer. Its `Outlet` is where the current page appears. Also updates the document title and moves focus when the route changes. |
-| `AppShell.module.css` | Styles that frame, switches between desktop and mobile navigation, and hides the frame during focused reading. |
+| `AppShell.jsx` | Manages the expanded sidebar or compact icon rail, remembers the preference, and shows hover/keyboard labels. The frame around pages: brand, desktop sidebar, header, theme button, mobile navigation, and footer. Its `Outlet` is where the current page appears. Also updates the document title and moves focus when the route changes. |
+| `AppShell.module.css` | Styles the full sidebar, compact rail, tooltips, and mobile navigation. Defines `--sidebar-width` so the fixed reading timer follows the layout. Hides the frame during focused reading. |
+| `AppFooter.jsx` | Shows branding, tagline, and copyright on the left; the development message and developer/email text links on the right. There is no information icon or development modal in the header. |
+| `AppFooter.module.css` | Styles the responsive footer and contact link hover colors. |
 
 ### Reusable interface pieces: `src/components/ui`
 
 | File | Role |
 | --- | --- |
+| `CameraMirror.jsx` | Shows the optional mirrored live video, open/close controls, privacy text, and support/error messages. Uses `useCameraMirror`; never records video. |
+| `CameraMirror.module.css` | Styles the camera card and flipped video, including compact phone sizing. |
 | `ActivityList.jsx` | Shows the suggested daily routine from `data/routine.js` with links and icons. |
 | `ActivityList.module.css` | Styles the suggested activity list. |
 | `AudioPlayer.jsx` | Plays either a new recording Blob or saved audio loaded by recording ID. Handles temporary audio URLs and playback errors. |
@@ -231,7 +252,7 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `Button.jsx` | A shared button for actions such as saving, pausing, or deleting. Uses `ButtonLink.module.css`. |
 | `ButtonLink.jsx` | A navigation link that looks like a button. Uses React Router's `Link`. |
 | `ButtonLink.module.css` | Shared primary and secondary button styles used by both button components. |
-| `RouteErrorPage.jsx` | Shows a friendly recovery screen if a route crashes, with reload and dashboard actions. Connected through `router.jsx`. |
+| `RouteErrorPage.jsx` | Shows a friendly recovery screen if a route crashes, with a reload action and a link back to the app entry page. Connected through `router.jsx`. |
 | `RouteErrorPage.module.css` | Styles the recovery page for small and large screens. |
 | `PageHeading.jsx` | A consistent page title, short description, optional small heading, and optional action area. |
 | `PageHeading.module.css` | Styles page headings and their actions. |
@@ -246,14 +267,20 @@ Paths in the tables below are relative to the folder shown in each heading.
 
 | File | Role |
 | --- | --- |
+| `home/HomePage.jsx` | Introduces the app, displays the About and feature sections, and ends with expandable FAQs from `data/faqs.js`. Links to Dashboard and other features. |
+| `home/HomePage.module.css` | Styles the Home hero, cards, privacy note, and FAQ accordion for light/dark themes and phone/desktop layouts. |
 | `dashboard/DashboardPage.jsx` | Shows today's real saved totals, suggested routine, quick links, and browser-storage information. |
 | `dashboard/DashboardPage.module.css` | Styles dashboard cards, columns, and decorative elements. |
 | `exercises/ExerciseLibraryPage.jsx` | Shows exercises from `data/exercises.js`, applies search/category filters, and links each exercise to guided practice. |
 | `exercises/ExerciseLibraryPage.module.css` | Styles library filters, exercise cards, and empty results. |
-| `exercises/GuidedPracticePage.jsx` | Finds the exercise from the URL, displays instructions, manages countdown controls, and shows the shared reflection form after practice. Handles invalid IDs and leaving unsaved work. |
-| `exercises/GuidedPracticePage.module.css` | Styles instructions, countdown, controls, and navigation warnings. |
+| `exercises/GuidedPracticePage.jsx` | Finds the exercise from the URL, displays instructions, manages the shared countdown and reflection flow, and connects the camera, tongue twister picker, and scrolling reader. Reserves room for the compact active timer on phones. Handles invalid IDs and leaving unsaved work. |
+| `exercises/GuidedPracticePage.module.css` | Styles instructions, countdown, and warnings; places camera/text beside controls on desktop and keeps active controls visible above phone navigation. |
+| `exercises/TongueTwisterPicker.jsx` | Lets users choose either built-in tongue twister or their own text, with a plain-text preview and locked selection during practice. |
+| `exercises/TongueTwisterPicker.module.css` | Styles the phrase picker, custom text field, and preview. |
+| `exercises/ScrollingReading.jsx` | Selects built-in/custom text and moves short word rows upward using the shared countdown's active time. Pausing stops movement. |
+| `exercises/ScrollingReading.module.css` | Makes the text enter from the bottom, hides the scrollbar, and sizes the reader for phones. |
 | `reading/ReadingPage.jsx` | Lets users choose a passage or paste text, adjust reading appearance, enter focus mode, use the stopwatch, and save through the shared reflection form. Preserves the custom draft. |
-| `reading/ReadingPage.module.css` | Styles passage selection, reading text, appearance controls, stopwatch, and focus mode. |
+| `reading/ReadingPage.module.css` | Styles the reading view and fixed timer dock. The dock stays above mobile navigation and shifts with the sidebar width; measured spacing keeps the end of the page accessible. |
 | `recordings/RecordingsPage.jsx` | Coordinates microphone recording, status, preview, naming, saving, and the list of saved recordings. Handles unsaved work and useful error messages. |
 | `recordings/RecordingsPage.module.css` | Styles recording controls, preview, messages, and the recording list area. |
 | `recordings/RecordingCard.jsx` | Shows one saved recording with date, duration, audio playback, rename, and confirmed deletion. |
@@ -268,7 +295,8 @@ The `.gitkeep` files in `src/hooks` and `src/data` are empty placeholders left f
 
 | File | Role |
 | --- | --- |
-| `useAudioRecorder.js` | Connects the audio recorder helper to React state. Exposes record, stop, cancel, and discard controls, and cleans up when the component leaves the screen. |
+| `useCameraMirror.js` | Connects camera state and controls to React. Closes the stream on pagehide and disposes it when the component unmounts. |
+| `useAudioRecorder.js` | Connects the audio recorder helper to React state. Exposes record, stop, cancel, and discard controls, and stops/cancels on pagehide, and cleans up when the component leaves the screen. |
 | `useCountdown.js` | Connects the countdown helper to the guided practice interface and refreshes the displayed time. |
 | `usePracticeHistory.js` | Loads sessions and reflections for progress. Provides loading/error state and refreshes when practice changes or the window regains focus. |
 | `useRecordings.js` | Loads saved recording metadata and provides refresh/loading/error state. |
@@ -282,6 +310,8 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 
 | File | Role |
 | --- | --- |
+| `cameraMirror.js` | Owns the live stream, requests front-camera video without audio, prevents duplicate requests, and stops late streams after closing. Provides useful support/permission errors. |
+| `cameraMirror.test.js` | Checks explicit permission requests, camera constraints, duplicate prevention, errors, late responses, and track cleanup. |
 | `audioRecorder.js` | Manages microphone permission, recording states, supported audio formats, audio chunks, elapsed time, and cleanup. Converts common browser errors into helpful messages. |
 | `audioRecorder.test.js` | Checks recording lifecycle, permission errors, format selection, empty recordings, overlapping requests, and resource cleanup using controlled test objects. |
 | `countdown.js` | Adds a planned duration and timer completion to the stopwatch logic. Tracks actual active time and supports finishing early. |
@@ -293,6 +323,8 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 | `seo.test.js` | Checks public/private route metadata, canonical URLs, sitemap route choices, and sharing information. |
 | `progress.js` | Calculates totals, local-date daily data, category time, rating averages, and filtered history. Has no screen-rendering code. |
 | `progress.test.js` | Checks zero days, categories, missing ratings, local dates, filtering, deletion recalculation, and daylight-saving/year boundaries. |
+| `readingScroll.js` | Converts active time and pixel speed to a scroll position. Splits text into rows of 3-5 words, except texts shorter than three words, without losing word order. |
+| `readingScroll.test.js` | Checks movement with pause/resume/reset, end limits, invalid values, and word grouping. |
 | `recordings.js` | Reads, saves, renames, and deletes recording metadata and audio Blobs in IndexedDB. Does not change practice sessions. |
 | `sessionCalculations.js` | Calculates active practice time and completed activity count for today's local date. |
 | `sessionCalculations.test.js` | Checks today's totals, invalid durations, local midnight, and daylight-saving boundaries. |
@@ -307,7 +339,9 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 | --- | --- |
 | `exercises.js` | Defines exercise categories, titles, instructions, descriptions, suggested durations, and the library's filtering helper. |
 | `exercises.test.js` | Checks exercise IDs, required information, category coverage, and filtering. |
-| `passages.js` | Contains the built-in short, medium, and long reading passages. |
+| `faqs.js` | Stores the Home page's questions and answers about practice, privacy, media permissions, and feedback. |
+| `tongueTwisters.js` | Stores the two built-in phrases and helpers for loading/saving a custom draft in localStorage. |
+| `passages.js` | Contains the built-in short, medium, and long passages shared by Reading Practice and Scrolling reading. |
 | `routine.js` | Contains the dashboard's four suggested activities, durations, and destination links. These are suggestions, not saved sessions. |
 
 ### Shared styling and data descriptions
@@ -333,6 +367,16 @@ index.html
 ```
 
 An arrow means that the earlier piece loads, uses, or passes information to the next piece. The page changes inside the same shared layout when users follow navigation links.
+
+### Home, navigation, and footer
+
+```text
+router.jsx -> HomePage -> data/faqs.js -> expandable questions and answers
+AppShell -> expanded sidebar OR compact icon rail -> route links
+AppShell -> AppFooter -> developer and email links
+```
+
+Home comes before Dashboard in navigation. The sidebar toggle is inside the sidebar. Collapsing it leaves the icons visible; hovering or focusing an icon shows its label. Escape dismisses the label. The preference is kept after reload. Phones use bottom navigation instead of the desktop sidebar. Contact links live in the footer; there is no top-bar information button.
 
 ### Choosing and saving an exercise
 
@@ -360,6 +404,8 @@ Finished reading -> SessionReflectionForm -> lib/sessions.js -> IndexedDB
 ```
 
 Reading shares the same reflection form and session storage as guided exercises. That is why saved reading time appears in dashboard and progress totals too. Reading sessions are grouped under the Reading aloud category.
+
+The reading timer stays visible at the bottom while scrolling, including focus view. A ResizeObserver measures the timer panel so the page can reserve enough room for it.
 
 The custom text draft is separately stored in localStorage. Keeping a draft is not the same as saving a completed practice session. Pasted text is displayed as text, so pasted HTML tags do not become page elements.
 
@@ -432,9 +478,12 @@ Small preferences use localStorage instead:
 | Key | Saved value |
 | --- | --- |
 | `speaksteady-theme` | `light` or `dark`. |
-| `speaksteady-reading-draft` | The user's custom reading text draft. |
+| `speaksteady-reading-draft` | Custom text for the separate Reading Practice page. |
+| `smoothvocals-scrolling-draft` | Custom text for Scrolling reading. |
+| `smoothvocals-tongue-twister-draft` | Custom tongue twister text. |
+| `smoothvocals-sidebar-open` | `true` for the full sidebar, `false` for the compact icon rail. |
 
-Audio is never stored in localStorage. Data belongs to the current browser and site address; changing the port or clearing browser storage can separate or remove it. There is no cloud backup.
+Audio is never stored in localStorage. Data belongs to the current browser and site address; changing the browser, host, port, or HTTP/HTTPS protocol uses separate storage; clearing storage can remove it. There is no cloud backup.
 
 ## 7. Running the project and checks
 
@@ -449,6 +498,8 @@ npm run dev
 
 | Command | What it does |
 | --- | --- |
+| `npm run dev` | Starts the HTTP development server. Basic practice works on a phone over Wi-Fi; camera and microphone need HTTPS. |
+| `npm run dev:https` | Starts Vite with `.certs/dev-key.pem` and `.certs/dev-cert.pem`. Requires creating certificates and trusting the issuing CA on the test phone first; see README. |
 | `npm test` | Runs the `.test.js` files listed in `package.json`, using Node's test runner. |
 | `npm run lint` | Checks source code with Oxlint. |
 | `npm run build` | Creates production files in `dist`. |
@@ -461,6 +512,11 @@ There is no type-check command because this is a JavaScript project. Automated l
 | What you want to change | Start here |
 | --- | --- |
 | Add or edit an exercise | `src/data/exercises.js`. |
+| Change Home/About content | `src/features/home/HomePage.jsx`. |
+| Change FAQs | `src/data/faqs.js`. |
+| Change footer text or contacts | `src/components/layout/AppFooter.jsx` and its CSS module. |
+| Change tongue twister choices | `src/data/tongueTwisters.js`. |
+| Change scrolling word rows or positions | `src/lib/readingScroll.js` and its tests; the reader UI lives in `features/exercises/ScrollingReading.jsx`. |
 | Change built-in reading text | `src/data/passages.js`. |
 | Change the suggested dashboard routine | `src/data/routine.js`. |
 | Change navigation links | `src/components/layout/AppShell.jsx`. Add a matching route in `src/app/router.jsx` if needed. |
@@ -487,7 +543,7 @@ public/og-image.png -> social sharing preview
 public/favicon.svg -> browser tab icon
 ```
 
-The build puts metadata directly in each route's HTML so a sharing service can read it without running React. Actual interactive content still needs JavaScript. Search engines are asked not to index personal progress, recordings, or error pages. The sitemap lists only public pages and built-in exercises. Saved personal information is never copied into SEO metadata.
+The build puts metadata directly in each route's HTML so a sharing service can read it without running React. Actual interactive content still needs JavaScript. Search engines are asked not to index personal Dashboard, Progress, Recordings, or error pages. The sitemap lists only public pages and built-in exercises. Saved personal information is never copied into SEO metadata.
 
 If the public domain changes, update `SITE_URL` in `src/lib/seo.js`, the domain text in the sharing image, and documentation, then rebuild. Follow the README deployment instructions so hosting serves each route's generated HTML.
 
@@ -498,18 +554,32 @@ If the public domain changes, update `SITE_URL` in `src/lib/seo.js`, the domain 
 - `hooks/useCameraMirror.js` connects the helper to React and cleans up on page exit.
 - `components/ui/CameraMirror.jsx` shows the mirrored live video, controls, status, and privacy text.
 - `components/ui/CameraMirror.module.css` styles the camera card and flipped preview.
-- `features/exercises/GuidedPracticePage.jsx` includes the camera only for mirror-speaking exercises. Its CSS module places all practice information on the left and a sticky camera on the right on desktop. Mobile panels stack.
+- `features/exercises/GuidedPracticePage.jsx` includes the camera only for mirror-speaking exercises. Its CSS module places all practice information on the left and a sticky camera on the right on desktop. On phones the camera appears before instructions, and active timer controls sit above bottom navigation.
 
-Connection: GuidedPracticePage ? CameraMirror ? useCameraMirror ? cameraMirror ? browser camera permission. Camera viewing is independent of practice timing and saving. No images or video are saved. Previously saved sessions remain in IndexedDB even when an activity is removed from the library.
+Connection: GuidedPracticePage -> CameraMirror -> useCameraMirror -> cameraMirror -> browser camera permission. Camera viewing is independent of practice timing and saving. No images or video are saved. Previously saved sessions remain in IndexedDB even when an activity is removed from the library.
 
-## Tongue twister choices
+## 11. Tongue twister choices
 
 `data/tongueTwisters.js` holds the built-in phrases and saves the custom text draft locally. `features/exercises/TongueTwisterPicker.jsx` and its CSS module show the phrase selector, custom text box, and plain-text preview. `GuidedPracticePage` locks choices during practice and saves the selected text with the existing session workflow. The library has one tongue twister exercise; old saved sessions remain in their original category.
 
-## Scrolling reading exercise
+## 12. Scrolling reading exercise
 
-`features/exercises/ScrollingReading.jsx` and its CSS module show passage selection and an upward scrolling text panel. It uses the existing passages from `data/passages.js`. `GuidedPracticePage` supplies the shared countdown, speed, draft, and session-saving flow. `lib/readingScroll.js` converts active time to a scroll position and stops at the end; its test checks pause, resume, completion, and reset. The old reading exercise links redirect to this exercise, and old sessions keep their category and title.
+`features/exercises/ScrollingReading.jsx` and its CSS module show passage selection and an upward scrolling text panel. It uses the existing passages from `data/passages.js`. `GuidedPracticePage` supplies the shared countdown, speed, draft, and session-saving flow. `lib/readingScroll.js` converts active time to a scroll position and stops at the end; its test checks pause, resume, completion, and reset. The old reading exercise links redirect to this exercise, and old sessions keep their category and title. Text starts at the bottom in short rows, usually 3-5 words per row, with no visible scrollbar. Long words may wrap on narrow screens. Speed is set in pixels per second, not measured words per minute. Text and speed are locked once practice starts; reset to change them. Pauses stop movement and do not count toward saved time.
 
-## Home and Dashboard
+## 13. Home and Dashboard
 
-`features/home/HomePage.jsx` introduces the app, explains its tools and local privacy, and links to the main features. `HomePage.module.css` handles its responsive styling. The router opens Home at `/` and keeps daily practice totals at `/dashboard`. AppShell lists Home above Dashboard; saved-session buttons lead directly to Dashboard.
+`features/home/HomePage.jsx` introduces the app, explains its tools and local privacy, and links to the main features. `HomePage.module.css` handles its responsive styling. The router opens Home at `/` and keeps daily practice totals at `/dashboard`. AppShell lists Home above Dashboard; saved-session buttons lead directly to Dashboard. FAQs are the final Home section, above the shared footer. They use native details/summary elements so they work with keyboard and touch.
+
+## 14. Current exercise choices and older saved data
+
+The library currently has six exercises: two breathing activities, two mirror-speaking activities, one tongue twister exercise with phrase choices, and one Scrolling reading exercise. Mouth & Jaw activities and their SVG guides were removed. The separate Reading Practice page still exists.
+
+Old links for reading-aloud and reading-conversation redirect to Scrolling reading. The old little-lambs link redirects to Tongue twisters. The progress helper keeps those older sessions in their matching categories. Other removed activities can appear as Other practice. Existing sessions and recordings are not erased when the catalog changes.
+
+## 15. Testing camera and microphone on a phone
+
+A phone opening an HTTP Wi-Fi address such as http://192.168.29.58:5173 can use the practice pages but cannot access its camera or microphone. Permission settings cannot remove that HTTPS requirement.
+
+Follow the README section **Phone camera and microphone testing** to install mkcert, create the local certificates, trust the CA certificate on the phone, and run npm run dev:https. Open the HTTPS address after setup. The optional .certs folder is private and ignored by Git; it is not a frontend asset folder. Never share private certificate keys. No certificate or trust-store changes happen merely by starting the app.
+
+Moving from HTTP to HTTPS creates a different browser storage origin. Data saved at the HTTP address stays there and is not automatically moved to HTTPS. Automated tests use controlled media objects; final camera, recording, playback, and permissions still need checks on physical Android/iOS devices.
