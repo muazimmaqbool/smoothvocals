@@ -1,5 +1,6 @@
-import { ArrowRight, BookOpen, ChartNoAxesCombined, Library, Mic, ShieldCheck, Waves } from 'lucide-react'
+import { ArrowRight, BookOpen, ChartNoAxesCombined, ChevronDown, Library, Mic, ShieldCheck, Waves } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { faqs } from '../../data/faqs'
 import { PageHeading } from '../../components/ui/PageHeading'
 import { ButtonLink } from '../../components/ui/ButtonLink'
 import styles from './HomePage.module.css'
@@ -32,6 +33,16 @@ export function HomePage() {
         <div className={styles.features}>{features.map(({ to, icon: Icon, title, description }) => <Link key={to} to={to} className={styles.feature}><span className={styles.icon}><Icon size={22} aria-hidden="true" /></span><h3>{title}</h3><p className={styles.description}>{description}</p><span className={styles.explore}>Explore<ArrowRight size={16} aria-hidden="true" /></span></Link>)}</div>
       </section>
       <aside className={styles.privacy}><ShieldCheck size={24} aria-hidden="true" /><div><h2>Your practice stays with you</h2><p className={styles.privacyDescription}>No account is needed. Sessions and recordings stay in this browser on this device, with no uploads or cloud sync. Clearing browser storage can remove them. The optional camera mirror is a live preview only.</p></div></aside>
+      <section aria-labelledby="faq-title">
+        <p className={styles.eyebrow}>A few helpful answers</p>
+        <h2 id="faq-title" className={styles.sectionTitle}>Frequently asked questions</h2>
+        <div className={styles.faqList}>
+          {faqs.map(({ question, answer }) => <details key={question} className={styles.faqItem}>
+            <summary className={styles.faqQuestion}><span>{question}</span><ChevronDown size={18} aria-hidden="true" /></summary>
+            <p className={styles.faqAnswer}>{answer}</p>
+          </details>)}
+        </div>
+      </section>
     </div>
   )
 }
