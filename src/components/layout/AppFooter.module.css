@@ -4,11 +4,13 @@
 .brand { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; color: var(--theme-accent-strong); font-size: 1rem; font-weight: 650; }
 .privacy { display: flex; gap: 0.4rem; align-items: flex-start; }
 .privacy svg { margin-top: 0.2rem; }
-.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
-.links a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--theme-copy); font-weight: 500; }
-.links a:hover { color: var(--theme-accent); text-decoration: underline; text-underline-offset: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.contact { composes: button from global; border-color: var(--theme-line); background: var(--theme-surface); display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; color: var(--theme-copy); font-weight: 500; }
+.contact:hover { color: var(--theme-accent); background: var(--theme-surface-hover); }
 @media (min-width: 640px) { .inner { padding-inline: 2.5rem; } }
-@media (min-width: 1100px) { .inner { flex-direction: row; align-items: center; justify-content: space-between; } .details { text-align: right; } .links { justify-content: flex-end; } }
+@media (min-width: 1100px) { .inner { flex-direction: row; align-items: flex-start; justify-content: space-between; } .details { text-align: right; justify-items: end; } .links { justify-content: flex-end; } }
 
 .development { max-width: 32rem; }
 .development strong { color: var(--theme-copy); font-weight: 600; }
+
+.tagline { margin-top: 0.5rem; }

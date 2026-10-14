@@ -4,7 +4,6 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { applyPageSeo } from '../../lib/seo'
 import { AppFooter } from './AppFooter'
-import { DevelopmentNotice } from './DevelopmentNotice'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import styles from './AppShell.module.css'
 
@@ -109,7 +108,6 @@ export function AppShell() {
           <div className={styles.headerActions}>
             <span className={styles.localBadge}><ShieldCheck size={15} aria-hidden="true" /> Stored on this browser</span>
             <ThemeToggle />
-            <DevelopmentNotice />
           </div>
         </header>
         <main id="main-content" ref={mainRef} tabIndex={-1} className={styles.main}><Outlet /></main>
