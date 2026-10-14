@@ -1,6 +1,6 @@
-import { BookOpen, ChartNoAxesCombined, House, LayoutDashboard, Library, Mic, ShieldCheck, Waves } from 'lucide-react'
+import { BookOpen, ChartNoAxesCombined, House, LayoutDashboard, Library, Mic, PanelLeftClose, PanelLeftOpen, ShieldCheck, Waves } from 'lucide-react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { applyPageSeo } from '../../lib/seo'
 import { AppFooter } from './AppFooter'
 import { DevelopmentNotice } from './DevelopmentNotice'
@@ -37,6 +37,15 @@ function Brand() {
 export function AppShell() {
   const { pathname } = useLocation()
   const mainRef = useRef(null)
+  const [sidebarOpen, setSidebarOpen] = useState(() => {
+    try { return localStorage.getItem('smoothvocals-sidebar-open') !== 'false' } catch { return true }
+  })
+
+  function toggleSidebar() {
+    const next = !sidebarOpen
+    setSidebarOpen(next)
+    try { localStorage.setItem('smoothvocals-sidebar-open', String(next)) } catch { /* The toggle works even if preferences cannot be saved. */ }
+  }
   const pageTitle = pathname.startsWith('/practice/') ? 'Guided Practice' : navigation.find((item) => item.to === pathname)?.label ?? 'Page not found'
 
   useEffect(() => {
@@ -47,9 +56,9 @@ export function AppShell() {
 
   return (
     <>
-    <div className={styles.shell}>
+    <div className={`${styles.shell} ${sidebarOpen ? '' : styles.sidebarClosed}`}>
       <a className={styles.skipLink} href="#main-content">Skip to content</a>
-      <aside className={styles.sidebar}>
+      <aside id="app-sidebar" aria-label="Sidebar" className={styles.sidebar}>
         <Brand />
         <p className={styles.navCaption}>YOUR SPACE</p>
         <nav aria-label="Main navigation" className={styles.navigation}><NavigationLinks /></nav>
@@ -63,7 +72,12 @@ export function AppShell() {
       <div className={styles.content}>
         <header className={styles.header}>
           <div className={styles.mobileBrand}><Brand /></div>
-          <span className={styles.headerCaption}>Your space <span aria-hidden="true">/</span> <strong>{pageTitle}</strong></span>
+          <div className={styles.headerLeft}>
+            <button type="button" className={styles.sidebarToggle} onClick={toggleSidebar} aria-controls="app-sidebar" aria-expanded={sidebarOpen} aria-label={sidebarOpen ? 'Close sidebar' : 'Open sidebar'} title={sidebarOpen ? 'Close sidebar' : 'Open sidebar'}>
+              {sidebarOpen ? <PanelLeftClose size={20} aria-hidden="true" /> : <PanelLeftOpen size={20} aria-hidden="true" />}
+            </button>
+            <span className={styles.headerCaption}>Your space <span aria-hidden="true">/</span> <strong>{pageTitle}</strong></span>
+          </div>
           <div className={styles.headerActions}>
             <span className={styles.localBadge}><ShieldCheck size={15} aria-hidden="true" /> Stored on this browser</span>
             <ThemeToggle />
