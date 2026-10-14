@@ -30,10 +30,10 @@
 @media (min-width: 640px) { .main { padding: 2.5rem; } .header { padding-inline: 2.5rem; } .localBadge { display: inline-flex; } }
 @media (min-width: 1024px) {
   .shell { --sidebar-width: 244px; display: grid; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); }
-  .shell.sidebarClosed { --sidebar-width: 0px; grid-template-columns: minmax(0, 1fr); }
-  .sidebarClosed .sidebar { display: none; }
+  .shell.sidebarClosed { --sidebar-width: 76px; }
+
   .headerLeft { display: flex; align-items: center; gap: 1rem; min-width: 0; }
-  .sidebar { position: sticky; top: 0; display: flex; flex-direction: column; height: 100dvh; min-height: 0; overflow-y: auto; padding: 2rem 1.25rem; border-right: 1px solid var(--theme-line); background: var(--theme-surface); }
+  .sidebar { position: sticky; top: 0; display: flex; flex-direction: column; height: 100dvh; min-height: 0; overflow-y: auto; padding: 1.5rem 1rem; border-right: 1px solid var(--theme-line); background: var(--theme-surface); }
   .content { padding-bottom: 0; }
   .header { min-height: 83px; }
   .headerCaption { display: inline-flex; }
@@ -48,3 +48,16 @@
 :global(html[data-reading-focus="true"]) .shell { display: block; }
 :global(html[data-reading-focus="true"]) .content { padding-bottom: 0; }
 :global(html[data-reading-focus="true"]) .main { max-width: 64rem; }
+
+.sidebarHeader { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-shrink: 0; }
+.sidebarHeader .brand { gap: 0.5rem; font-size: 1rem; }
+.sidebarHeader .brandIcon { padding: 0.4rem; }
+.sidebarHeader .brandSubtitle { font-size: 0.6rem; }
+.navTooltip { position: fixed; z-index: 60; border-radius: 0.5rem; padding: 0.5rem 0.75rem; background: var(--theme-heading); color: var(--theme-surface); box-shadow: 0 4px 16px #0002; font-size: 0.8rem; line-height: 1.5; white-space: nowrap; }
+@media (min-width: 1024px) {
+  .sidebarClosed .sidebar { overflow: visible; }
+  .sidebarClosed .sidebarHeader { flex-direction: column-reverse; gap: 1rem; }
+  .sidebarClosed .brandText, .sidebarClosed .navCaption, .sidebarClosed .sidebarNote, .sidebarClosed .sidebarFooter, .sidebarClosed .navLabel { display: none; }
+  .sidebarClosed .navigation { margin-top: 1.5rem; overflow-y: auto; min-height: 0; }
+  .sidebarClosed .navLink { justify-content: center; padding: 0; width: 44px; min-height: 44px; }
+}
