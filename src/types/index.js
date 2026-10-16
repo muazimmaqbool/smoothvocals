@@ -11,6 +11,7 @@
  * @property {string} id
  * @property {string} title
  * @property {string} description
+ * @property {string} purpose
  * @property {ExerciseCategory} category
  * @property {number} estimatedDurationSeconds
  * @property {string[]} instructions

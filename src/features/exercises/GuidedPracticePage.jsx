@@ -2,6 +2,7 @@ import { createId } from '../../lib/id'
 import { useEffect, useRef, useState } from 'react'
 import { Navigate, useBlocker, useParams } from 'react-router-dom'
 import { Check, Pause, Play, RotateCcw } from 'lucide-react'
+import { PracticePurpose } from '../../components/ui/PracticePurpose'
 import { PageHeading } from '../../components/ui/PageHeading'
 import { PlaceholderPage } from '../../components/ui/PlaceholderPage'
 import { Button } from '../../components/ui/Button'
@@ -130,6 +131,7 @@ function PracticeSession({ exercise }) {
         </div>
         {hasMirror && <div id="camera-panel" className={styles.cameraColumn}><CameraMirror /></div>}
       </div>
+      <PracticePurpose>{exercise.purpose}</PracticePurpose>
       {blocker.state === 'blocked' && <div ref={warningRef} tabIndex={-1} role="alertdialog" aria-modal="false" aria-labelledby="leave-practice-title" className={styles.warning}><h2 id="leave-practice-title">Leave this unsaved session?</h2><p>Practice is paused or finished. Leaving discards the unsaved time and reflection.</p><div className={styles.controls}><Button disabled={saving} onClick={() => blocker.reset()}>Stay here</Button><Button disabled={saving} variant="secondary" onClick={() => blocker.proceed()}>Leave without saving</Button></div></div>}
     </div>
   )

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useBlocker } from 'react-router-dom'
 import { Mic, ShieldCheck, Square } from 'lucide-react'
+import { PracticePurpose } from '../../components/ui/PracticePurpose'
 import { PageHeading } from '../../components/ui/PageHeading'
 import { Button } from '../../components/ui/Button'
 import { AudioPlayer } from '../../components/ui/AudioPlayer'
@@ -71,6 +72,7 @@ export function RecordingsPage() {
       </section>
       {notice && <p role="status" className={styles.notice}>{notice}</p>}
       <section className={styles.library} aria-labelledby="saved-recordings"><h2 id="saved-recordings">Saved recordings</h2>{library.loading && <p role="status">Loading recordings...</p>}{library.error && <div role="alert"><p>{library.error}</p><Button variant="secondary" onClick={library.refresh}>Try loading again</Button></div>}{!library.loading && !library.error && library.recordings.length === 0 && <div className={styles.empty}><Mic size={30} aria-hidden="true" /><h3>No recordings yet</h3><p>Your saved recordings will appear here. Start with a few words, or take your time.</p></div>}<div className={styles.list}>{library.recordings.map((recording) => <RecordingCard key={recording.id} recording={recording} onChanged={library.refresh} />)}</div></section>
+      <PracticePurpose>Listen back to your voice in your own time. Notice what you hear and choose something you would like to practice next, without judging or scoring yourself.</PracticePurpose>
       {blocker.state === 'blocked' && <div ref={warningRef} tabIndex={-1} role="alertdialog" aria-modal="false" aria-labelledby="leave-recording-title" className={styles.warning}><h2 id="leave-recording-title">Leave without saving?</h2><p>The microphone has been stopped. Leaving discards any unsaved recording.</p><div className={styles.actions}><Button disabled={saving || capture.status === 'stopping'} onClick={() => blocker.reset()}>Stay here</Button><Button variant="secondary" disabled={saving} onClick={() => blocker.proceed()}>Leave without saving</Button></div></div>}
     </div>
   )

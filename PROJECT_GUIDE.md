@@ -112,6 +112,8 @@ smoothvocals/
 |   |       |-- ButtonLink.module.css
 |   |       |-- CameraMirror.jsx
 |   |       |-- CameraMirror.module.css
+|   |       |-- PracticePurpose.jsx
+|   |       |-- PracticePurpose.module.css
 |   |       |-- PageHeading.jsx
 |   |       |-- PageHeading.module.css
 |   |       |-- PlaceholderPage.jsx
@@ -257,6 +259,8 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `ButtonLink.module.css` | Shared primary and secondary button styles used by both button components. |
 | `RouteErrorPage.jsx` | Shows a friendly recovery screen if a route crashes, with a reload action and a link back to the app entry page. Connected through `router.jsx`. |
 | `RouteErrorPage.module.css` | Styles the recovery page for small and large screens. |
+| `PracticePurpose.jsx` | Shows a simple purpose note at the bottom of guided practice, reading, and recordings, above the shared footer. Exercise wording comes from data/exercises.js. Hidden during focused reading. |
+| `PracticePurpose.module.css` | Styles the reusable purpose note with theme colors and readable text. |
 | `PageHeading.jsx` | A consistent page title, short description, optional small heading, and optional action area. |
 | `PageHeading.module.css` | Styles page headings and their actions. |
 | `PlaceholderPage.jsx` | A reusable explanatory page with an icon and an action link. Used for unknown routes and invalid exercise IDs. |
