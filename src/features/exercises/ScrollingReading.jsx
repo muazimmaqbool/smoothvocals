@@ -1,3 +1,4 @@
+import { LetterPracticeBuilder } from '../../components/ui/LetterPracticeBuilder'
 import { useEffect, useRef } from 'react'
 import { passages } from '../../data/passages'
 import { readingRows, readingScrollOffset } from '../../lib/readingScroll'
@@ -31,6 +32,7 @@ export function ScrollingReading({ selection, customText, text, onSelect, onCust
         <textarea id="scrolling-custom-text" rows={4} value={customText} disabled={disabled} onChange={event => onCustomText(event.target.value)} placeholder="Type or paste the text you want to practice..." />
         <p className={styles.help}>Your draft stays in this browser. Empty text cannot start a session.</p>
       </div>}
+      <LetterPracticeBuilder disabled={disabled} onUse={value => { onSelect('custom'); onCustomText(value) }} />
       {error && <p role="alert" className={styles.help}>{error}</p>}
       <p id="scrolling-help" className={styles.help}>{disabled ? 'Text and speed are locked for this session. Reset to change them.' : 'Text starts at the bottom and moves upward only after you start. Choose a pace that feels comfortable.'} Pause to stop the movement and use the arrow keys to review the text.</p>
       <div id="scrolling-reader" ref={viewportRef} tabIndex={0} className={styles.viewport} role="region" aria-label="Scrolling passage" aria-describedby="scrolling-help">

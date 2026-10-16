@@ -12,3 +12,5 @@
 }
 
 @media (max-width: 639px) { .active > label, .active > select, .active > div:not(.viewport) { display: none; } }
+
+@media (max-width: 639px) { .active > details { display: none; } }

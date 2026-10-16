@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { generateLetterPractice, loadLetterPreferences, normalizePracticeLetters, practiceAlphabet, saveLetterPreferences } from './letterPractice.js'
+import { letterPractice } from '../data/letterPractice.js'
+
+const words = text => text.toLowerCase().match(/[a-z]+/g) ?? []
+test('every English letter has both paragraph and tongue twister text for each word position', () => {
+  assert.equal(practiceAlphabet.length, 26)
+  for (const letter of practiceAlphabet) {
+    const data = letterPractice[letter]
+    for (const position of ['beginning', 'anywhere']) {
+      const result = generateLetterPractice([letter], position)
+      const offset = position === 'beginning' ? 0 : 2
+      const matches = word => position === 'beginning' ? word.startsWith(letter.toLowerCase()) : word.slice(1).includes(letter.toLowerCase())
+      assert.ok(words(data[offset]).some(matches), letter + ' paragraph ' + position)
+      assert.ok(words(data[offset + 1]).some(matches), letter + ' twister ' + position)
+      assert.ok(result.paragraph.includes(data[offset]))
+      assert.equal(result.twisters, data[offset + 1])
+    }
+  }
+})
+test('multiple selected letters all contribute and text is deterministic, normalized, and deduplicated', () => {
+  const result = generateLetterPractice(['s', ' R ', 's', 'T'], 'beginning')
+  assert.deepEqual(result.letters, ['R', 'S', 'T'])
+  for (const letter of result.letters) assert.ok(result.paragraph.includes(letterPractice[letter][0]) && result.twisters.includes(letterPractice[letter][1]))
+  assert.deepEqual(result, generateLetterPractice(['T', 'S', 'R'], 'beginning'))
+  assert.deepEqual(generateLetterPractice(practiceAlphabet, 'anywhere').letters, practiceAlphabet)
+})
+test('empty and invalid choices cannot create text; no user markup enters generated content', () => {
+  assert.deepEqual(normalizePracticeLetters(['<b>', 42, null, 'RR', '!', 'r']), ['R'])
+  assert.throws(() => generateLetterPractice([], 'beginning'), /at least one/)
+  assert.throws(() => generateLetterPractice(['R'], 'unknown'), /beginning/)
+  assert.deepEqual(normalizePracticeLetters(null), [])
+})
+test('preferences persist, sanitize malformed values, and tolerate denied storage', () => {
+  let value
+  const storage = { getItem: () => value, setItem: (_key, next) => { value = next } }
+  assert.equal(saveLetterPreferences({ letters: ['R', 'S'], position: 'anywhere' }, storage), true)
+  assert.deepEqual(loadLetterPreferences(storage), { letters: ['R', 'S'], position: 'anywhere' })
+  value = '{bad json'; assert.deepEqual(loadLetterPreferences(storage), { letters: [], position: 'beginning' })
+  value = JSON.stringify({ letters: ['r', '<b>'], position: 'invalid' }); assert.deepEqual(loadLetterPreferences(storage), { letters: ['R'], position: 'beginning' })
+  const denied = { getItem() { throw new Error('denied') }, setItem() { throw new Error('denied') } }
+  assert.deepEqual(loadLetterPreferences(denied), { letters: [], position: 'beginning' })
+  assert.equal(saveLetterPreferences({}, denied), false)
+})

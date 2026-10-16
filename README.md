@@ -106,3 +106,7 @@ npm run deploy:check
 ~~~
 
 The check builds and validates the deployment without publishing. To publish from your machine after Cloudflare authentication, use npm run deploy. Cloudflare Pages is an alternative: use npm run build as its build command and dist as its output directory; do not use the Workers deploy command for a Pages project.
+
+## Letter-focused practice
+
+Reading Practice, Scrolling reading, and Tongue twisters include an optional letter selector. Choose one or more English letters (A-Z) and whether practice words should use them at the beginning or anywhere. Create a paragraph or tongue twisters and apply the result to the existing custom text workflow. Prepared local English text is combined for all selected letters; no AI, speech detection, transcription, or external service is used. Choices are self-reported and refer to written letters, not a diagnosis or pronunciation assessment. Choices and word position are saved under smoothvocals-letter-practice; applied text uses the existing draft keys. Letter controls and text application are disabled during an active/unsaved session.
