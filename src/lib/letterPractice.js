@@ -8,11 +8,11 @@ export function normalizePracticeLetters(letters) {
 export function generateLetterPractice(letters, position) {
   const selected = normalizePracticeLetters(letters)
   if (!selected.length) throw new Error('Choose at least one letter to create practice text.')
-  if (!['beginning', 'anywhere'].includes(position)) throw new Error('Choose beginning of each sentence or anywhere in words.')
+  if (!['beginning', 'anywhere'].includes(position)) throw new Error('Choose beginning of each sentence or anywhere in sentences.')
   const offset = position === 'beginning' ? 0 : 2
   return {
     letters: selected, position,
-    paragraph: position === 'beginning' ? selected.map(letter => letterPractice[letter][0]).join('\n\n') : ['It is a calm afternoon, with small things to notice along the way.', ...selected.map(letter => letterPractice[letter][offset]), 'I take my time with each sentence and leave room for a comfortable pause.'].join(' '),
+    paragraph: selected.map(letter => letterPractice[letter][offset]).join('\n\n'),
     twisters: selected.map(letter => letterPractice[letter][offset + 1]).join('\n'),
   }
 }

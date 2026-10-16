@@ -11,7 +11,7 @@ test('every English letter has both paragraph and tongue twister text for each w
     for (const position of ['beginning', 'anywhere']) {
       const result = generateLetterPractice([letter], position)
       const offset = position === 'beginning' ? 0 : 2
-      const matches = word => position === 'beginning' ? word.startsWith(letter.toLowerCase()) : word.slice(1).includes(letter.toLowerCase())
+      const matches = word => word.startsWith(letter.toLowerCase())
       assert.ok(words(data[offset]).some(matches), letter + ' paragraph ' + position)
       assert.ok(words(data[offset + 1]).some(matches), letter + ' twister ' + position)
       assert.ok(result.paragraph.includes(data[offset]))
@@ -61,4 +61,21 @@ test('multiple letters keep every sentence on target and include each chosen let
   for (const letter of result.letters) assert.equal(lines.filter(line => line.startsWith(letter)).length, 4)
   assert.ok(result.paragraph.startsWith('Adam ate an amazing apple.'))
   assert.ok(result.paragraph.includes('At last, everyone admired the amazing apple arrangement!'))
+})
+
+test('anywhere mode frequently uses target-initial words after the start of sentences for A-Z', () => {
+  for (const letter of practiceAlphabet) {
+    const result = generateLetterPractice([letter], 'anywhere')
+    for (const sentence of sentences(result.paragraph)) {
+      const targets = words(sentence).slice(1).filter(word => word.startsWith(letter.toLowerCase()))
+      assert.ok(targets.length >= 3, letter + ': ' + sentence)
+    }
+    assert.ok(words(result.twisters).slice(1).filter(word => word.startsWith(letter.toLowerCase())).length >= 3, letter)
+  }
+})
+test('O anywhere text includes orange, old, and open rather than just internal O letters', () => {
+  const result = generateLetterPractice(['O'], 'anywhere')
+  for (const word of ['orange', 'old', 'open']) assert.ok(words(result.paragraph).includes(word))
+  const multiple = generateLetterPractice(['O', 'B'], 'anywhere')
+  for (const letter of ['O', 'B']) assert.ok(multiple.paragraph.includes(letterPractice[letter][2]))
 })

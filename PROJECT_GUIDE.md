@@ -356,7 +356,7 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 | --- | --- |
 | `exercises.js` | Defines exercise categories, titles, instructions, descriptions, suggested durations, and the library's filtering helper. |
 | `exercises.test.js` | Checks exercise IDs, required information, category coverage, and filtering. |
-| `letterPractice.js` | Stores the prepared English paragraph sentences and tongue twisters for all 26 letters, at sentence beginnings or anywhere in words. Beginning mode supplies four short sentences per letter. |
+| `letterPractice.js` | Stores the prepared English paragraph sentences and tongue twisters for all 26 letters, at sentence beginnings or anywhere in sentences. Beginning mode supplies four short sentences per letter. |
 | `faqs.js` | Stores the Home page's questions and answers about practice, privacy, media permissions, and feedback. |
 | `tongueTwisters.js` | Stores the two built-in phrases and helpers for loading/saving a custom draft in localStorage. |
 | `passages.js` | Contains the built-in short, medium, and long passages shared by Reading Practice and Scrolling reading. |

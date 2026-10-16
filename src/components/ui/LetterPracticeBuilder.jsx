@@ -31,15 +31,15 @@ export function LetterPracticeBuilder({ kind = 'paragraph', disabled = false, on
           <button type="button" className={styles.clear} disabled={!preferences.letters.length || disabled} onClick={() => change({ ...preferences, letters: [] })}>Clear letters</button>
         </fieldset>
         <fieldset className={styles.fieldset} disabled={disabled}>
-          <legend>Where should the selected letters appear?</legend>
+          <legend>Where should words starting with these letters appear?</legend>
           <label className={styles.option}><input type="radio" name={id + '-position'} value="beginning" checked={preferences.position === 'beginning'} onChange={() => change({ ...preferences, position: 'beginning' })} />Beginning of each sentence</label>
-          <label className={styles.option}><input type="radio" name={id + '-position'} value="anywhere" checked={preferences.position === 'anywhere'} onChange={() => change({ ...preferences, position: 'anywhere' })} />Anywhere in words</label>
+          <label className={styles.option}><input type="radio" name={id + '-position'} value="anywhere" checked={preferences.position === 'anywhere'} onChange={() => change({ ...preferences, position: 'anywhere' })} />Anywhere in sentences</label>
         </fieldset>
         <Button disabled={disabled || !preferences.letters.length} onClick={() => { setResult(generateLetterPractice(preferences.letters, preferences.position)); setNotice('') }}>Create practice text</Button>
         {disabled && <p className={styles.help}>Reset or start a new session to change your practice text.</p>}
         {error && <p role="alert" className={styles.help}>{error}</p>}
         {result && <div className={styles.result}>
-          <p role="status" className={styles.help}>Practice text for {result.letters.join(', ')}: {result.position === 'beginning' ? 'beginning of each sentence' : 'anywhere in words'}. {result.position === 'beginning' ? 'Every sentence starts with a selected letter; other words may use different letters.' : 'Other letters are included to keep the text readable.'}</p>
+          <p role="status" className={styles.help}>Practice text for {result.letters.join(', ')}: {result.position === 'beginning' ? 'beginning of each sentence' : 'anywhere in sentences'}. {result.position === 'beginning' ? 'Every sentence starts with a selected letter; other words may use different letters.' : 'Words starting with your selected letters appear throughout the sentences.'}</p>
           <h3>{kind === 'twisters' ? 'Tongue twisters' : 'Reading paragraph'}</h3>
           <p className={styles.preview}>{kind === 'twisters' ? result.twisters : result.paragraph}</p>
           <Button disabled={disabled} variant="secondary" onClick={useText}>{kind === 'twisters' ? 'Use these tongue twisters' : 'Use this paragraph'}</Button>
