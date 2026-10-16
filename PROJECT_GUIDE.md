@@ -57,6 +57,7 @@ The code uses **JavaScript**, not TypeScript. Styling uses normal CSS, with sepa
 | --- | --- |
 | `vite` | Starts the development server and creates the production build. |
 | `@vitejs/plugin-react` | Adds React support to Vite, including refreshing components while editing. |
+| `wrangler` | Builds, validates, and deploys static assets to Cloudflare Workers. Only a deployment tool; no backend is added. |
 | `oxlint` | Checks JavaScript and React code for likely mistakes and rule violations. |
 
 CSS Modules are supported by Vite; they do not need another package here. Tests use Node.js's built-in test runner, so there is no separate Jest or Vitest dependency.
@@ -80,6 +81,7 @@ smoothvocals/
 |-- index.html
 |-- package.json
 |-- package-lock.json
+|-- wrangler.json
 |-- vite.config.js
 |-- README.md
 |-- PROJECT_GUIDE.md
@@ -211,6 +213,7 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `index.html` | The starting HTML page. Contains the `root` element where React places the app and loads `src/main.jsx`. |
 | `package.json` | Lists direct dependencies and commands such as `dev`, `dev:https`, `build`, `lint`, and `test`. |
 | `package-lock.json` | Records exact installed package versions, including packages needed by other packages. npm maintains it. |
+| `wrangler.json` | Configures Cloudflare static hosting: build first, publish dist, and fall back for client routes. It is separate from the Vite configuration. |
 | `vite.config.js` | Configures Vite, React, SEO generation, and optional HTTPS using local certificates. Uses port 5173 and reports if that port is already busy. |
 | `build/seoPlugin.js` | Gives each built route its own HTML metadata and generates robots.txt and sitemap.xml in dist. |
 | `public/favicon.svg` | The small SmoothVocals icon shown in browser tabs. |
@@ -503,6 +506,8 @@ npm run dev
 | `npm test` | Runs the `.test.js` files listed in `package.json`, using Node's test runner. |
 | `npm run lint` | Checks source code with Oxlint. |
 | `npm run build` | Creates production files in `dist`. |
+| `npm run deploy:check` | Builds and validates the Cloudflare deployment without publishing. |
+| `npm run deploy` | Builds and publishes static assets to Cloudflare after authentication. |
 | `npm run preview` | Serves the production build locally so you can inspect it. Run build first. |
 
 There is no type-check command because this is a JavaScript project. Automated logic tests do not replace checking the microphone, playback, keyboard navigation, and mobile appearance in real browsers.

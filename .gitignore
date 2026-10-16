@@ -25,3 +25,6 @@ dist-ssr
 
 # Private local development TLS certificates
 .certs/
+
+# Local Cloudflare deployment state
+.wrangler/

@@ -9,7 +9,9 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "node --test src/lib/stopwatch.test.js src/lib/countdown.test.js src/lib/sessionCalculations.test.js src/lib/audioRecorder.test.js src/data/exercises.test.js src/lib/progress.test.js src/lib/id.test.js src/lib/seo.test.js src/lib/cameraMirror.test.js src/lib/readingScroll.test.js"
+    "test": "node --test src/lib/stopwatch.test.js src/lib/countdown.test.js src/lib/sessionCalculations.test.js src/lib/audioRecorder.test.js src/data/exercises.test.js src/lib/progress.test.js src/lib/id.test.js src/lib/seo.test.js src/lib/cameraMirror.test.js src/lib/readingScroll.test.js",
+    "deploy": "wrangler deploy --config wrangler.json",
+    "deploy:check": "wrangler deploy --config wrangler.json --dry-run"
   },
   "dependencies": {
     "idb": "^8.0.4",
@@ -22,6 +24,7 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.1",
     "oxlint": "^1.81.0",
-    "vite": "^8.3.0"
+    "vite": "^8.3.0",
+    "wrangler": "^4.151.0"
   }
 }

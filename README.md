@@ -93,3 +93,16 @@ Stop the existing HTTP dev server first. Copy only rootCA.pem from the directory
 HTTP and HTTPS have separate browser storage, so existing HTTP sessions and recordings remain at the HTTP address and will not automatically appear at the HTTPS address. A deployed HTTPS version is another way to test without installing a local certificate. Physical iOS/Android camera and audio behavior still needs testing on those devices.
 
 The Home page at `/` introduces SmoothVocals and its features. Your daily totals and suggested routine are available at `/dashboard`, immediately after Home in navigation.
+
+## Cloudflare Workers static deployment
+
+The app is deployed as static assets, without a backend or Worker script. Wrangler configuration lives in wrangler.json, not vite.config.js. Its build command runs npm run build before deploying the dist directory. Existing generated route HTML is served first, and unmatched navigation requests fall back to the SPA entry page.
+
+In Cloudflare Workers Builds, use the repository root directory and set the deploy command to **npm run deploy**. Leave the separate build command empty because Wrangler runs the configured build itself. If Cloudflare already runs npm run build separately, the build will run again safely. Do not select vite.config.js as the Wrangler configuration file. The Worker name must match the name in wrangler.json (currently smoothvocals); edit that value if your existing Cloudflare Worker uses a different name.
+
+~~~sh
+npm ci
+npm run deploy:check
+~~~
+
+The check builds and validates the deployment without publishing. To publish from your machine after Cloudflare authentication, use npm run deploy. Cloudflare Pages is an alternative: use npm run build as its build command and dist as its output directory; do not use the Workers deploy command for a Pages project.
