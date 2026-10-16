@@ -43,3 +43,22 @@ test('preferences persist, sanitize malformed values, and tolerate denied storag
   assert.deepEqual(loadLetterPreferences(denied), { letters: [], position: 'beginning' })
   assert.equal(saveLetterPreferences({}, denied), false)
 })
+
+const sentences = text => text.split(/(?<=[.!?])\s+/).filter(Boolean)
+test('beginning mode starts every sentence with a selected letter for all A-Z choices', () => {
+  for (const letter of practiceAlphabet) {
+    const result = generateLetterPractice([letter], 'beginning')
+    assert.equal(sentences(result.paragraph).length, 4)
+    assert.ok(sentences(result.paragraph).every(sentence => sentence.startsWith(letter)), letter)
+    assert.ok(sentences(result.twisters).every(sentence => sentence.startsWith(letter)), letter)
+  }
+})
+test('multiple letters keep every sentence on target and include each chosen letter', () => {
+  const result = generateLetterPractice(['A', 'R', 'S'], 'beginning')
+  const lines = sentences(result.paragraph)
+  assert.equal(lines.length, 12)
+  assert.ok(lines.every(line => result.letters.includes(line[0])))
+  for (const letter of result.letters) assert.equal(lines.filter(line => line.startsWith(letter)).length, 4)
+  assert.ok(result.paragraph.startsWith('Adam ate an amazing apple.'))
+  assert.ok(result.paragraph.includes('At last, everyone admired the amazing apple arrangement!'))
+})
