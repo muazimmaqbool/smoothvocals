@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { ArrowUpRight, BookOpen, Clock3, MessageCircle, ScanFace, Search, Wind } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Clock3, CaseSensitive, MessageCircle, ScanFace, Search, Wind } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHeading } from '../../components/ui/PageHeading'
 import { Button } from '../../components/ui/Button'
 import { exerciseCategories, filterExercises } from '../../data/exercises'
 import styles from './ExerciseLibraryPage.module.css'
 
-const categoryIcons = { breathing: Wind, 'mirror-speaking': ScanFace, 'reading-aloud': BookOpen, 'tongue-twisters': MessageCircle }
+const categoryIcons = { breathing: Wind, 'mirror-speaking': ScanFace, 'reading-aloud': BookOpen, 'tongue-twisters': MessageCircle, 'letter-practice': CaseSensitive }
 
 export function ExerciseLibraryPage() {
   const [category, setCategory] = useState('all')

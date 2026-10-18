@@ -271,7 +271,7 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `RouteErrorPage.module.css` | Styles the recovery page for small and large screens. |
 | `ExerciseGuide.jsx` | Exports the inline desktop guide and a mobile modal opened by a minimal text/icon button beside or below Back to exercise library. Restores focus and background scrolling on close; short screens use Previous/Next steps rather than an inner scrollbar. |
 | `ExerciseGuide.module.css` | Styles the compact guide modal, backdrop, desktop guide, and short-screen step view. |
-| `LetterPracticeBuilder.jsx` | Lets users self-select one or more English letters, choose word position, preview generated practice text, and apply it to a custom draft. Reused in three practice screens. |
+| `LetterPracticeBuilder.jsx` | Lets users self-select one or more English letters, choose word position, choose Paragraph or Tongue twisters, and preview generated text for the standalone letter-practice exercise. |
 | `LetterPracticeBuilder.module.css` | Styles accessible letter buttons, word-position controls, previews, and messages. |
 | `PracticePurpose.jsx` | Shows a simple purpose note at the bottom of guided practice, reading, and recordings, above the shared footer. Exercise wording comes from data/exercises.js. Hidden during focused reading. |
 | `PracticePurpose.module.css` | Styles the reusable purpose note with theme colors and readable text. |
@@ -601,7 +601,7 @@ Connection: GuidedPracticePage -> CameraMirror -> useCameraMirror -> cameraMirro
 
 ## 14. Current exercise choices and older saved data
 
-The library currently has six exercises: two breathing activities, two mirror-speaking activities, one tongue twister exercise with phrase choices, and one Scrolling reading exercise. Mouth & Jaw activities and their SVG guides were removed. The separate Reading Practice page still exists.
+The library currently has seven exercises: two breathing activities, two mirror-speaking activities, one tongue twister exercise with phrase choices, one Scrolling reading exercise, and one standalone letter practice exercise. Mouth & Jaw activities and their SVG guides were removed. The separate Reading Practice page still exists.
 
 Old links for reading-aloud and reading-conversation redirect to Scrolling reading. The old little-lambs link redirects to Tongue twisters. The progress helper keeps those older sessions in their matching categories. Other removed activities can appear as Other practice. Existing sessions and recordings are not erased when the catalog changes.
 
@@ -615,7 +615,7 @@ Moving from HTTP to HTTPS creates a different browser storage origin. Data saved
 
 ## 16. Letter-focused practice
 
-LetterPracticeBuilder -> lib/letterPractice.js -> data/letterPractice.js -> plain text preview -> existing custom draft -> existing timer and SessionReflectionForm. The builder appears in ReadingPage, ScrollingReading, and TongueTwisterPicker. It does not listen to speech or automatically identify difficult letters. Preferences persist locally and generation works without a backend. All selected letters contribute practice text, and application is locked during practice.
+ExerciseLibraryPage -> /practice/letter-practice -> GuidedPracticePage -> LetterPracticeBuilder -> lib/letterPractice.js -> data/letterPractice.js -> plain text preview -> shared countdown and SessionReflectionForm. The builder is only shown in its own exercise, not ReadingPage, ScrollingReading, or TongueTwisterPicker. It does not listen to speech or automatically identify difficult letters. Preferences persist locally and generation works without a backend. All selected letters contribute practice text, and letter, position, and format choices are locked during practice.
 
 ## Countdown duration
 

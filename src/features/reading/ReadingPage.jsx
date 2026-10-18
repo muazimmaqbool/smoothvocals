@@ -1,4 +1,3 @@
-import { LetterPracticeBuilder } from '../../components/ui/LetterPracticeBuilder'
 import { createId } from '../../lib/id'
 import { useEffect, useRef, useState } from 'react'
 import { useBlocker } from 'react-router-dom'
@@ -109,7 +108,6 @@ export function ReadingPage() {
           <button type="button" className={[styles.passageOption, selection === 'custom' && styles.selected].filter(Boolean).join(' ')} aria-pressed={selection === 'custom'} disabled={locked} onClick={() => { setSelection('custom'); if (saved) reset() }}><span>Custom</span><strong>Your own text</strong><small>Paste or type a draft</small></button>
         </div>
         {selection === 'custom' && <div className={styles.custom}><label htmlFor="custom-text">Your text</label><textarea id="custom-text" value={customText} onChange={(event) => { updateDraft(event.target.value) }} disabled={locked} rows={7} placeholder="Paste or type anything you would like to read aloud..." /><p className={styles.help}>Your draft stays in this browser, even if you choose a built-in passage.</p></div>}
-        <LetterPracticeBuilder disabled={locked} onUse={value => { setSelection('custom'); updateDraft(value) }} />
         {locked && <p className={styles.help}>Passage selection is locked. Finish and save, or reset this session to change it.</p>}
         {draftError && <p role="alert">{draftError}</p>}
       </section>}

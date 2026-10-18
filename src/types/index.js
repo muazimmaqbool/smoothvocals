@@ -2,7 +2,7 @@
  * Shared data models for future features. Timestamps use ISO 8601 strings;
  * durations use seconds. These JSDoc definitions provide editor documentation.
  *
- * @typedef {'breathing' | 'mirror-speaking' | 'reading-aloud' | 'tongue-twisters'} ExerciseCategory
+ * @typedef {'breathing' | 'mirror-speaking' | 'reading-aloud' | 'tongue-twisters' | 'letter-practice'} ExerciseCategory
  * @typedef {1 | 2 | 3 | 4 | 5} PracticeRating
  */
 
@@ -33,7 +33,10 @@
  * @property {number} durationSeconds
  * @property {string} [passageId]
  * @property {string} [passageTitle]
- * @property {'built-in' | 'custom'} [textSource]
+ * @property {'built-in' | 'custom' | 'local-template'} [textSource]
+ * @property {string[]} [focusLetters] Self-reported choices for the standalone letter exercise.
+ * @property {'beginning' | 'anywhere'} [letterPosition]
+ * @property {'paragraph' | 'twisters'} [practiceFormat]
  */
 
 /**

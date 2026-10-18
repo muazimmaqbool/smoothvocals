@@ -1,27 +1,28 @@
 import { useId, useState } from 'react'
 import { Button } from './Button'
-import { generateLetterPractice, loadLetterPreferences, practiceAlphabet, saveLetterPreferences } from '../../lib/letterPractice'
+import { generateLetterPractice, loadLetterPreferences, saveLetterPreferences, practiceAlphabet } from '../../lib/letterPractice'
 import styles from './LetterPracticeBuilder.module.css'
 
-export function LetterPracticeBuilder({ kind = 'paragraph', disabled = false, onUse }) {
+export function LetterPracticeBuilder({ disabled = false, onChange }) {
   const id = useId()
   const [preferences, setPreferences] = useState(loadLetterPreferences)
+  const [kind, setKind] = useState('paragraph')
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
-  const [notice, setNotice] = useState('')
   function change(next) {
     if (disabled) return
-    setPreferences(next); setResult(null); setNotice('')
+    setPreferences(next); setResult(null); onChange(null)
     setError(saveLetterPreferences(next) ? '' : 'Your letter choices could not be saved. They will still work for this visit.')
   }
-  function useText() {
-    if (disabled || !result) return
-    onUse(kind === 'twisters' ? result.twisters : result.paragraph)
-    setNotice('Practice text added to your custom draft. You can edit it before starting.')
+  function createText() {
+    if (disabled || !preferences.letters.length) return
+    const generated = generateLetterPractice(preferences.letters, preferences.position)
+    const next = { text: kind === 'twisters' ? generated.twisters : generated.paragraph, letters: generated.letters, position: generated.position, kind }
+    setResult(next); onChange(next)
   }
   return (
-    <details className={styles.builder}>
-      <summary className={styles.summary}>Practice letters you choose</summary>
+    <section className={styles.builder} aria-labelledby={id + '-title'}>
+      <h2 id={id + '-title'} className={styles.summary}>Create your practice text</h2>
       <div className={styles.content}>
         <p className={styles.help}>Choose letters you find difficult or want to practice. These choices are self-reported; the app does not detect or assess stammering. Written letters can sound different in different words.</p>
         <fieldset className={styles.fieldset} disabled={disabled}>
@@ -35,17 +36,16 @@ export function LetterPracticeBuilder({ kind = 'paragraph', disabled = false, on
           <label className={styles.option}><input type="radio" name={id + '-position'} value="beginning" checked={preferences.position === 'beginning'} onChange={() => change({ ...preferences, position: 'beginning' })} />Beginning of each sentence</label>
           <label className={styles.option}><input type="radio" name={id + '-position'} value="anywhere" checked={preferences.position === 'anywhere'} onChange={() => change({ ...preferences, position: 'anywhere' })} />Anywhere in sentences</label>
         </fieldset>
-        <Button disabled={disabled || !preferences.letters.length} onClick={() => { setResult(generateLetterPractice(preferences.letters, preferences.position)); setNotice('') }}>Create practice text</Button>
+        <div><label htmlFor={id + '-format'}>Practice format</label><select id={id + '-format'} aria-label="Practice format" value={kind} disabled={disabled} onChange={event => { setKind(event.target.value); setResult(null); onChange(null) }}><option value="paragraph">Paragraph</option><option value="twisters">Tongue twisters</option></select></div>
+        <Button disabled={disabled || !preferences.letters.length} onClick={createText}>Create practice text</Button>
         {disabled && <p className={styles.help}>Reset or start a new session to change your practice text.</p>}
         {error && <p role="alert" className={styles.help}>{error}</p>}
         {result && <div className={styles.result}>
-          <p role="status" className={styles.help}>Practice text for {result.letters.join(', ')}: {result.position === 'beginning' ? 'beginning of each sentence' : 'anywhere in sentences'}. {result.position === 'beginning' ? 'Every sentence starts with a selected letter; other words may use different letters.' : 'Words starting with your selected letters appear throughout the sentences.'}</p>
-          <h3>{kind === 'twisters' ? 'Tongue twisters' : 'Reading paragraph'}</h3>
-          <p className={styles.preview}>{kind === 'twisters' ? result.twisters : result.paragraph}</p>
-          <Button disabled={disabled} variant="secondary" onClick={useText}>{kind === 'twisters' ? 'Use these tongue twisters' : 'Use this paragraph'}</Button>
+          <p role="status" className={styles.help}>Practice text for {result.letters.join(', ')}: {result.position === 'beginning' ? 'beginning of each sentence' : 'anywhere in sentences'}.</p>
+          <h3>{result.kind === 'twisters' ? 'Tongue twisters' : 'Reading paragraph'}</h3>
+          <p id="letter-practice-text" className={styles.preview}>{result.text}</p>
         </div>}
-        {notice && <p role="status" className={styles.help}>{notice}</p>}
       </div>
-    </details>
+    </section>
   )
 }
