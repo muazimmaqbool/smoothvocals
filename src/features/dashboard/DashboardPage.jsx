@@ -1,9 +1,10 @@
 import { useTodaySummary } from '../../hooks/useTodaySummary'
-import { ArrowRight, ArrowUpRight, BookOpen, CheckCheck, Clock3, Leaf, Mic, ShieldCheck, Waves } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, CheckCheck, Clock3, Leaf, Mic, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { PageHeading } from '../../components/ui/PageHeading'
 import { ButtonLink } from '../../components/ui/ButtonLink'
 import { ActivityList } from '../../components/ui/ActivityList'
+import { Logo } from '../../components/ui/Logo'
 import styles from './DashboardPage.module.css'
 
 export function DashboardPage() {
@@ -17,7 +18,7 @@ export function DashboardPage() {
           <ButtonLink to="/exercises">Explore exercises <ArrowRight size={17} aria-hidden="true" /></ButtonLink>
           <ButtonLink to="/reading" variant="secondary">Try reading aloud</ButtonLink>
         </PageHeading>
-        <div className={styles.welcomeArt} aria-hidden="true"><span className={styles.artCircle}><Waves size={64} strokeWidth={1.2} /></span><span className={styles.artCaption}>Small steps, steady growth.</span></div>
+        <div className={styles.welcomeArt} aria-hidden="true"><span className={styles.artCircle}><Logo size={80} /></span><span className={styles.artCaption}>Small steps, steady growth.</span></div>
       </section>
 
       {error && <p role="alert">{error}</p>}
