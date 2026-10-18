@@ -44,10 +44,16 @@
   .instructions, .timerPanel, .reflection { padding: 1rem; }
   .mobileActive { padding-bottom: calc(var(--practice-timer-height, 10rem) + 1.5rem); }
   .mobileActive .timerPanel { position: fixed; z-index: 25; left: 0.75rem; right: 0.75rem; bottom: calc(5.5rem + env(safe-area-inset-bottom)); padding: 0.75rem; max-height: 35dvh; overflow-y: auto; box-shadow: 0 -4px 24px #0002; }
-  .mobileActive .timerPanel h2, .mobileActive .timerPanel > label, .mobileActive .timerPanel > input, .mobileActive .scrollSettings, .mobileActive .timerPanel .note, .mobileActive .status, .mobileActive .activeTime { display: none; }
+  .mobileActive .durationSettings, .mobileActive .soundOption, .mobileActive .timerPanel h2, .mobileActive .timerPanel > label, .mobileActive .timerPanel > input, .mobileActive .scrollSettings, .mobileActive .timerPanel .note, .mobileActive .status, .mobileActive .activeTime { display: none; }
   .mobileActive .timerPanel .controls { display: flex; gap: 0.5rem; }
   .mobileActive .timeLabel { display: inline; margin: 0 0.5rem 0 0; }
   .mobileActive .time { display: inline; font-size: 1.5rem; }
   .mobileActive .controls { margin-top: 0.5rem; }
   .cameraColumn { scroll-margin-top: 0.75rem; }
 }
+
+.durationSettings { min-width: 0; border: 0; padding: 0; margin: 0; }
+.durationSettings legend { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.75rem; color: var(--theme-copy); }
+.durationFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.soundOption { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 0.8rem; margin: 0.5rem 0; }
+.soundOption input { width: 18px; height: 18px; min-height: 18px; margin: 0; accent-color: var(--theme-accent); }

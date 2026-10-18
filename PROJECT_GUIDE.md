@@ -172,6 +172,7 @@ smoothvocals/
 |   |   |-- useRecordings.js
 |   |   |-- useStopwatch.js
 |   |   |-- useTheme.js
+|   |   |-- useTimerSound.js
 |   |   `-- useTodaySummary.js
 |   |-- lib/
 |   |   |-- audioRecorder.js
@@ -185,6 +186,8 @@ smoothvocals/
 |   |   |-- id.test.js
 |   |   |-- letterPractice.js
 |   |   |-- letterPractice.test.js
+|   |   |-- practiceDuration.js
+|   |   |-- practiceDuration.test.js
 |   |   |-- progress.js
 |   |   |-- progress.test.js
 |   |   |-- readingScroll.js
@@ -197,17 +200,19 @@ smoothvocals/
 |   |   |-- sessions.js
 |   |   |-- stopwatch.js
 |   |   |-- stopwatch.test.js
-|   |   `-- theme.js
+|   |   |-- theme.js
+|   |   |-- timerSound.js
+|   |   `-- timerSound.test.js
 |   |-- styles/
 |   |   `-- index.css
 |   |-- types/
 |   |   `-- index.js
 |   `-- main.jsx
-|-- .certs/                         Optional private local HTTPS certificates
+|-- .certs/                         Optional private HTTPS certificates
 |-- .wrangler/                      Generated local Cloudflare state
 |-- node_modules/                   Installed packages
 |-- dist/                           Production output
-`-- .git/                           Git history and internal files
+`-- .git/                           Git history
 ```
 
 ## 4. Role of each file
@@ -312,6 +317,7 @@ The `.gitkeep` files in `src/hooks` and `src/data` are empty placeholders left f
 | --- | --- |
 | `useCameraMirror.js` | Connects camera state and controls to React. Closes the stream on pagehide and disposes it when the component unmounts. |
 | `useAudioRecorder.js` | Connects the audio recorder helper to React state. Exposes record, stop, cancel, and discard controls, and stops/cancels on pagehide, and cleans up when the component leaves the screen. |
+| `useTimerSound.js` | Plays one finish tone for a countdown that reaches zero. Prepares audio on Start/Resume, supports muting, and cleans up on unmount. Early finish stays silent. |
 | `useCountdown.js` | Connects the countdown helper to the guided practice interface and refreshes the displayed time. |
 | `usePracticeHistory.js` | Loads sessions and reflections for progress. Provides loading/error state and refreshes when practice changes or the window regains focus. |
 | `useRecordings.js` | Loads saved recording metadata and provides refresh/loading/error state. |
@@ -331,6 +337,10 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 | `cameraMirror.test.js` | Checks explicit permission requests, camera constraints, duplicate prevention, errors, late responses, and track cleanup. |
 | `audioRecorder.js` | Manages microphone permission, recording states, supported audio formats, audio chunks, elapsed time, and cleanup. Converts common browser errors into helpful messages. |
 | `audioRecorder.test.js` | Checks recording lifecycle, permission errors, format selection, empty recordings, overlapping requests, and resource cleanup using controlled test objects. |
+| `practiceDuration.js` | Converts the Minutes and Seconds fields to seconds and validates the one-second to one-hour range. Blank fields mean zero. |
+| `practiceDuration.test.js` | Checks conversion, boundaries, blank fields, and invalid duration values. |
+| `timerSound.js` | Creates a quiet 2.5-second tone with Web Audio and releases audio nodes/context on stop or disposal. No microphone access is used. |
+| `timerSound.test.js` | Checks tone timing, cleanup, overlapping playback prevention, and unsupported/blocked audio. |
 | `countdown.js` | Adds a planned duration and timer completion to the stopwatch logic. Tracks actual active time and supports finishing early. |
 | `countdown.test.js` | Checks pause/resume, early completion, delayed updates, duration validation, and reset behavior. |
 | `id.js` | Creates IDs for sessions and recordings. Uses native UUIDs where supported, with a fallback for HTTP mobile access. |
@@ -608,3 +618,9 @@ Moving from HTTP to HTTPS creates a different browser storage origin. Data saved
 ## 16. Letter-focused practice
 
 LetterPracticeBuilder -> lib/letterPractice.js -> data/letterPractice.js -> plain text preview -> existing custom draft -> existing timer and SessionReflectionForm. The builder appears in ReadingPage, ScrollingReading, and TongueTwisterPicker. It does not listen to speech or automatically identify difficult letters. Preferences persist locally and generation works without a backend. All selected letters contribute practice text, and application is locked during practice.
+
+## Countdown duration and finish sound
+
+GuidedPracticePage -> practiceDuration.js -> useCountdown -> countdown.js. Users enter Minutes and Seconds separately, with a total from 1 second to 60 minutes. Suggested durations start in those fields, and fields lock during practice.
+
+Start/Resume -> useTimerSound -> timerSound.js -> browser Web Audio. Audio is prepared from the click so the browser can allow it. When countdown completionReason is timer, one 2.5-second beep plays. Early finish does not beep. The checkbox can mute the sound; reset, navigation, and unmount stop/release it. The visual completion message still works when browser/device audio is unavailable. The separate Reading Practice stopwatch has no automatic end time.
