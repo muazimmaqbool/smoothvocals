@@ -1,9 +1,10 @@
-import { BookOpen, ChartNoAxesCombined, House, LayoutDashboard, Library, Mic, PanelLeftClose, PanelLeftOpen, ShieldCheck, Waves } from 'lucide-react'
+import { BookOpen, ChartNoAxesCombined, House, LayoutDashboard, Library, Mic, PanelLeftClose, PanelLeftOpen, ShieldCheck } from 'lucide-react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { applyPageSeo } from '../../lib/seo'
 import { AppFooter } from './AppFooter'
+import { Logo } from '../ui/Logo'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import styles from './AppShell.module.css'
 
@@ -53,7 +54,7 @@ function NavigationLinks({ mobile = false, collapsed = false }) {
 function Brand() {
   return (
     <NavLink to="/" className={styles.brand} aria-label="SmoothVocals home">
-      <span className={styles.brandIcon}><Waves size={23} aria-hidden="true" /></span>
+      <span className={styles.brandIcon}><Logo size={36} /></span>
       <span className={styles.brandText}>SmoothVocals<span className={styles.brandSubtitle}>Calm and confident speech.</span></span>
     </NavLink>
   )

@@ -1,5 +1,6 @@
-import { ExternalLink, Mail, ShieldCheck, Waves } from 'lucide-react'
+import { ExternalLink, Mail, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { Logo } from '../ui/Logo'
 import styles from './AppFooter.module.css'
 
 const copyrightYear = new Date().getFullYear()
@@ -9,7 +10,7 @@ export function AppFooter({ className = '' }) {
     <footer className={[styles.footer, className].join(' ')}>
       <div className={styles.inner}>
         <div className={styles.identity}>
-          <Link to="/" className={styles.brand} aria-label="SmoothVocals home"><Waves size={20} aria-hidden="true" />SmoothVocals</Link>
+          <Link to="/" className={styles.brand} aria-label="SmoothVocals home"><Logo size={28} />SmoothVocals</Link>
           <p className={styles.tagline}>Your voice. Your pace. Your progress.</p>
           <p>&copy; {copyrightYear} SmoothVocals &middot; Built by Muazim Maqbool</p>
           <p className={styles.privacy}><ShieldCheck size={15} aria-hidden="true" />Your practice data stays in this browser.</p>

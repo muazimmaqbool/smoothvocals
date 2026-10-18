@@ -1,8 +1,9 @@
-import { ArrowRight, BookOpen, ChartNoAxesCombined, ChevronDown, Library, Mic, ShieldCheck, Waves } from 'lucide-react'
+import { ArrowRight, BookOpen, ChartNoAxesCombined, ChevronDown, Library, Mic, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { faqs } from '../../data/faqs'
 import { PageHeading } from '../../components/ui/PageHeading'
 import { ButtonLink } from '../../components/ui/ButtonLink'
+import { Logo } from '../../components/ui/Logo'
 import styles from './HomePage.module.css'
 
 const features = [
@@ -20,7 +21,7 @@ export function HomePage() {
           <ButtonLink to="/dashboard">Go to dashboard<ArrowRight size={17} aria-hidden="true" /></ButtonLink>
           <ButtonLink to="/exercises" variant="secondary">Explore exercises</ButtonLink>
         </PageHeading>
-        <div className={styles.art} aria-hidden="true"><Waves size={64} strokeWidth={1.3} /><span>Small steps. Room to pause.</span></div>
+        <div className={styles.art} aria-hidden="true"><Logo size={80} /><span>Small steps. Room to pause.</span></div>
       </section>
       <section className={styles.about} aria-labelledby="about-title">
         <p className={styles.eyebrow}>About SmoothVocals</p>

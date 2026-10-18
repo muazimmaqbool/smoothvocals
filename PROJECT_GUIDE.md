@@ -229,7 +229,9 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `wrangler.json` | Configures Cloudflare static hosting: build first, publish dist, and fall back for client routes. It is separate from the Vite configuration. |
 | `vite.config.js` | Configures Vite, React, SEO generation, and optional HTTPS using local certificates. Uses port 5173 and reports if that port is already busy. |
 | `build/seoPlugin.js` | Gives each built route its own HTML metadata and generates robots.txt and sitemap.xml in dist. |
-| `public/favicon.svg` | The small SmoothVocals icon shown in browser tabs. |
+| `public/favicon.svg` | The open-circle and wave logo shown in browser tabs. |
+| `src/components/ui/Logo.jsx` | The shared SmoothVocals logo used in the sidebar, mobile header, home page, and footer. |
+| `src/components/ui/Logo.module.css` | Gives the logo its colors from the current light or dark theme. |
 | `public/og-image.png` | The image used when a public page is shared on social platforms. |
 | `.oxlintrc.json` | Configures the linter, including React hook rules. |
 | `.gitignore` | Tells Git to ignore generated files, dependencies, logs, and certain editor files. |
