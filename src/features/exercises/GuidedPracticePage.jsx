@@ -14,7 +14,6 @@ import { ScrollingReading } from './ScrollingReading'
 import { passages } from '../../data/passages'
 import { TongueTwisterPicker } from './TongueTwisterPicker'
 import { tongueTwisters, loadTongueTwisterDraft, saveTongueTwisterDraft } from '../../data/tongueTwisters'
-import { useTimerSound } from '../../hooks/useTimerSound'
 import { practiceDurationSeconds } from '../../lib/practiceDuration'
 import { useCountdown } from '../../hooks/useCountdown'
 import { formatElapsed } from '../../lib/stopwatch'
@@ -50,7 +49,6 @@ function PracticeSession({ exercise }) {
   const readingText = passageSelection === 'custom' ? customReading : selectedPassage.text
   const validText = (!isTwister || Boolean(twisterText.trim())) && (!isScrolling || Boolean(readingText.trim()))
   const clock = useCountdown(exercise.estimatedDurationSeconds)
-  const sound = useTimerSound(clock.status, clock.completionReason)
   const { pause } = clock
   const hasMirror = exercise.category === 'mirror-speaking'
   const locked = clock.status !== 'idle' && !saved
@@ -75,7 +73,6 @@ function PracticeSession({ exercise }) {
 
   function startPractice() {
     if (!validDuration || !validText) return
-    sound.prepare()
     clock.start(durationSeconds)
     if (isScrolling || hasMirror) requestAnimationFrame(() => document.getElementById(isScrolling ? 'scrolling-reader' : 'camera-panel')?.scrollIntoView({ block: 'start' }))
   }
@@ -98,7 +95,6 @@ function PracticeSession({ exercise }) {
   function reset() {
     if (saving) return
     if (locked && !window.confirm('Reset this practice session? Unsaved time and reflections will be discarded.')) return
-    sound.stop()
     clock.reset()
     setSessionId(createId())
     setSaved(false)
@@ -126,13 +122,12 @@ function PracticeSession({ exercise }) {
                 </div>
               </fieldset>
               <p id="duration-help" className={styles.note}>{validDuration ? `Suggested: ${Math.floor(exercise.estimatedDurationSeconds / 60)} minutes. Adjust before starting (1 second to 60 minutes).` : 'Choose whole numbers: minutes 0-60 and seconds 0-59, with a total from 1 second to 60 minutes.'}</p>
-              <label className={styles.soundOption}><input type="checkbox" checked={sound.enabled} onChange={event => sound.changeEnabled(event.target.checked)} />Play a 2.5-second finish beep</label>
               <span className={styles.timeLabel}>Time remaining</span><span role="timer" aria-label={`Time remaining ${remainingDisplay}`} className={styles.time}>{remainingDisplay}</span>
               <p className={styles.activeTime}>Active practice: {formatElapsed(clock.elapsedMs)}</p>
               <div className={styles.controls}>
                 {clock.status === 'idle' && <Button disabled={!validDuration || !validText} onClick={startPractice}><Play size={17} aria-hidden="true" />Start practice</Button>}
                 {clock.status === 'running' && <Button onClick={clock.pause}><Pause size={17} aria-hidden="true" />Pause</Button>}
-                {clock.status === 'paused' && <Button onClick={() => { sound.prepare(); clock.resume() }}><Play size={17} aria-hidden="true" />Resume</Button>}
+                {clock.status === 'paused' && <Button onClick={clock.resume}><Play size={17} aria-hidden="true" />Resume</Button>}
                 {(clock.status === 'running' || clock.status === 'paused') && <Button disabled={clock.elapsedMs <= 0} variant="secondary" onClick={clock.finish}>Finish early</Button>}
                 {clock.status !== 'idle' && <Button disabled={saving} variant="secondary" onClick={reset}><RotateCcw size={17} aria-hidden="true" />{saved ? 'Practice again' : 'Reset'}</Button>}
               </div>
