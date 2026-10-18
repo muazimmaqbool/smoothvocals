@@ -3,6 +3,7 @@ import { getPracticeHistory } from '../lib/sessions'
 
 export function usePracticeHistory() {
   const [state, setState] = useState({ sessions: [], reflections: [], loading: true, error: '' })
+  // Ignore results after leaving the page; only the newest load may update the list.
   const active = useRef(false)
   const latest = useRef(0)
   const refresh = useCallback(async () => {
@@ -17,6 +18,7 @@ export function usePracticeHistory() {
   useEffect(() => {
     active.current = true
     void Promise.resolve().then(refresh)
+    // Reload after saves or deletions, and when the user returns to the page.
     window.addEventListener('practice-session-saved', refresh)
     window.addEventListener('focus', refresh)
     document.addEventListener('visibilitychange', refresh)

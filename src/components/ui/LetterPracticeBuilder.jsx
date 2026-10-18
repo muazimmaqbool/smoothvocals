@@ -11,11 +11,13 @@ export function LetterPracticeBuilder({ disabled = false, onChange }) {
   const [error, setError] = useState('')
   function change(next) {
     if (disabled) return
+    // Changing choices clears the old text so practice cannot start with mismatched letters.
     setPreferences(next); setResult(null); onChange(null)
     setError(saveLetterPreferences(next) ? '' : 'Your letter choices could not be saved. They will still work for this visit.')
   }
   function createText() {
     if (disabled || !preferences.letters.length) return
+    // Build text from the local examples and pass the same text to the session page.
     const generated = generateLetterPractice(preferences.letters, preferences.position)
     const next = { text: kind === 'twisters' ? generated.twisters : generated.paragraph, letters: generated.letters, position: generated.position, kind }
     setResult(next); onChange(next)

@@ -11,6 +11,7 @@ const categoryIcons = { breathing: Wind, 'mirror-speaking': ScanFace, 'reading-a
 export function ExerciseLibraryPage() {
   const [category, setCategory] = useState('all')
   const [query, setQuery] = useState('')
+  // Apply the chosen category and title search together.
   const results = filterExercises(category, query)
 
   return (

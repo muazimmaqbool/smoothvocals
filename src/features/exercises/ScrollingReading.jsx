@@ -8,14 +8,17 @@ export function ScrollingReading({ selection, customText, text, onSelect, onCust
   const rows = readingRows(text)
   useEffect(() => {
     const viewport = viewportRef.current
+    // Remember when this update began so scrolling stays smooth between timer refreshes.
     const anchor = performance.now()
     let frame
     function update() {
+      // Add time between display updates only while practice is running.
       const elapsed = clock.elapsedMs + (clock.status === 'running' ? performance.now() - anchor : 0)
       viewport.scrollTop = readingScrollOffset(Math.min(elapsed, clock.durationSeconds * 1000), speed, viewport.scrollHeight - viewport.clientHeight)
       if (clock.status === 'running') frame = requestAnimationFrame(update)
     }
     update()
+    // Stop drawing frames when the text, timer state, or page changes.
     return () => cancelAnimationFrame(frame)
   }, [clock.elapsedMs, clock.status, clock.durationSeconds, speed, text])
 

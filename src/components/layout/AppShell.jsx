@@ -26,6 +26,7 @@ function SidebarLink({ item: { to, label, shortLabel, icon: Icon }, mobile, coll
   function show(event) {
     if (!collapsed) return
     clearTimeoutRef()
+    // Place the collapsed-sidebar label beside its icon, keeping it inside the window.
     const rect = event.currentTarget.getBoundingClientRect()
     setPosition({ left: rect.right + 20, top: Math.max(8, Math.min(rect.top + 5, window.innerHeight - 48)) })
   }
@@ -43,6 +44,7 @@ function SidebarLink({ item: { to, label, shortLabel, icon: Icon }, mobile, coll
     <NavLink to={to} end={to === '/'} aria-label={label} aria-describedby={collapsed && position ? tooltipId : undefined} onMouseEnter={show} onMouseLeave={hideSoon} onFocus={show} onBlur={hide} onClick={hide} className={({ isActive }) => [styles.navLink, mobile && styles.mobileLink, isActive && styles.active].filter(Boolean).join(' ')}>
       <Icon size={20} aria-hidden="true" /><span className={styles.navLabel}>{mobile ? shortLabel : label}</span>
     </NavLink>
+    {/* Render outside the sidebar so its scrolling area cannot clip the tooltip. */}
     {collapsed && position && createPortal(<span id={tooltipId} role="tooltip" className={styles.navTooltip} style={position} onMouseEnter={clearTimeoutRef} onMouseLeave={hideSoon}>{label}</span>, document.body)}
   </>
 }
@@ -75,6 +77,7 @@ export function AppShell() {
   const pageTitle = pathname.startsWith('/practice/') ? 'Guided Practice' : navigation.find((item) => item.to === pathname)?.label ?? 'Page not found'
 
   useEffect(() => {
+    // Move keyboard focus to the new page and update its browser title and sharing tags.
     mainRef.current?.focus()
     window.scrollTo(0, 0)
     applyPageSeo(pathname)

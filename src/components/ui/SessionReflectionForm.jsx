@@ -9,6 +9,7 @@ export function SessionReflectionForm({ session, onSaved, onSavingChange, submit
   const [confidence, setConfidence] = useState('')
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  // A ref changes immediately, blocking repeat clicks before React redraws the button.
   const inFlight = useRef(false)
 
   async function handleSubmit(event) {
@@ -19,6 +20,7 @@ export function SessionReflectionForm({ session, onSaved, onSavingChange, submit
     onSavingChange?.(true)
     setError('')
     try {
+      // Leave skipped ratings undefined so they are excluded from progress averages.
       await savePracticeSession(session, { notes: notes.trim(), comfortRating: comfort ? Number(comfort) : undefined, confidenceRating: confidence ? Number(confidence) : undefined })
       onSaved(session)
     } catch {

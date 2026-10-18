@@ -10,10 +10,12 @@ const pages = {
   '/recordings': { title: 'Your Voice Recordings | SmoothVocals', description: 'Record and listen back to your voice, with recordings saved only in this browser. Rename or delete your audio whenever you choose.', noindex: true },
   '/progress': { title: 'Your Practice Progress | SmoothVocals', description: 'Review your saved practice minutes, activity history, and self-reported reflections. Your personal progress stays in this browser.', noindex: true },
 }
+// Only public pages go in the sitemap; personal dashboard and history pages stay out.
 export const publicPaths = ['/', '/exercises', '/reading', ...exercises.map(exercise => `/practice/${exercise.id}`)]
 export const builtPaths = [...publicPaths, '/dashboard', '/recordings', '/progress']
 
 export function getPageSeo(pathname) {
+  // Ignore query strings and trailing slashes when choosing page metadata.
   const path = pathname.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
   const exercise = exercises.find(item => path === `/practice/${item.id}`)
   const page = pages[path] ?? (exercise ? { title: `${exercise.title} — Guided Speech Practice | SmoothVocals`, description: `${exercise.description} Follow gentle instructions and a pause-friendly timer, then optionally save a self-reported reflection.` } : { title: 'Page Not Found | SmoothVocals', description: 'This page is unavailable. Return to the SmoothVocals dashboard or choose an exercise from the library.', noindex: true })

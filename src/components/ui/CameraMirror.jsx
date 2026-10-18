@@ -13,11 +13,13 @@ export function CameraMirror() {
     const video = videoRef.current
     if (!video || !stream) return
     let active = true
+    // Set these properties before playback for mobile browsers that require inline video.
     video.muted = true
     video.defaultMuted = true
     video.playsInline = true
     video.srcObject = stream
     void video.play().catch(() => { if (active) previewFailed() })
+    // Detach the preview here; the camera hook is responsible for stopping its tracks.
     return () => { active = false; video.srcObject = null }
   }, [stream, previewFailed])
   function close() { camera.close(); panelRef.current?.focus() }

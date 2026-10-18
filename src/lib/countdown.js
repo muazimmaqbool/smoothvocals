@@ -1,6 +1,6 @@
 import { createStopwatch } from './stopwatch.js'
 
-/** Interval ticks only refresh the UI; timestamps determine all elapsed time. */
+// Calculate time from the clock, not from how many times an interval runs.
 export function createCountdown(initialSeconds, now = () => performance.now(), wallNow = () => Date.now()) {
   const stopwatch = createStopwatch(now)
   let durationMs
@@ -21,6 +21,7 @@ export function createCountdown(initialSeconds, now = () => performance.now(), w
     let state = stopwatch.snapshot()
     if (state.status === 'running' && state.elapsedMs >= durationMs) {
       stopwatch.finish()
+      // Use the planned end time even if the browser checks the timer late.
       completedAt = new Date(deadline).toISOString()
       completionReason = 'timer'
       state = stopwatch.snapshot()
@@ -42,6 +43,7 @@ export function createCountdown(initialSeconds, now = () => performance.now(), w
     resume() {
       const state = snapshot()
       if (state.status !== 'paused') return
+      // Move the end time forward so the pause does not use up practice time.
       deadline = wallNow() + state.remainingMs
       stopwatch.resume()
     },

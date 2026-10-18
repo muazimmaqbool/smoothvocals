@@ -12,6 +12,7 @@ export function ExerciseGuide({ exercise }) {
   useEffect(() => {
     const dialog = dialogRef.current
     const desktop = window.matchMedia('(min-width: 1024px)')
+    // Close the mobile dialog if resizing reveals the desktop instructions.
     const closeOnDesktop = () => { if (desktop.matches && dialog.open) dialog.close() }
     desktop.addEventListener('change', closeOnDesktop)
     return () => {
@@ -22,10 +23,12 @@ export function ExerciseGuide({ exercise }) {
   function open() {
     if (dialogRef.current.open) return
     setStep(0)
+    // Remember the page scroll setting so closing the guide restores it.
     previousOverflow.current = document.body.style.overflow
     dialogRef.current.showModal()
     document.body.style.overflow = 'hidden'
   }
+  // Restore page scrolling and return keyboard focus to the guide button.
   function closed() {
     document.body.style.overflow = previousOverflow.current
     if (triggerRef.current?.isConnected && window.matchMedia('(max-width: 1023px)').matches) triggerRef.current.focus()

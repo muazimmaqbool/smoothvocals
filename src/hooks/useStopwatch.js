@@ -13,6 +13,7 @@ export function useStopwatch() {
 
   useEffect(() => {
     if (snapshot.status !== 'running') return
+    // Refresh the display while reading. The stopwatch calculates the actual time.
     const timer = window.setInterval(refresh, 200)
     return () => window.clearInterval(timer)
   }, [snapshot.status, refresh])

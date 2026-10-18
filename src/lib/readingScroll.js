@@ -11,6 +11,7 @@ export function readingRows(text) {
   let index = 0
   while (index < words.length) {
     const remaining = words.length - index
+    // Use four words per row, or split six remaining words into two rows of three.
     const size = remaining <= 5 ? remaining : remaining === 6 ? 3 : 4
     rows.push(words.slice(index, index + size).join(' '))
     index += size

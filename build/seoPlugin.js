@@ -25,6 +25,7 @@ export function seoPlugin() {
     async closeBundle() {
       if (!building) return
       const template = await readFile(resolve(outputDirectory, 'index.html'), 'utf8')
+      // Give each route its own HTML metadata while keeping the same frontend app.
       for (const path of builtPaths.filter(path => path !== '/')) {
         const target = resolve(outputDirectory, `.${path}`, 'index.html')
         await mkdir(dirname(target), { recursive: true })

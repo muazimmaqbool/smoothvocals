@@ -25,11 +25,13 @@ import styles from './GuidedPracticePage.module.css'
 export function GuidedPracticePage() {
   const { exerciseId } = useParams()
   const [searchParams] = useSearchParams()
+  // Keep old exercise links working after exercises were merged.
   if (exerciseId === 'mirror-story') return <Navigate to="/practice/mirror-speaking?activity=story" replace />
   if (['reading-aloud', 'reading-conversation'].includes(exerciseId)) return <Navigate to="/practice/scrolling-reading" replace />
   if (exerciseId === 'little-lambs') return <Navigate to="/practice/tongue-twisters" replace />
   const exercise = exercises.find((item) => item.id === exerciseId)
   if (!exercise) return <PlaceholderPage title="Guided Practice" description="Find a comfortable activity in the exercise library." emptyTitle="Exercise not found" message="This exercise is not in the library. Choose an available activity to begin." actionLabel="Back to exercise library" />
+  // A new exercise ID creates a fresh timer and form instead of reusing the last exercise.
   return <PracticeSession key={exercise.id} exercise={exercise} initialMirrorActivity={searchParams.get('activity') === 'story' ? 'story' : 'introduction'} />
 }
 
@@ -39,6 +41,7 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
   const [mirrorActivity, setMirrorActivity] = useState(initialMirrorActivity)
   const selectedMirror = mirrorActivities.find(item => item.id === mirrorActivity)
   const practiceExercise = exercise.category === 'mirror-speaking' ? { ...exercise, instructions: selectedMirror.instructions, purpose: selectedMirror.purpose } : exercise
+  // Keep one ID for this attempt so retrying a save cannot create another session.
   const [sessionId, setSessionId] = useState(() => createId())
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -61,6 +64,7 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
   const clock = useCountdown(exercise.estimatedDurationSeconds)
   const { pause } = clock
   const hasMirror = exercise.category === 'mirror-speaking'
+  // Protect active or finished-but-unsaved practice until it is saved or reset.
   const locked = clock.status !== 'idle' && !saved
   const durationSeconds = practiceDurationSeconds(minutes, seconds)
   const validDuration = durationSeconds !== null
@@ -69,9 +73,58 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
   const reflectionRef = useRef(null)
   const warningRef = useRef(null)
   const blocker = useBlocker(({ currentLocation, nextLocation }) => locked && currentLocation.pathname !== nextLocation.pathname)
-  const session = clock.status === 'finished' ? { id: sessionId, kind: 'exercise', exerciseId: exercise.id, exerciseTitle: hasMirror ? `${exercise.title}: ${selectedMirror.title}` : isLetterPractice ? `${exercise.title}: ${letterPractice.letters.join(', ')} (${letterPractice.kind === 'twisters' ? 'Tongue twisters' : 'Paragraph'})` : isScrolling ? `Scrolling reading: ${passageSelection === 'custom' ? 'Your own text' : selectedPassage.title}` : isTwister ? `Tongue twisters: ${twisterSelection === 'custom' ? 'Your own phrase' : selectedTwister.title}` : exercise.title, ...(hasMirror ? { mirrorActivity: selectedMirror.id } : {}), ...(isLetterPractice ? { practiceText: letterPractice.text, focusLetters: letterPractice.letters, letterPosition: letterPractice.position, practiceFormat: letterPractice.kind, textSource: 'local-template' } : {}), ...(isScrolling ? { practiceText: readingText, passageId: passageSelection === 'custom' ? undefined : passageSelection, textSource: passageSelection === 'custom' ? 'custom' : 'built-in', scrollSpeed } : {}), ...(isTwister ? { practiceText: twisterText, textSource: twisterSelection === 'custom' ? 'custom' : 'built-in' } : {}), exerciseCategory: exercise.category, startedAt: clock.startedAt, completedAt: clock.completedAt, durationSeconds: clock.elapsedMs / 1000, plannedDurationSeconds: clock.durationSeconds, completionReason: clock.completionReason } : null
+  // Build a saveable session only after the timer finishes or the user finishes early.
+  let session = null
+  if (clock.status === 'finished') {
+    let exerciseTitle = exercise.title
+    if (hasMirror) {
+      exerciseTitle = `${exercise.title}: ${selectedMirror.title}`
+    } else if (isLetterPractice) {
+      const format = letterPractice.kind === 'twisters' ? 'Tongue twisters' : 'Paragraph'
+      exerciseTitle = `${exercise.title}: ${letterPractice.letters.join(', ')} (${format})`
+    } else if (isScrolling) {
+      const passageTitle = passageSelection === 'custom' ? 'Your own text' : selectedPassage.title
+      exerciseTitle = `Scrolling reading: ${passageTitle}`
+    } else if (isTwister) {
+      const phraseTitle = twisterSelection === 'custom' ? 'Your own phrase' : selectedTwister.title
+      exerciseTitle = `Tongue twisters: ${phraseTitle}`
+    }
+
+    session = {
+      id: sessionId,
+      kind: 'exercise',
+      exerciseId: exercise.id,
+      exerciseTitle,
+      exerciseCategory: exercise.category,
+      startedAt: clock.startedAt,
+      completedAt: clock.completedAt,
+      durationSeconds: clock.elapsedMs / 1000,
+      plannedDurationSeconds: clock.durationSeconds,
+      completionReason: clock.completionReason,
+      // Keep the chosen activity or text so history describes this particular attempt.
+      ...(hasMirror ? { mirrorActivity: selectedMirror.id } : {}),
+      ...(isLetterPractice ? {
+        practiceText: letterPractice.text,
+        focusLetters: letterPractice.letters,
+        letterPosition: letterPractice.position,
+        practiceFormat: letterPractice.kind,
+        textSource: 'local-template',
+      } : {}),
+      ...(isScrolling ? {
+        practiceText: readingText,
+        passageId: passageSelection === 'custom' ? undefined : passageSelection,
+        textSource: passageSelection === 'custom' ? 'custom' : 'built-in',
+        scrollSpeed,
+      } : {}),
+      ...(isTwister ? {
+        practiceText: twisterText,
+        textSource: twisterSelection === 'custom' ? 'custom' : 'built-in',
+      } : {}),
+    }
+  }
 
   useEffect(() => {
+    // Reserve enough space for the fixed mobile timer so it does not cover the page.
     const panel = timerRef.current
     const update = () => pageRef.current?.style.setProperty('--practice-timer-height', panel.getBoundingClientRect().height + 'px')
     update()
@@ -92,6 +145,7 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
   }, [clock.status])
 
   useEffect(() => {
+    // Pause practice before asking whether to leave an unsaved session.
     if (blocker.state === 'blocked') { pause(); warningRef.current?.focus() }
   }, [blocker.state, pause])
 
@@ -106,6 +160,7 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
     if (saving) return
     if (locked && !window.confirm('Reset this practice session? Unsaved time and reflections will be discarded.')) return
     clock.reset()
+    // A reset starts a new attempt, which needs its own save ID.
     setSessionId(createId())
     setSaved(false)
   }

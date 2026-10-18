@@ -12,6 +12,7 @@ import { useStopwatch } from '../../hooks/useStopwatch'
 import { formatElapsed } from '../../lib/stopwatch'
 import styles from './ReadingPage.module.css'
 
+// Keep custom text between visits, using the original key to preserve existing drafts.
 const DRAFT_KEY = 'speaksteady-reading-draft'
 function loadDraft() {
   try { return localStorage.getItem(DRAFT_KEY) ?? '' } catch { return '' }
@@ -43,6 +44,7 @@ export function ReadingPage() {
   useEffect(() => {
     const timer = timerRef.current
     const page = pageRef.current
+    // Leave room below the passage for the timer dock, including when its height changes.
     function reserveTimerSpace() {
       page.style.setProperty('--reading-timer-height', timer.getBoundingClientRect().height + 'px')
     }
@@ -60,6 +62,7 @@ export function ReadingPage() {
   }
 
   useEffect(() => {
+    // The shared layout CSS hides navigation in focus view; restore it when leaving.
     if (focused) document.documentElement.dataset.readingFocus = 'true'
     else delete document.documentElement.dataset.readingFocus
     return () => { delete document.documentElement.dataset.readingFocus }
@@ -92,9 +95,11 @@ export function ReadingPage() {
   }
 
   function finish() {
+    // Take the final stopwatch value, including only time spent actively reading.
     const result = clock.finish()
     setSession({ id: createId(), kind: 'reading', startedAt: result.startedAt, completedAt: new Date().toISOString(), durationSeconds: result.elapsedMs / 1000, passageId: selection === 'custom' ? undefined : selection, passageTitle: title, textSource: selection === 'custom' ? 'custom' : 'built-in' })
     setFocused(false)
+    // Wait for React to show the reflection form before moving keyboard focus to it.
     window.setTimeout(() => reflectionRef.current?.focus(), 0)
   }
 

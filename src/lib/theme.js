@@ -1,3 +1,4 @@
+// Keep the old storage key so existing users keep their chosen theme.
 const STORAGE_KEY = 'speaksteady-theme'
 
 export function getInitialTheme() {
@@ -7,6 +8,7 @@ export function getInitialTheme() {
   } catch {
     // The theme still works when browser storage is unavailable.
   }
+  // Use the device theme when the user has not saved a preference.
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 

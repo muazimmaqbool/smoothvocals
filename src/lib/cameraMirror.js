@@ -18,6 +18,7 @@ export function cameraErrorMessage(error) {
 /** Owns a live stream only: no capture, recording, upload, or storage. */
 export function createCameraMirror({ getUserMedia, onChange, onError }) {
   let alive = true
+  // Each request gets a number. Closing the camera makes older requests invalid.
   let generation = 0
   let pending = false
   let status = 'closed'
@@ -35,6 +36,7 @@ export function createCameraMirror({ getUserMedia, onChange, onError }) {
   return {
     snapshot, close, previewFailed,
     async open() {
+      // Do not open a second camera while a request or preview is already active.
       if (!alive || pending || stream) return false
       const request = ++generation
       pending = true
@@ -44,12 +46,14 @@ export function createCameraMirror({ getUserMedia, onChange, onError }) {
       let acquired
       try {
         acquired = await getUserMedia({ video: { facingMode: { ideal: 'user' } }, audio: false })
+        // Permission can arrive late. Stop that stream if the user already closed or left.
         if (!alive || request !== generation) { stopStream(acquired); return false }
         if (!acquired.getVideoTracks().some(track => track.readyState === 'live')) {
           stopStream(acquired)
           throw Object.assign(new Error('No live video track'), { name: 'NotFoundError' })
         }
         stream = acquired
+        // Watch for a disconnected camera and remove these listeners when it closes.
         const tracks = stream.getTracks()
         const ended = () => { close(); if (alive) onError('The camera disconnected or access ended. You can reopen it or continue without it.') }
         tracks.forEach(track => track.addEventListener('ended', ended))

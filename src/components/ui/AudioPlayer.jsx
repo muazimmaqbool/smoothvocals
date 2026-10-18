@@ -9,9 +9,11 @@ export function AudioPlayer({ blob, recordingId, label }) {
     let url = ''
     Promise.resolve().then(() => blob ?? getRecordingAudio(recordingId)).then((audio) => {
       if (!active) return
+      // Give the audio element a temporary local URL; nothing is uploaded.
       url = URL.createObjectURL(audio)
       setState({ url, error: '' })
     }).catch(() => { if (active) setState({ url: '', error: 'This audio could not be loaded. It may be missing, or browser storage may be unavailable.' }) })
+    // Free the temporary URL when the audio changes or the player is removed.
     return () => { active = false; if (url) URL.revokeObjectURL(url) }
   }, [blob, recordingId])
   if (state.error) return <p role="alert" className={styles.message}>{state.error}</p>

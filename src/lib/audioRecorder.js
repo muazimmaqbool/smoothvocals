@@ -1,5 +1,6 @@
 import { createId } from './id.js'
 export function selectAudioMimeType(Recorder) {
+  // Ask the browser which formats it supports instead of assuming WebM works everywhere.
   const candidates = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm', 'audio/ogg']
   return candidates.find((type) => Recorder.isTypeSupported?.(type)) ?? ''
 }
@@ -24,6 +25,7 @@ export function microphoneErrorMessage(error) {
 /** Owns microphone resources; no permission request happens until record(). */
 export function createAudioRecorder({ getUserMedia, Recorder, onChange, onError, now = () => performance.now(), wallNow = () => new Date().toISOString() }) {
   let alive = true
+  // Changing this number cancels older microphone requests, even if permission arrives later.
   let generation = 0
   let status = 'idle'
   let stream = null
@@ -40,6 +42,7 @@ export function createAudioRecorder({ getUserMedia, Recorder, onChange, onError,
   const publish = () => { if (alive) onChange(snapshot()) }
   function clearTicker() { clearInterval(ticker); ticker = null }
   function stopTracks() { removeTrackListeners(); removeTrackListeners = () => {}; stream?.getTracks().forEach((track) => track.stop()); stream = null }
+  // Remove listeners before stopping devices so cleanup does not trigger another callback.
   function release() {
     clearTicker()
     removeRecorderListeners(); removeRecorderListeners = () => {}
@@ -55,6 +58,7 @@ export function createAudioRecorder({ getUserMedia, Recorder, onChange, onError,
     if (!alive || status !== 'recording') return false
     elapsedMs = Math.max(0, now() - started)
     clearTicker()
+    // Wait for MediaRecorder to send its last audio chunk before building the preview.
     status = 'stopping'
     publish()
     try { recorder.stop(); stopTracks() } catch (error) { fail(error) }
@@ -70,16 +74,19 @@ export function createAudioRecorder({ getUserMedia, Recorder, onChange, onError,
       onError(''); publish()
       try {
         const requestedStream = await getUserMedia({ audio: true })
+        // Release a delayed stream immediately if the request was cancelled or the page closed.
         if (!alive || request !== generation) { requestedStream.getTracks().forEach((track) => track.stop()); return false }
         stream = requestedStream
         const mimeType = selectAudioMimeType(Recorder)
         try { recorder = mimeType ? new Recorder(stream, { mimeType }) : new Recorder(stream) } catch { recorder = new Recorder(stream) }
         chunks = []
         const currentRecorder = recorder
+        // Keep only nonempty audio chunks supplied by the browser.
         const onData = (event) => { if (event.data?.size > 0) chunks.push(event.data) }
         const onStop = () => {
           if (!alive) return
           if (status === 'recording') elapsedMs = Math.max(0, now() - started)
+          // The stop event arrives after the final chunk, so the full recording is ready now.
           const audio = new Blob(chunks, { type: currentRecorder.mimeType || chunks[0]?.type || '' })
           release()
           if (audio.size === 0 || elapsedMs <= 0) { status = 'idle'; onError('No audio was captured. Try recording for a little longer and check your microphone.'); publish(); return }
@@ -100,6 +107,7 @@ export function createAudioRecorder({ getUserMedia, Recorder, onChange, onError,
         tracks.forEach((track) => track.addEventListener('ended', onEnded))
         removeTrackListeners = () => tracks.forEach((track) => track.removeEventListener('ended', onEnded))
         started = now(); createdAt = wallNow()
+        // Ask for chunks about once a second; elapsed time still comes from the clock.
         currentRecorder.start(1000)
         status = 'recording'
         ticker = setInterval(publish, 200)

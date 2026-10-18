@@ -9,6 +9,7 @@ export function useCameraMirror() {
   useEffect(() => {
     const instance = createCameraMirror({ getUserMedia: constraints => navigator.mediaDevices.getUserMedia(constraints), onChange: setState, onError: setError })
     controller.current = instance
+    // Stop the camera when the page is hidden for navigation or this component unmounts.
     const closeOnLeave = () => instance.close()
     window.addEventListener('pagehide', closeOnLeave)
     return () => { window.removeEventListener('pagehide', closeOnLeave); instance.dispose(); controller.current = null }

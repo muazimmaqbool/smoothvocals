@@ -1,4 +1,4 @@
-/** Calendar boundaries use the device's local timezone, including DST days. */
+// Use local midnight to local midnight, rather than UTC or a fixed 24-hour window.
 export function summarizeToday(sessions, now = new Date()) {
   const start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
   const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime()

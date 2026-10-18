@@ -1,9 +1,10 @@
-/** Monotonic elapsed time: paused intervals never contribute to reading time. */
+// Measure time with a steady clock that is not affected by changes to the device date.
 export function createStopwatch(now = () => performance.now()) {
   let status = 'idle'
   let accumulated = 0
   let activeSince = null
   let startedAt = null
+  // Add finished stretches of practice to the current stretch. Pauses add nothing.
   const elapsed = () => accumulated + (activeSince === null ? 0 : Math.max(0, now() - activeSince))
   return {
     snapshot: () => ({ status, elapsedMs: elapsed(), startedAt }),
@@ -15,6 +16,7 @@ export function createStopwatch(now = () => performance.now()) {
     },
     pause() {
       if (status !== 'running') return
+      // Keep the time already practiced, then stop counting until resume().
       accumulated = elapsed()
       activeSince = null
       status = 'paused'

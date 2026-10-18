@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { listRecordings } from '../lib/recordings'
 
 export function useRecordings() {
+  // Ignore results after leaving the page; only the newest load may update the list.
   const active = useRef(false)
   const request = useRef(0)
   const [state, setState] = useState({ recordings: [], loading: true, error: '' })

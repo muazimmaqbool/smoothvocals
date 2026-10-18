@@ -8,6 +8,7 @@ import { deletePracticeSession } from '../../lib/sessions'
 import { filterSessionHistory, summarizeProgress } from '../../lib/progress'
 import styles from './ProgressPage.module.css'
 
+// Load the chart package only when the progress page is visited.
 const PracticeChart = lazy(() => import('./PracticeChart'))
 const number = value => value.toLocaleString(undefined, { maximumFractionDigits: 2 })
 const score = value => value === null ? 'Not rated' : `${number(value)} / 5`
@@ -21,6 +22,7 @@ export function ProgressPage() {
   const [notice, setNotice] = useState('')
   const busy = useRef(false)
   const historyHeading = useRef(null)
+  // Build totals from all saved sessions; history filters do not change the totals.
   const progress = summarizeProgress(sessions, reflections)
   const invalidRange = filters.from && filters.to && filters.from > filters.to
   const history = invalidRange ? [] : filterSessionHistory(progress.history, filters)
@@ -34,6 +36,7 @@ export function ProgressPage() {
     setDeleteError('')
     setNotice('')
     try {
+      // Delete the saved data first, then refresh the visible totals and history.
       await deletePracticeSession(session.id)
       await refresh()
       setNotice('Session deleted. Practice totals have been updated.')

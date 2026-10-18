@@ -10,6 +10,7 @@ import { ReadingPage } from '../features/reading/ReadingPage'
 import { RecordingsPage } from '../features/recordings/RecordingsPage'
 import { ProgressPage } from '../features/progress/ProgressPage'
 
+// All pages share AppShell, which contains navigation, the header, and the footer.
 export const router = createBrowserRouter([
   {
     element: <AppShell />,

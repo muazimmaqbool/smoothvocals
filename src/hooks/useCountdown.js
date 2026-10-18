@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { createCountdown } from '../lib/countdown'
 
 export function useCountdown(initialSeconds) {
+  // Create one timer for this mounted component and keep it between renders.
   const [engine] = useState(() => createCountdown(initialSeconds))
   const [snapshot, setSnapshot] = useState(() => engine.snapshot())
   const refresh = useCallback(() => setSnapshot(engine.snapshot()), [engine])
@@ -13,6 +14,7 @@ export function useCountdown(initialSeconds) {
 
   useEffect(() => {
     if (snapshot.status !== 'running') return
+    // These ticks only redraw the display; the timer itself uses timestamps.
     const interval = window.setInterval(refresh, 200)
     window.addEventListener('focus', refresh)
     document.addEventListener('visibilitychange', refresh)

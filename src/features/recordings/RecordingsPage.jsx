@@ -24,6 +24,7 @@ export function RecordingsPage() {
   const inFlight = useRef(false)
   const warningRef = useRef(null)
   const supportError = recordingSupportMessage()
+  // Protect both an active microphone request and an unsaved preview from accidental navigation.
   const unsaved = capture.status !== 'idle'
   const blocker = useBlocker(({ currentLocation, nextLocation }) => unsaved && currentLocation.pathname !== nextLocation.pathname)
   const validName = name.trim().length > 0 && name.trim().length <= 120
@@ -40,6 +41,7 @@ export function RecordingsPage() {
 
   async function save(event) {
     event.preventDefault()
+    // Block duplicate saves and keep the preview until storage confirms the save.
     if (inFlight.current || !capture.preview || !validName) return
     inFlight.current = true; setSaving(true); setSaveError('')
     try {

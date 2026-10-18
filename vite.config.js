@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from "node:fs";
 
 export default defineConfig(({ mode }) => {
   let https;
+  // Phone camera and microphone testing needs a trusted HTTPS certificate.
   if (mode === "https") {
     const key = new URL("./.certs/dev-key.pem", import.meta.url);
     const cert = new URL("./.certs/dev-cert.pem", import.meta.url);

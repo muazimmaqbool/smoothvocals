@@ -14,6 +14,7 @@ export function RecordingCard({ recording, onChanged }) {
   const inFlight = useRef(false)
   const validName = name.trim().length > 0 && name.trim().length <= 120
 
+  // Run rename or delete once, then reload the saved list only after it succeeds.
   async function mutate(action) {
     if (inFlight.current) return
     inFlight.current = true; setBusy(true); setError('')
