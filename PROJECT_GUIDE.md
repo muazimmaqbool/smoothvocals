@@ -134,6 +134,7 @@ smoothvocals/
 |   |   |-- exercises.test.js
 |   |   |-- faqs.js
 |   |   |-- letterPractice.js
+|   |   |-- mirrorActivities.js
 |   |   |-- passages.js
 |   |   |-- routine.js
 |   |   `-- tongueTwisters.js
@@ -367,6 +368,7 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 | `letterPractice.js` | Stores the prepared English paragraph sentences and tongue twisters for all 26 letters, at sentence beginnings or anywhere in sentences. Beginning mode supplies four short sentences per letter. |
 | `faqs.js` | Stores the Home page's questions and answers about practice, privacy, media permissions, and feedback. |
 | `tongueTwisters.js` | Stores the two built-in phrases and helpers for loading/saving a custom draft in localStorage. |
+| `mirrorActivities.js` | Stores introduction/story choices, their instructions, descriptions, and purposes for the single Mirror speaking exercise. |
 | `passages.js` | Contains the built-in short, medium, and long passages shared by Reading Practice and Scrolling reading. |
 | `routine.js` | Contains the dashboard's four suggested activities, durations, and destination links. These are suggestions, not saved sessions. |
 
@@ -601,7 +603,7 @@ Connection: GuidedPracticePage -> CameraMirror -> useCameraMirror -> cameraMirro
 
 ## 14. Current exercise choices and older saved data
 
-The library currently has seven exercises: two breathing activities, two mirror-speaking activities, one tongue twister exercise with phrase choices, one Scrolling reading exercise, and one standalone letter practice exercise. Mouth & Jaw activities and their SVG guides were removed. The separate Reading Practice page still exists.
+The library currently has six exercises: two breathing activities, one mirror-speaking exercise with introduction/story choices, one tongue twister exercise with phrase choices, one Scrolling reading exercise, and one standalone letter practice exercise. Mouth & Jaw activities and their SVG guides were removed. The separate Reading Practice page still exists.
 
 Old links for reading-aloud and reading-conversation redirect to Scrolling reading. The old little-lambs link redirects to Tongue twisters. The progress helper keeps those older sessions in their matching categories. Other removed activities can appear as Other practice. Existing sessions and recordings are not erased when the catalog changes.
 
@@ -620,3 +622,5 @@ ExerciseLibraryPage -> /practice/letter-practice -> GuidedPracticePage -> Letter
 ## Countdown duration
 
 GuidedPracticePage -> practiceDuration.js -> useCountdown -> countdown.js. Users enter Minutes and Seconds separately, with a total from 1 second to 60 minutes. Suggested durations start in those fields, and fields lock during practice.
+
+Mirror speaking now has an activity selector inside one practice screen. GuidedPracticePage -> data/mirrorActivities.js -> selected guide and purpose -> shared camera/countdown/reflection flow. Saved sessions include mirrorActivity and the selected activity title. The old mirror-story route opens the story option and old saved sessions retain their category.

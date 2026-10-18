@@ -24,6 +24,7 @@
  * @property {string} [exerciseId]
  * @property {number} [scrollSpeed] Scrolling reading speed in pixels per second.
  * @property {string} [practiceText] Plain text used for tongue twister or scrolling reading practice.
+ * @property {'introduction' | 'story'} [mirrorActivity]
  * @property {string} [exerciseTitle]
  * @property {ExerciseCategory} [exerciseCategory]
  * @property {number} [plannedDurationSeconds]

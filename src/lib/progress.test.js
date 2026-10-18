@@ -118,3 +118,13 @@ test('both replaced reading exercises retain their history titles and category',
   assert.ok(result.history.some(item => item.title === 'A quiet morning'))
   assert.ok(result.history.some(item => item.title === 'Two friendly voices'))
 })
+
+test('merged mirror activities preserve older session categories and titles', () => {
+  const result = summarizeProgress([
+    session('intro', 10, 60, { exerciseId: 'mirror-speaking', exerciseTitle: 'A friendly introduction' }),
+    session('story', 10, 90, { exerciseId: 'mirror-story', exerciseTitle: 'Tell a small story' }),
+  ], [], now)
+  assert.equal(result.categories.find(item => item.id === 'mirror-speaking').durationSeconds, 150)
+  assert.equal(filterSessionHistory(result.history, { category: 'mirror-speaking' }).length, 2)
+  assert.ok(result.history.some(item => item.title === 'Tell a small story'))
+})

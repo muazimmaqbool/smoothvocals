@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { mirrorActivities } from './mirrorActivities.js'
 import { exercises, exerciseCategories, filterExercises } from './exercises.js'
 
 test('catalog has unique IDs and complete exercises for all five categories', () => {
@@ -15,6 +16,7 @@ test('catalog has unique IDs and complete exercises for all five categories', ()
 
 test('category filtering combines with case-insensitive, trimmed title search', () => {
   assert.equal(filterExercises().length, exercises.length)
+  assert.equal(filterExercises('mirror-speaking').length, 1)
   assert.equal(filterExercises('letter-practice').length, 1)
   assert.equal(filterExercises('tongue-twisters').length, 1)
   assert.equal(filterExercises('breathing').length, 2)
@@ -22,4 +24,14 @@ test('category filtering combines with case-insensitive, trimmed title search', 
   assert.equal(filterExercises('mirror-speaking', 'breath').length, 0)
   assert.equal(filterExercises('all', 'not a real exercise').length, 0)
   assert.equal(filterExercises('reading-aloud', '  ').length, 1)
+})
+
+test('merged mirror choices have unique IDs and complete activity guides', () => {
+  assert.equal(mirrorActivities.length, 2)
+  assert.equal(new Set(mirrorActivities.map(item => item.id)).size, 2)
+  for (const activity of mirrorActivities) {
+    assert.ok(activity.title && activity.description && activity.purpose)
+    assert.equal(activity.instructions.length, 4)
+    assert.ok(activity.instructions.every(item => typeof item === 'string' && item.trim()))
+  }
 })
