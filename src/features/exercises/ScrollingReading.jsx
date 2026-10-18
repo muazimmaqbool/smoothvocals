@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { passages } from '../../data/passages'
+import { scrollingPassages } from '../../data/scrollingPassages'
 import { readingRows, readingScrollOffset } from '../../lib/readingScroll'
 import styles from './ScrollingReading.module.css'
 
@@ -24,11 +24,12 @@ export function ScrollingReading({ selection, customText, text, onSelect, onCust
 
   return (
     <div className={`${styles.reader} ${clock.status === 'running' || clock.status === 'paused' ? styles.active : ''}`}>
-      <label htmlFor="scrolling-passage">Choose your text</label>
+      <label htmlFor="scrolling-passage">Select a paragraph</label>
       <select id="scrolling-passage" value={selection} disabled={disabled} onChange={event => onSelect(event.target.value)}>
-        {passages.map(item => <option key={item.id} value={item.id}>{item.length}: {item.title}</option>)}
+        {scrollingPassages.map(item => <option key={item.id} value={item.id}>{item.title} ({item.wordCount} words)</option>)}
         <option value="custom">Your own text</option>
       </select>
+      {selection !== 'custom' && <p className={styles.help}>Each built-in passage has 700?800 words. How long it lasts depends on your scroll speed; choose your timer and speed before starting.</p>}
       {selection === 'custom' && <div>
         <label htmlFor="scrolling-custom-text">Your text</label>
         <textarea id="scrolling-custom-text" rows={4} value={customText} disabled={disabled} onChange={event => onCustomText(event.target.value)} placeholder="Type or paste the text you want to practice..." />

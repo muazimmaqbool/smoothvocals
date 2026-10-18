@@ -14,7 +14,7 @@ import { SessionReflectionForm } from '../../components/ui/SessionReflectionForm
 import { exerciseCategories, exercises } from '../../data/exercises'
 import { ScrollingReading } from './ScrollingReading'
 import { mirrorActivities } from '../../data/mirrorActivities'
-import { passages } from '../../data/passages'
+import { scrollingPassages } from '../../data/scrollingPassages'
 import { TongueTwisterPicker } from './TongueTwisterPicker'
 import { tongueTwisters, loadTongueTwisterDraft, saveTongueTwisterDraft } from '../../data/tongueTwisters'
 import { practiceDurationSeconds } from '../../lib/practiceDuration'
@@ -54,11 +54,11 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
   const isScrolling = exercise.id === 'scrolling-reading'
   const isLetterPractice = exercise.id === 'letter-practice'
   const [letterPractice, setLetterPractice] = useState(null)
-  const [passageSelection, setPassageSelection] = useState(passages[0].id)
+  const [passageSelection, setPassageSelection] = useState(scrollingPassages[0].id)
   const [customReading, setCustomReading] = useState(() => { try { return localStorage.getItem('smoothvocals-scrolling-draft') ?? '' } catch { return '' } })
   const [readingDraftError, setReadingDraftError] = useState('')
   const [scrollSpeed, setScrollSpeed] = useState(24)
-  const selectedPassage = passages.find(item => item.id === passageSelection)
+  const selectedPassage = scrollingPassages.find(item => item.id === passageSelection)
   const readingText = passageSelection === 'custom' ? customReading : selectedPassage.text
   const validText = (!isTwister || Boolean(twisterText.trim())) && (!isScrolling || Boolean(readingText.trim())) && (!isLetterPractice || Boolean(letterPractice?.text.trim()))
   const clock = useCountdown(exercise.estimatedDurationSeconds)

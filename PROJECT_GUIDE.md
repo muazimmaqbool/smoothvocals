@@ -136,6 +136,7 @@ smoothvocals/
 |   |   |-- letterPractice.js
 |   |   |-- mirrorActivities.js
 |   |   |-- passages.js
+|   |   |-- scrollingPassages.js
 |   |   |-- routine.js
 |   |   `-- tongueTwisters.js
 |   |-- features/
@@ -371,7 +372,8 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 | `faqs.js` | Stores the Home page's questions and answers about practice, privacy, media permissions, and feedback. |
 | `tongueTwisters.js` | Stores the two built-in phrases and helpers for loading/saving a custom draft in localStorage. |
 | `mirrorActivities.js` | Stores introduction/story choices, their instructions, descriptions, and purposes for the single Mirror speaking exercise. |
-| `passages.js` | Contains the built-in short, medium, and long passages shared by Reading Practice and Scrolling reading. |
+| `passages.js` | Contains the short, medium, and long passages for regular Reading Practice. |
+| `scrollingPassages.js` | Contains four original 700?800 word passages for Scrolling reading, with titles and calculated word counts. |
 | `routine.js` | Contains the dashboard's four suggested activities, durations, and destination links. These are suggestions, not saved sessions. |
 
 ### Shared styling and data descriptions
@@ -550,7 +552,7 @@ There is no type-check command because this is a JavaScript project. Automated l
 | Change footer text or contacts | `src/components/layout/AppFooter.jsx` and its CSS module. |
 | Change tongue twister choices | `src/data/tongueTwisters.js`. |
 | Change scrolling word rows or positions | `src/lib/readingScroll.js` and its tests; the reader UI lives in `features/exercises/ScrollingReading.jsx`. |
-| Change built-in reading text | `src/data/passages.js`. |
+| Change built-in reading text | `src/data/passages.js` for regular reading; `src/data/scrollingPassages.js` for scrolling reading. |
 | Change the suggested dashboard routine | `src/data/routine.js`. |
 | Change navigation links | `src/components/layout/AppShell.jsx`. Add a matching route in `src/app/router.jsx` if needed. |
 | Change colors for the whole app | `src/styles/index.css`. |
@@ -597,7 +599,7 @@ Connection: GuidedPracticePage -> CameraMirror -> useCameraMirror -> cameraMirro
 
 ## 12. Scrolling reading exercise
 
-`features/exercises/ScrollingReading.jsx` and its CSS module show passage selection and an upward scrolling text panel. It uses the existing passages from `data/passages.js`. `GuidedPracticePage` supplies the shared countdown, speed, draft, and session-saving flow. `lib/readingScroll.js` converts active time to a scroll position and stops at the end; its test checks pause, resume, completion, and reset. The old reading exercise links redirect to this exercise, and old sessions keep their category and title. Text starts at the bottom in short rows, usually 3-5 words per row, with no visible scrollbar. Long words may wrap on narrow screens. Speed is set in pixels per second, not measured words per minute. Text and speed are locked once practice starts; reset to change them. Pauses stop movement and do not count toward saved time.
+`features/exercises/ScrollingReading.jsx` and its CSS module show passage selection and an upward scrolling text panel. It uses four longer passages from `data/scrollingPassages.js`, each with 700?800 words. The selector shows titles and word counts instead of short/medium/long labels. Users can also paste their own text. Regular Reading Practice keeps its separate collection in `data/passages.js`. `GuidedPracticePage` supplies the shared countdown, speed, draft, and session-saving flow. `lib/readingScroll.js` converts active time to a scroll position and stops at the end; its test checks pause, resume, completion, and reset. The old reading exercise links redirect to this exercise, and old sessions keep their category and title. Text starts at the bottom in short rows, usually 3-5 words per row, with no visible scrollbar. Long words may wrap on narrow screens. Speed is set in pixels per second, not measured words per minute. Text and speed are locked once practice starts; reset to change them. Pauses stop movement and do not count toward saved time.
 
 ## 13. Home and Dashboard
 
