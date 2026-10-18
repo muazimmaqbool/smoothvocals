@@ -1,5 +1,5 @@
 .page { display: grid; gap: 1.5rem; }
-.page > a { justify-self: start; }
+.pageActions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
 .columns { display: grid; gap: 1.5rem; align-items: start; }
 .instructions, .timerPanel, .reflection { composes: surface-card from global; padding: 1.5rem; min-width: 0; }
 .instructions h2, .timerPanel h2 { font-size: 1.2rem; margin-bottom: 1.25rem; }

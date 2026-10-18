@@ -3,7 +3,7 @@ import { BookOpen, X } from 'lucide-react'
 import { Button } from './Button'
 import styles from './ExerciseGuide.module.css'
 
-export function ExerciseGuide({ exercise, defaultOpen = true }) {
+export function ExerciseGuide({ exercise }) {
   const id = useId()
   const dialogRef = useRef(null)
   const triggerRef = useRef(null)
@@ -31,11 +31,7 @@ export function ExerciseGuide({ exercise, defaultOpen = true }) {
     if (triggerRef.current?.isConnected && window.matchMedia('(max-width: 1023px)').matches) triggerRef.current.focus()
   }
   return <>
-    <details open={defaultOpen} className={styles.desktopGuide}>
-      <summary className={styles.summary}>A gentle guide</summary>
-      <ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol>
-    </details>
-    <div className={styles.mobileGuide}><Button ref={triggerRef} variant="secondary" onClick={open} aria-haspopup="dialog" aria-controls={id}><BookOpen size={17} aria-hidden="true" />A gentle guide</Button></div>
+    <div className={styles.mobileGuide}><button type="button" className={styles.trigger} ref={triggerRef} onClick={open} aria-haspopup="dialog" aria-controls={id}><BookOpen size={16} aria-hidden="true" />A gentle guide</button></div>
     <dialog ref={dialogRef} id={id} className={styles.dialog} aria-labelledby={id + '-title'} onClose={closed}>
       <div className={styles.header}><h2 id={id + '-title'}>A gentle guide</h2><button className={styles.close} type="button" aria-label="Close gentle guide" onClick={() => dialogRef.current.close()}><X size={20} aria-hidden="true" /></button></div>
       <p className={styles.exerciseTitle}>{exercise.title}</p>
@@ -47,4 +43,11 @@ export function ExerciseGuide({ exercise, defaultOpen = true }) {
       <div className={styles.done}><Button onClick={() => dialogRef.current.close()}>Got it</Button></div>
     </dialog>
   </>
+}
+
+export function InlineExerciseGuide({ exercise, defaultOpen = true }) {
+  return <details open={defaultOpen} className={styles.desktopGuide}>
+    <summary className={styles.summary}>A gentle guide</summary>
+    <ol>{exercise.instructions.map((instruction, index) => <li key={index}>{instruction}</li>)}</ol>
+  </details>
 }
