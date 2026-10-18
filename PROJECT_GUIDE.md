@@ -112,6 +112,8 @@ smoothvocals/
 |   |       |-- ButtonLink.module.css
 |   |       |-- CameraMirror.jsx
 |   |       |-- CameraMirror.module.css
+|   |       |-- ExerciseGuide.jsx
+|   |       |-- ExerciseGuide.module.css
 |   |       |-- LetterPracticeBuilder.jsx
 |   |       |-- LetterPracticeBuilder.module.css
 |   |       |-- PageHeading.jsx
@@ -267,6 +269,8 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `ButtonLink.module.css` | Shared primary and secondary button styles used by both button components. |
 | `RouteErrorPage.jsx` | Shows a friendly recovery screen if a route crashes, with a reload action and a link back to the app entry page. Connected through `router.jsx`. |
 | `RouteErrorPage.module.css` | Styles the recovery page for small and large screens. |
+| `ExerciseGuide.jsx` | Shows the inline desktop guide or a mobile button opening a native modal. Restores focus and background scrolling on close; short screens use Previous/Next steps rather than an inner scrollbar. |
+| `ExerciseGuide.module.css` | Styles the compact guide modal, backdrop, desktop guide, and short-screen step view. |
 | `LetterPracticeBuilder.jsx` | Lets users self-select one or more English letters, choose word position, preview generated practice text, and apply it to a custom draft. Reused in three practice screens. |
 | `LetterPracticeBuilder.module.css` | Styles accessible letter buttons, word-position controls, previews, and messages. |
 | `PracticePurpose.jsx` | Shows a simple purpose note at the bottom of guided practice, reading, and recordings, above the shared footer. Exercise wording comes from data/exercises.js. Hidden during focused reading. |

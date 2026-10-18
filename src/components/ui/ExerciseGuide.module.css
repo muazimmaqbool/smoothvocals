@@ -1,0 +1,20 @@
+.desktopGuide { display: none; }
+.summary { font-size: 1.15rem; font-weight: 600; cursor: pointer; margin-bottom: 1rem; }
+.dialog { position: fixed; inset: 0; width: calc(100% - 2rem); max-width: 30rem; margin: auto; padding: 1.25rem; border: 1px solid var(--theme-line); border-radius: 1rem; color: var(--theme-heading); background: var(--theme-surface); box-shadow: 0 16px 48px #0003; overflow: visible; }
+.dialog::backdrop { background: #0008; }
+.header { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.dialog .header h2 { font-size: 1.1rem; margin: 0; }
+.close { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: 0.5rem; background: var(--theme-surface-hover); color: var(--theme-copy); cursor: pointer; }
+.close:hover { color: var(--theme-accent); }
+.exerciseTitle { color: var(--theme-muted); font-size: 0.8rem; margin: 0.25rem 0 1rem; }
+.dialog .fullGuide { padding-left: 1.25rem; margin: 0; }
+.dialog .fullGuide li { font-size: 0.85rem; line-height: 1.55; padding-left: 0.25rem; margin-bottom: 0.65rem; color: var(--theme-copy); overflow-wrap: anywhere; }
+.dialog .fullGuide li::marker { color: var(--theme-accent); font-weight: 600; }
+.done { display: flex; justify-content: flex-end; margin-top: 1rem; }
+.shortGuide { display: none; }
+.stepCount { color: var(--theme-muted); font-size: 0.75rem; margin-bottom: 0.5rem; }
+.stepText { font-size: 0.85rem; line-height: 1.55; color: var(--theme-copy); overflow-wrap: anywhere; }
+.stepControls { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 0.75rem; }
+@media (min-width: 1024px) { .desktopGuide { display: block; } .mobileGuide { display: none; } }
+/* Short landscape screens show one step at a time instead of adding an inner scrollbar. */
+@media (max-height: 480px) { .dialog { padding: 0.75rem; } .fullGuide, .done { display: none; } .shortGuide { display: block; } .exerciseTitle { margin-bottom: 0.5rem; } }
