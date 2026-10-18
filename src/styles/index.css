@@ -105,6 +105,6 @@ summary:focus-visible, [tabindex="-1"]:focus-visible { outline: 2px solid var(--
 
 /* A slightly smaller type scale on phones; keep form text at 16px for readability. */
 @media (max-width: 639px) {
-  :root { font-size: 15px; }
+  :root { font-size: 14px; }
   input, textarea, select { font-size: 16px; }
 }

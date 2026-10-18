@@ -4,4 +4,4 @@
 .description { composes: body-copy from global; max-width: 38rem; margin-top: 0.85rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 
-@media (max-width: 639px) { .title { font-size: 1.65rem; } }
+@media (max-width: 639px) { .title { font-size: 1.6rem; } }
