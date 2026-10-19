@@ -607,7 +607,7 @@ Connection: GuidedPracticePage -> CameraMirror -> useCameraMirror -> cameraMirro
 
 ## 14. Current exercise choices and older saved data
 
-The library currently has six exercises: two breathing activities, one mirror-speaking exercise with introduction/story choices, one tongue twister exercise with phrase choices, one Scrolling reading exercise, and one standalone letter practice exercise. Mouth & Jaw activities and their SVG guides were removed. The separate Reading Practice page still exists.
+The library currently has seven exercises: two breathing activities, one mirror-speaking exercise with introduction/story choices, one tongue twister exercise with phrase choices, one Scrolling reading exercise, one standalone letter practice exercise, and one Everyday communication exercise with eight choices. Mouth & Jaw activities and their SVG guides were removed. The separate Reading Practice page still exists.
 
 Old links for reading-aloud and reading-conversation redirect to Scrolling reading. The old little-lambs link redirects to Tongue twisters. The progress helper keeps those older sessions in their matching categories. Other removed activities can appear as Other practice. Existing sessions and recordings are not erased when the catalog changes.
 
@@ -628,3 +628,11 @@ ExerciseLibraryPage -> /practice/letter-practice -> GuidedPracticePage -> Letter
 GuidedPracticePage -> practiceDuration.js -> useCountdown -> countdown.js. Users enter Minutes and Seconds separately, with a total from 1 second to 60 minutes. Suggested durations start in those fields, and fields lock during practice.
 
 Mirror speaking now has an activity selector inside one practice screen. GuidedPracticePage -> data/mirrorActivities.js -> selected guide and purpose -> shared camera/countdown/reflection flow. Saved sessions include mirrorActivity and the selected activity title. The old mirror-story route opens the story option and old saved sessions retain their category.
+
+## Everyday communication
+
+`src/data/communicationActivities.js` holds eight optional activities. Each has a title, description, purpose, four instructions, example situations, and a sample message users can change. There are no scores, eye-contact requirements, or treatment claims.
+
+`features/exercises/CommunicationActivityPicker.jsx` shows the activity selector and prompts. Its CSS module controls spacing and uses the existing theme colors. `GuidedPracticePage.jsx` supplies the selected guide and purpose, locks the choice after starting, and uses the same countdown and reflection form as other exercises. It saves `communicationActivity` and the selected activity title in the existing session record. No database upgrade is needed.
+
+Connection: Exercise Library -> Everyday communication -> choose an activity -> shared timer -> optional reflection -> IndexedDB -> dashboard and Communication totals/history in Progress. Mobile users open the selected instructions through the existing A gentle guide button.

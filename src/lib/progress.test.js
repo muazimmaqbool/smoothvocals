@@ -128,3 +128,21 @@ test('merged mirror activities preserve older session categories and titles', ()
   assert.equal(filterSessionHistory(result.history, { category: 'mirror-speaking' }).length, 2)
   assert.ok(result.history.some(item => item.title === 'Tell a small story'))
 })
+
+test('communication activities share one category and keep their selected activity in history', () => {
+  const saved = session('communication-1', 10, 90, {
+    exerciseId: 'everyday-communication',
+    exerciseCategory: 'communication',
+    exerciseTitle: 'Everyday communication: Set comfortable boundaries',
+    communicationActivity: 'boundaries',
+  })
+  const result = summarizeProgress([saved], [], now)
+  assert.equal(result.completedSessions, 1)
+  assert.equal(result.durationSeconds, 90)
+  assert.equal(result.days[6].minutes, 1.5)
+  assert.equal(result.categories.find(category => category.id === 'communication').durationSeconds, 90)
+  assert.equal(filterSessionHistory(result.history, { category: 'communication' }).length, 1)
+  assert.equal(result.history[0].communicationActivity, 'boundaries')
+  assert.equal(result.history[0].title, saved.exerciseTitle)
+  assert.equal(summarizeProgress([], [], now).categories.find(category => category.id === 'communication').durationSeconds, 0)
+})

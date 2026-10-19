@@ -4,10 +4,20 @@ export const exerciseCategories = [
   { id: 'reading-aloud', label: 'Reading aloud' },
   { id: 'tongue-twisters', label: 'Tongue twisters' },
   { id: 'letter-practice', label: 'Letter practice' },
+  { id: 'communication', label: 'Communication' },
 ]
 
 // Practice suggestions, not treatment. Durations are starting points, not targets.
 export const exercises = [
+  {
+    id: 'everyday-communication',
+    title: 'Everyday communication',
+    category: 'communication',
+    description: 'Eight optional activities with autistic communication preferences in mind. Choose a way to express yourself that suits you.',
+    purpose: 'Prepare useful messages for your everyday life, in your preferred communication style. These optional activities are not a treatment or a test.',
+    estimatedDurationSeconds: 120,
+    instructions: ['Choose one of the eight communication activities.', 'Explore a prompt using speech, writing, pictures, or your usual communication aid.', 'Change or skip any example. No eye contact or particular tone is required.', 'Use the timer as an optional guide, and pause or finish early whenever you wish.'],
+  },
   { id: 'letter-practice', title: 'Practice letters you choose', category: 'letter-practice', purpose: 'Spend time with words starting with letters you choose. Read a paragraph or try tongue twisters at a comfortable pace, without a score or speech assessment.', description: 'Choose one or more letters and create your own letter-focused paragraph or tongue twisters.', estimatedDurationSeconds: 120, instructions: ['Select the letters you want to practice. Your choices are self-reported.', 'Choose a paragraph or tongue twisters, and where the target words should appear in sentences.', 'Create the text, set a comfortable duration, and start when you feel ready.', 'Pause or finish early whenever you wish. Reset before changing the letters or text.'] },
   { id: 'breathing', title: 'A comfortable breath', category: 'breathing', purpose: "Take a moment to notice your natural breathing and settle into a comfortable start before speaking.", description: 'Settle into a few natural breaths before speaking.', estimatedDurationSeconds: 120, instructions: ['Find a comfortable sitting or standing position and let your shoulders rest.', 'Notice your breathing without trying to make it deeper or slower.', 'Take an easy breath, then let it out gently. Leave room for a pause if you want one.', 'Repeat at your own pace. There is no need to hold your breath or match a count.'] },
   { id: 'breath-and-phrase', title: 'One breath, one phrase', category: 'breathing', purpose: "Practice saying short everyday phrases with room to breathe and pause between thoughts.", description: 'Explore a comfortable pause between short, everyday phrases.', estimatedDurationSeconds: 120, instructions: ['Choose a short phrase, such as "Good morning" or "It is nice to see you."', 'Take a comfortable breath and say the phrase in your usual voice.', 'Pause, let your breathing settle, and try another phrase.', 'Keep each phrase short enough to feel easy. Stop or rest whenever you like.'] },

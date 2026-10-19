@@ -5,7 +5,7 @@ export const DEFAULT_DESCRIPTION = 'Practice speaking at your own pace with gent
 const pages = {
   '/': { title: 'SmoothVocals | Speech Practice at Your Own Pace', description: DEFAULT_DESCRIPTION },
   '/dashboard': { title: 'Your Practice Dashboard | SmoothVocals', description: 'See your saved practice minutes for today and choose a suggested activity. Your personal practice data stays in this browser.', noindex: true },
-  '/exercises': { title: 'Speech Exercise Library | SmoothVocals', description: 'Explore gentle breathing, mirror speaking, reading aloud, tongue twisters, and letter-focused practice. Choose a comfortable activity and practice at your own pace.' },
+  '/exercises': { title: 'Speech Exercise Library | SmoothVocals', description: 'Explore gentle breathing, mirror speaking, reading aloud, tongue twisters, letter-focused practice, and everyday communication. Choose a comfortable activity and practice at your own pace.' },
   '/reading': { title: 'Reading Aloud Practice | SmoothVocals', description: 'Practice reading aloud with short, medium, and long passages or your own text. Adjust text size, pause freely, and save your active reading time.' },
   '/recordings': { title: 'Your Voice Recordings | SmoothVocals', description: 'Record and listen back to your voice, with recordings saved only in this browser. Rename or delete your audio whenever you choose.', noindex: true },
   '/progress': { title: 'Your Practice Progress | SmoothVocals', description: 'Review your saved practice minutes, activity history, and self-reported reflections. Your personal progress stays in this browser.', noindex: true },

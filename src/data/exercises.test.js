@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { communicationActivities } from './communicationActivities.js'
 import { mirrorActivities } from './mirrorActivities.js'
 import { exercises, exerciseCategories, filterExercises } from './exercises.js'
 
-test('catalog has unique IDs and complete exercises for all five categories', () => {
+test('catalog has unique IDs and complete exercises for all six categories', () => {
   assert.equal(new Set(exercises.map(e => e.id)).size, exercises.length)
-  assert.equal(exerciseCategories.length, 5)
+  assert.equal(exerciseCategories.length, 6)
   for (const category of exerciseCategories) assert.ok(exercises.some(e => e.category === category.id))
   for (const exercise of exercises) {
     assert.ok(exercise.title && exercise.description && exercise.instructions.length)
@@ -31,6 +32,22 @@ test('merged mirror choices have unique IDs and complete activity guides', () =>
   assert.equal(new Set(mirrorActivities.map(item => item.id)).size, 2)
   for (const activity of mirrorActivities) {
     assert.ok(activity.title && activity.description && activity.purpose)
+    assert.equal(activity.instructions.length, 4)
+    assert.ok(activity.instructions.every(item => typeof item === 'string' && item.trim()))
+  }
+})
+
+// All eight choices share one exercise and the same timer/session workflow.
+test('everyday communication contains eight complete selectable activities under one exercise', () => {
+  assert.equal(filterExercises('communication').length, 1)
+  assert.equal(filterExercises('communication')[0].id, 'everyday-communication')
+  assert.deepEqual(communicationActivities.map(item => item.id), [
+    'express-needs', 'clarification', 'everyday-situations', 'interests',
+    'prepare-conversation', 'describe-day', 'communication-preferences', 'boundaries',
+  ])
+  for (const activity of communicationActivities) {
+    assert.ok(activity.title && activity.description && activity.purpose && activity.example)
+    assert.ok(activity.prompts.length >= 2)
     assert.equal(activity.instructions.length, 4)
     assert.ok(activity.instructions.every(item => typeof item === 'string' && item.trim()))
   }

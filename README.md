@@ -25,7 +25,7 @@ This project uses JavaScript and JSX, React, Vite, React Router, CSS Modules wit
 
 - Responsive desktop sidebar and mobile bottom navigation, keyboard focus styles, and persistent light/dark themes.
 - Dashboard with real local-day practice minutes and completed sessions. The suggested routine does not invent completed activity.
-- Searchable exercise library with breathing, mirror speaking, reading aloud, and tongue twisters categories.
+- Searchable exercise library with breathing, mirror speaking, reading aloud, tongue twisters, letter practice, and communication categories.
 - Guided practice with adjustable countdown, start/pause/resume/reset, and early completion. Active time derives from timestamps; pauses are excluded and interval drift does not accumulate.
 - Short, medium, and long reading passages, a locally preserved custom text draft, adjustable type and line spacing, distraction-free view, and active-time stopwatch. Pasted text is rendered as plain text.
 - Optional confidence and comfort ratings (1–5, explicitly self-reported) and a short reflection. Saves are atomic and retries do not duplicate sessions.
@@ -114,3 +114,9 @@ Practice letters you choose is a standalone exercise in the Exercise Library, un
 Countdown exercises use separate Minutes and Seconds fields (1 second to 60 minutes total). Timer completion is shown on screen. Reading Practice uses an open-ended stopwatch.
 
 Mirror speaking is one library exercise with two activity choices: A friendly introduction and Tell a small story. Its guide and purpose follow the selection; the optional camera and timer are shared. Activity choice locks during practice. Old mirror-story links open the story option, and existing mirror history stays in its category.
+
+### Everyday communication
+
+One exercise at `/practice/everyday-communication` contains eight optional activities: express needs, ask for clarification, everyday situations, share interests, prepare a conversation, describe your day, share communication preferences, and set boundaries. Each choice has prompts, an adaptable example, and a short guide. The activities consider autistic communication preferences and are available to anyone. Users can use speech, writing, pictures, or their usual communication aid; no eye contact, particular tone, or hiding autistic traits is expected. These are practice prompts, not treatment or assessment.
+
+The selected activity locks once the timer starts. Reset or choose Practice again to switch. Completed attempts use the existing reflection and IndexedDB workflow; the activity ID and title are saved, and real active time appears under Communication in dashboard/progress totals. Existing data is preserved.

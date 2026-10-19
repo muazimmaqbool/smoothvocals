@@ -13,6 +13,8 @@ import { CameraMirror } from '../../components/ui/CameraMirror'
 import { SessionReflectionForm } from '../../components/ui/SessionReflectionForm'
 import { exerciseCategories, exercises } from '../../data/exercises'
 import { ScrollingReading } from './ScrollingReading'
+import { communicationActivities } from '../../data/communicationActivities'
+import { CommunicationActivityPicker } from './CommunicationActivityPicker'
 import { mirrorActivities } from '../../data/mirrorActivities'
 import { scrollingPassages } from '../../data/scrollingPassages'
 import { TongueTwisterPicker } from './TongueTwisterPicker'
@@ -40,7 +42,16 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
   const [seconds, setSeconds] = useState(String(exercise.estimatedDurationSeconds % 60))
   const [mirrorActivity, setMirrorActivity] = useState(initialMirrorActivity)
   const selectedMirror = mirrorActivities.find(item => item.id === mirrorActivity)
-  const practiceExercise = exercise.category === 'mirror-speaking' ? { ...exercise, instructions: selectedMirror.instructions, purpose: selectedMirror.purpose } : exercise
+  const isCommunication = exercise.id === 'everyday-communication'
+  const [communicationActivity, setCommunicationActivity] = useState(communicationActivities[0].id)
+  const selectedCommunication = communicationActivities.find(item => item.id === communicationActivity)
+  // Show the selected activity's instructions in both the desktop guide and mobile dialog.
+  let practiceExercise = exercise
+  if (exercise.category === 'mirror-speaking') {
+    practiceExercise = { ...exercise, instructions: selectedMirror.instructions, purpose: selectedMirror.purpose }
+  } else if (isCommunication) {
+    practiceExercise = { ...exercise, title: selectedCommunication.title, instructions: selectedCommunication.instructions, purpose: selectedCommunication.purpose }
+  }
   // Keep one ID for this attempt so retrying a save cannot create another session.
   const [sessionId, setSessionId] = useState(() => createId())
   const [saved, setSaved] = useState(false)
@@ -79,6 +90,8 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
     let exerciseTitle = exercise.title
     if (hasMirror) {
       exerciseTitle = `${exercise.title}: ${selectedMirror.title}`
+    } else if (isCommunication) {
+      exerciseTitle = `${exercise.title}: ${selectedCommunication.title}`
     } else if (isLetterPractice) {
       const format = letterPractice.kind === 'twisters' ? 'Tongue twisters' : 'Paragraph'
       exerciseTitle = `${exercise.title}: ${letterPractice.letters.join(', ')} (${format})`
@@ -103,6 +116,7 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
       completionReason: clock.completionReason,
       // Keep the chosen activity or text so history describes this particular attempt.
       ...(hasMirror ? { mirrorActivity: selectedMirror.id } : {}),
+      ...(isCommunication ? { communicationActivity: selectedCommunication.id } : {}),
       ...(isLetterPractice ? {
         practiceText: letterPractice.text,
         focusLetters: letterPractice.letters,
@@ -175,7 +189,7 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
       <div className={`${styles.practiceLayout} ${hasMirror ? styles.withMirror : ''}`}>
         <div className={styles.practiceContent}>
           <div className={`${styles.columns} ${hasMirror ? styles.mirrorInformation : ''} ${isScrolling ? styles.scrollingColumns : ''}`}>
-            <section className={`${styles.instructions} ${!isScrolling && !isTwister && !isLetterPractice && !hasMirror ? styles.desktopInstructions : ''}`} aria-label="Exercise instructions">{hasMirror && <div className={styles.mirrorActivity}><label htmlFor="mirror-activity">Choose your activity</label><select id="mirror-activity" value={mirrorActivity} disabled={clock.status !== 'idle'} onChange={event => setMirrorActivity(event.target.value)}>{mirrorActivities.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</select><p className={styles.note}>{selectedMirror.description}</p>{clock.status !== 'idle' && <p className={styles.note}>Reset or choose Practice again to change your activity.</p>}</div>}<InlineExerciseGuide exercise={practiceExercise} defaultOpen={!isScrolling && !hasMirror && !isLetterPractice} />{isLetterPractice && <LetterPracticeBuilder disabled={clock.status !== 'idle'} onChange={setLetterPractice} />}{isTwister && <TongueTwisterPicker selection={twisterSelection} customText={customTwister} text={twisterText} disabled={clock.status !== 'idle'} error={draftError} onSelect={setTwisterSelection} onCustomText={value => { setCustomTwister(value); setDraftError(saveTongueTwisterDraft(value) ? '' : 'Your draft could not be saved. Keep a copy before leaving this page.') }} />}{isScrolling && <ScrollingReading selection={passageSelection} customText={customReading} text={readingText} disabled={clock.status !== 'idle'} error={readingDraftError} clock={clock} speed={scrollSpeed} onSelect={setPassageSelection} onCustomText={value => { setCustomReading(value); try { localStorage.setItem('smoothvocals-scrolling-draft', value); setReadingDraftError('') } catch { setReadingDraftError('Your draft could not be saved. Keep a copy before leaving.') } }} />}<p className={`${styles.note} ${styles.comfortNote}`}>Practice in a way that feels comfortable. You can pause, finish early, or take a break at any time.</p>{exercise.category === 'reading-aloud' && <ButtonLink to="/reading" variant="secondary">Explore more reading passages</ButtonLink>}</section>
+            <section className={`${styles.instructions} ${!isScrolling && !isTwister && !isLetterPractice && !hasMirror && !isCommunication ? styles.desktopInstructions : ''}`} aria-label="Exercise instructions">{hasMirror && <div className={styles.mirrorActivity}><label htmlFor="mirror-activity">Choose your activity</label><select id="mirror-activity" value={mirrorActivity} disabled={clock.status !== 'idle'} onChange={event => setMirrorActivity(event.target.value)}>{mirrorActivities.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</select><p className={styles.note}>{selectedMirror.description}</p>{clock.status !== 'idle' && <p className={styles.note}>Reset or choose Practice again to change your activity.</p>}</div>}{isCommunication && <CommunicationActivityPicker activity={selectedCommunication} disabled={clock.status !== 'idle'} onSelect={setCommunicationActivity} />}<InlineExerciseGuide exercise={practiceExercise} defaultOpen={!isScrolling && !hasMirror && !isLetterPractice} />{isLetterPractice && <LetterPracticeBuilder disabled={clock.status !== 'idle'} onChange={setLetterPractice} />}{isTwister && <TongueTwisterPicker selection={twisterSelection} customText={customTwister} text={twisterText} disabled={clock.status !== 'idle'} error={draftError} onSelect={setTwisterSelection} onCustomText={value => { setCustomTwister(value); setDraftError(saveTongueTwisterDraft(value) ? '' : 'Your draft could not be saved. Keep a copy before leaving this page.') }} />}{isScrolling && <ScrollingReading selection={passageSelection} customText={customReading} text={readingText} disabled={clock.status !== 'idle'} error={readingDraftError} clock={clock} speed={scrollSpeed} onSelect={setPassageSelection} onCustomText={value => { setCustomReading(value); try { localStorage.setItem('smoothvocals-scrolling-draft', value); setReadingDraftError('') } catch { setReadingDraftError('Your draft could not be saved. Keep a copy before leaving.') } }} />}<p className={`${styles.note} ${styles.comfortNote}`}>Practice in a way that feels comfortable. You can pause, finish early, or take a break at any time.</p>{exercise.category === 'reading-aloud' && <ButtonLink to="/reading" variant="secondary">Explore more reading passages</ButtonLink>}</section>
             <section ref={timerRef} className={`${styles.timerPanel} ${isScrolling || isLetterPractice ? styles.scrollingTimer : ''}`} aria-labelledby="timer-title">
               <h2 id="timer-title">Your practice time</h2>
               {isScrolling && <div className={styles.scrollSettings}><label htmlFor="scroll-speed">Scroll speed: {scrollSpeed} pixels/second</label><input id="scroll-speed" type="range" min="5" max="100" step="1" value={scrollSpeed} disabled={clock.status !== 'idle'} onChange={event => setScrollSpeed(Number(event.target.value))} /><p className={styles.note}>Lower values move the text more slowly. Choose before starting; this is a scroll setting, not a measured reading speed.</p></div>}
