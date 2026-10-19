@@ -1,4 +1,5 @@
 // Optional prompts, not a test. Users can change the wording or use their usual communication aid.
+// Prompts suggest situations; examples suggest wording. Instructions appear in the gentle guide.
 export const communicationActivities = [
   {
     id: 'express-needs',

@@ -1,3 +1,4 @@
+// IDs connect exercises to filters and totals. Labels are the category names shown on screen.
 export const exerciseCategories = [
   { id: 'breathing', label: 'Breathing' },
   { id: 'mirror-speaking', label: 'Mirror speaking' },
@@ -15,6 +16,7 @@ export const exercises = [
     category: 'communication',
     description: 'Eight optional activities with autistic communication preferences in mind. Choose a way to express yourself that suits you.',
     purpose: 'Prepare useful messages for your everyday life, in your preferred communication style. These optional activities are not a treatment or a test.',
+    // This exercise shows prompts without creating a countdown or a saveable session.
     untimed: true,
     instructions: ['Choose one of the eight communication activities.', 'Explore a prompt using speech, writing, pictures, or your usual communication aid.', 'Change or skip any example. No eye contact or particular tone is required.', 'Take your time and switch activities, pause, or stop whenever you wish.'],
   },

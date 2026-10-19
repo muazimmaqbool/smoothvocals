@@ -1,6 +1,7 @@
 import { communicationActivities } from '../../data/communicationActivities'
 import styles from './CommunicationActivityPicker.module.css'
 
+// The parent keeps the selection; this component displays it and reports new choices.
 export function CommunicationActivityPicker({ activity, onSelect }) {
   return (
     <div className={styles.picker}>

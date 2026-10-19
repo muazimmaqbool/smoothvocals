@@ -129,6 +129,7 @@ test('merged mirror activities preserve older session categories and titles', ()
   assert.ok(result.history.some(item => item.title === 'Tell a small story'))
 })
 
+// These records came from the earlier timed version and must remain in saved history.
 test('communication activities share one category and keep their selected activity in history', () => {
   const saved = session('communication-1', 10, 90, {
     exerciseId: 'everyday-communication',

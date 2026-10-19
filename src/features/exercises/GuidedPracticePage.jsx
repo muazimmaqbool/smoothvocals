@@ -32,6 +32,7 @@ export function GuidedPracticePage() {
   if (exerciseId === 'little-lambs') return <Navigate to="/practice/tongue-twisters" replace />
   const exercise = exercises.find((item) => item.id === exerciseId)
   if (!exercise) return <PlaceholderPage title="Guided Practice" description="Find a comfortable activity in the exercise library." emptyTitle="Exercise not found" message="This exercise is not in the library. Choose an available activity to begin." actionLabel="Back to exercise library" />
+  // Open untimed activities before mounting PracticeSession, which creates the countdown.
   if (exercise.untimed) return <CommunicationPractice exercise={exercise} />
   // A new exercise ID creates a fresh timer and form instead of reusing the last exercise.
   return <PracticeSession key={exercise.id} exercise={exercise} initialMirrorActivity={searchParams.get('activity') === 'story' ? 'story' : 'introduction'} />

@@ -2,6 +2,8 @@
 
 This guide explains what the project does, why its packages are needed, where files live, and how those files work together. You can read it without knowing every React term.
 
+Reviewed against the source files on 19 October 2026.
+
 ## 1. Basic information
 
 SmoothVocals is a speech practice companion that runs in a web browser. Users can choose an exercise, read a passage, record their voice, save a reflection, and review their practice history.
@@ -13,10 +15,12 @@ The main pages are:
 | `/` | Home: introduction, About section, feature links, and FAQs. |
 | `/dashboard` | Dashboard: today's saved practice and suggested activities. |
 | `/exercises` | Exercise library: search and filter the available exercises. |
-| `/practice/:exerciseId` | Guided practice for one exercise. For example, `/practice/breathing`. |
+| `/practice/:exerciseId` | One exercise: timed guided practice, or the untimed Everyday communication page. |
 | `/reading` | Reading practice with built-in passages or the user's own text. |
 | `/recordings` | Record, listen to, rename, and delete voice recordings. |
 | `/progress` | Practice totals, charts, ratings, and session history. |
+
+There are seven exercises across six categories. Six exercises use the countdown and optional reflection workflow. Everyday communication contains eight untimed activities with freely changeable choices; it does not create new saved sessions or practice minutes.
 
 The app is frontend-only: there is no server that receives practice data, no login, and no cloud account. Saved information stays in this browser on this device.
 
@@ -116,6 +120,8 @@ smoothvocals/
 |   |       |-- ExerciseGuide.module.css
 |   |       |-- LetterPracticeBuilder.jsx
 |   |       |-- LetterPracticeBuilder.module.css
+|   |       |-- Logo.jsx
+|   |       |-- Logo.module.css
 |   |       |-- PageHeading.jsx
 |   |       |-- PageHeading.module.css
 |   |       |-- PlaceholderPage.jsx
@@ -130,6 +136,7 @@ smoothvocals/
 |   |       `-- ThemeToggle.module.css
 |   |-- data/
 |   |   |-- .gitkeep
+|   |   |-- communicationActivities.js
 |   |   |-- exercises.js
 |   |   |-- exercises.test.js
 |   |   |-- faqs.js
@@ -144,6 +151,10 @@ smoothvocals/
 |   |   |   |-- DashboardPage.jsx
 |   |   |   `-- DashboardPage.module.css
 |   |   |-- exercises/
+|   |   |   |-- CommunicationActivityPicker.jsx
+|   |   |   |-- CommunicationActivityPicker.module.css
+|   |   |   |-- CommunicationPractice.jsx
+|   |   |   |-- CommunicationPractice.module.css
 |   |   |   |-- ExerciseLibraryPage.jsx
 |   |   |   |-- ExerciseLibraryPage.module.css
 |   |   |   |-- GuidedPracticePage.jsx
@@ -209,6 +220,7 @@ smoothvocals/
 |   |-- types/
 |   |   `-- index.js
 |   `-- main.jsx
+|-- artifacts/                     Optional showcase exports, outside the running app
 |-- .certs/                         Optional private HTTPS certificates
 |-- .wrangler/                      Generated local Cloudflare state
 |-- node_modules/                   Installed packages
@@ -231,8 +243,6 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `vite.config.js` | Configures Vite, React, SEO generation, and optional HTTPS using local certificates. Uses port 5173 and reports if that port is already busy. |
 | `build/seoPlugin.js` | Gives each built route its own HTML metadata and generates robots.txt and sitemap.xml in dist. |
 | `public/favicon.svg` | The open-circle and wave logo shown in browser tabs. |
-| `src/components/ui/Logo.jsx` | The shared SmoothVocals logo used in the sidebar, mobile header, home page, and footer. |
-| `src/components/ui/Logo.module.css` | Gives the logo its colors from the current light or dark theme. |
 | `public/og-image.png` | The image used when a public page is shared on social platforms. |
 | `.oxlintrc.json` | Configures the linter, including React hook rules. |
 | `.gitignore` | Tells Git to ignore generated files, dependencies, logs, and certain editor files. |
@@ -262,6 +272,8 @@ Paths in the tables below are relative to the folder shown in each heading.
 
 | File | Role |
 | --- | --- |
+| `Logo.jsx` | Draws the shared open-circle and wave logo as SVG in the sidebar, mobile header, Home, Dashboard, and footer. The matching browser icon lives in public/favicon.svg. |
+| `Logo.module.css` | Uses the shared brand colors to support light and dark themes without repeating logo styling. |
 | `CameraMirror.jsx` | Shows the optional mirrored live video, open/close controls, privacy text, and support/error messages. Uses `useCameraMirror`; never records video. |
 | `CameraMirror.module.css` | Styles the camera card and flipped video, including compact phone sizing. |
 | `ActivityList.jsx` | Shows the suggested daily routine from `data/routine.js` with links and icons. |
@@ -277,7 +289,7 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `ExerciseGuide.module.css` | Styles the compact guide modal, backdrop, desktop guide, and short-screen step view. |
 | `LetterPracticeBuilder.jsx` | Lets users self-select one or more English letters, choose word position, choose Paragraph or Tongue twisters, and preview generated text for the standalone letter-practice exercise. |
 | `LetterPracticeBuilder.module.css` | Styles accessible letter buttons, word-position controls, previews, and messages. |
-| `PracticePurpose.jsx` | Shows a simple purpose note at the bottom of guided practice, reading, and recordings, above the shared footer. Exercise wording comes from data/exercises.js. Hidden during focused reading. |
+| `PracticePurpose.jsx` | Shows a simple purpose note at the bottom of guided practice, reading, and recordings, above the shared footer. Wording comes from the exercise or selected mirror/communication activity. Hidden during focused reading. |
 | `PracticePurpose.module.css` | Styles the reusable purpose note with theme colors and readable text. |
 | `PageHeading.jsx` | A consistent page title, short description, optional small heading, and optional action area. |
 | `PageHeading.module.css` | Styles page headings and their actions. |
@@ -294,15 +306,19 @@ Paths in the tables below are relative to the folder shown in each heading.
 | --- | --- |
 | `home/HomePage.jsx` | Introduces the app, displays the About and feature sections, and ends with expandable FAQs from `data/faqs.js`. Links to Dashboard and other features. |
 | `home/HomePage.module.css` | Styles the Home hero, cards, privacy note, and FAQ accordion for light/dark themes and phone/desktop layouts. |
-| `dashboard/DashboardPage.jsx` | Shows today's real saved totals, suggested routine, quick links, and browser-storage information. |
+| `dashboard/DashboardPage.jsx` | Shows today's real saved totals, suggested routine, quick links, browser-storage information, and the shared logo on the right at desktop widths. |
 | `dashboard/DashboardPage.module.css` | Styles dashboard cards, columns, and decorative elements. |
 | `exercises/ExerciseLibraryPage.jsx` | Shows exercises from `data/exercises.js`, applies search/category filters, and links each exercise to guided practice. |
 | `exercises/ExerciseLibraryPage.module.css` | Styles library filters, exercise cards, and empty results. |
-| `exercises/GuidedPracticePage.jsx` | Finds the exercise from the URL, displays instructions, manages the shared countdown and reflection flow, and connects the camera, tongue twister picker, and scrolling reader. Reserves room for the compact active timer on phones. Handles invalid IDs and leaving unsaved work. |
+| `exercises/CommunicationPractice.jsx` | The untimed communication page. Keeps the selected activity in React state and passes it to the prompts, desktop/mobile guides, and purpose note. Does not start a timer or save sessions. |
+| `exercises/CommunicationPractice.module.css` | Styles the untimed page, back/guide controls, and activity card using shared styles. |
+| `exercises/CommunicationActivityPicker.jsx` | Lists all eight choices and displays the selected description, situations, and example. Tells the parent page when the choice changes. |
+| `exercises/CommunicationActivityPicker.module.css` | Styles the activity selector, prompt list, example message, and mobile spacing. |
+| `exercises/GuidedPracticePage.jsx` | Finds the exercise from the URL. Opens CommunicationPractice for an untimed exercise before creating a countdown. Other exercises use the shared timer/reflection flow with their selected instructions and text. Connects the camera and reserves room for the compact timer on phones. Handles invalid IDs and leaving unsaved work. |
 | `exercises/GuidedPracticePage.module.css` | Styles instructions, countdown, and warnings; places camera/text beside controls on desktop and keeps active controls visible above phone navigation. |
 | `exercises/TongueTwisterPicker.jsx` | Lets users choose either built-in tongue twister or their own text, with a plain-text preview and locked selection during practice. |
 | `exercises/TongueTwisterPicker.module.css` | Styles the phrase picker, custom text field, and preview. |
-| `exercises/ScrollingReading.jsx` | Selects built-in/custom text and moves short word rows upward using the shared countdown's active time. Pausing stops movement. |
+| `exercises/ScrollingReading.jsx` | Selects one of four longer passages by title and word count, or custom text, and moves short word rows upward using the shared countdown's active time. Pausing stops movement. |
 | `exercises/ScrollingReading.module.css` | Makes the text enter from the bottom, hides the scrollbar, and sizes the reader for phones. |
 | `reading/ReadingPage.jsx` | Lets users choose a passage or paste text, adjust reading appearance, enter focus mode, use the stopwatch, and save through the shared reflection form. Preserves the custom draft. |
 | `reading/ReadingPage.module.css` | Styles the reading view and fixed timer dock. The dock stays above mobile navigation and shifts with the sidebar width; measured spacing keeps the end of the page accessible. |
@@ -351,9 +367,9 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 | `seo.js` | Defines public titles, descriptions, canonical URLs, sharing metadata, structured data, and which pages can be indexed. Updates the browser head when navigating. |
 | `seo.test.js` | Checks public/private route metadata, canonical URLs, sitemap route choices, and sharing information. |
 | `progress.js` | Calculates totals, local-date daily data, category time, rating averages, and filtered history. Has no screen-rendering code. |
-| `progress.test.js` | Checks zero days, categories, missing ratings, local dates, filtering, deletion recalculation, and daylight-saving/year boundaries. |
+| `progress.test.js` | Checks zero days, categories, missing ratings, local dates, filtering, deletion recalculation, daylight-saving/year boundaries, and older saved communication sessions. |
 | `readingScroll.js` | Converts active time and pixel speed to a scroll position. Splits text into rows of 3-5 words, except texts shorter than three words, without losing word order. |
-| `readingScroll.test.js` | Checks movement with pause/resume/reset, end limits, invalid values, and word grouping. |
+| `readingScroll.test.js` | Checks movement with pause/resume/reset, end limits, invalid values, word grouping, and the four longer passages with 700-800 words each. |
 | `recordings.js` | Reads, saves, renames, and deletes recording metadata and audio Blobs in IndexedDB. Does not change practice sessions. |
 | `sessionCalculations.js` | Calculates active practice time and completed activity count for today's local date. |
 | `sessionCalculations.test.js` | Checks today's totals, invalid durations, local midnight, and daylight-saving boundaries. |
@@ -366,14 +382,15 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 
 | File | Role |
 | --- | --- |
-| `exercises.js` | Defines exercise categories, titles, instructions, descriptions, suggested durations, and the library's filtering helper. |
-| `exercises.test.js` | Checks exercise IDs, required information, category coverage, and filtering. |
+| `exercises.js` | Defines six category IDs and labels, seven exercises, their instructions/purposes, suggested durations for timed exercises, the untimed flag, and library filtering. |
+| `exercises.test.js` | Checks exercise IDs, visible category labels, timed/untimed data, filtering, and complete mirror/communication choices. |
+| `communicationActivities.js` | Holds all eight communication activities, each with a stable ID, title, description, purpose, four instructions, situation prompts, and an adaptable example. |
 | `letterPractice.js` | Stores the prepared English paragraph sentences and tongue twisters for all 26 letters, at sentence beginnings or anywhere in sentences. Beginning mode supplies four short sentences per letter. |
 | `faqs.js` | Stores the Home page's questions and answers about practice, privacy, media permissions, and feedback. |
 | `tongueTwisters.js` | Stores the two built-in phrases and helpers for loading/saving a custom draft in localStorage. |
 | `mirrorActivities.js` | Stores introduction/story choices, their instructions, descriptions, and purposes for the single Mirror speaking exercise. |
 | `passages.js` | Contains the short, medium, and long passages for regular Reading Practice. |
-| `scrollingPassages.js` | Contains four original 700?800 word passages for Scrolling reading, with titles and calculated word counts. |
+| `scrollingPassages.js` | Contains four original 700-800 word passages for Scrolling reading, with titles and calculated word counts. |
 | `routine.js` | Contains the dashboard's four suggested activities, durations, and destination links. These are suggestions, not saved sessions. |
 
 ### Shared styling and data descriptions
@@ -410,7 +427,7 @@ AppShell -> AppFooter -> developer and email links
 
 Home comes before Dashboard in navigation. The sidebar toggle is inside the sidebar. Collapsing it leaves the icons visible; hovering or focusing an icon shows its label. Escape dismisses the label. The preference is kept after reload. Phones use bottom navigation instead of the desktop sidebar. Contact links live in the footer; there is no top-bar information button.
 
-### Choosing and saving an exercise
+### Choosing and saving a timed exercise
 
 ```text
 ExerciseLibraryPage -> data/exercises.js -> link to /practice/exercise-id
@@ -420,12 +437,22 @@ Finished practice -> SessionReflectionForm -> lib/sessions.js -> lib/db.js
 
 1. The library reads the built-in exercise list and displays matching cards.
 2. Clicking a card opens its practice address. The practice page reads the ID from that address.
-3. The page finds the matching exercise and shows its instructions.
+3. The page finds the matching exercise. Timed exercises show their instructions and countdown; an `untimed: true` exercise opens the separate CommunicationPractice page.
 4. Countdown controls track active practice time. Pauses do not add practice time.
 5. After completion, the shared reflection form receives the session details.
 6. Saving writes the session and reflection in one database transaction. A transaction keeps the related changes together: both are saved, or neither is saved.
 7. `sessions.js` sends a browser event named `practice-session-saved`. Despite its name, it is also sent after session deletion.
 8. The dashboard and progress hooks listen for this event and reload their saved data.
+
+### Untimed communication practice
+
+```text
+ExerciseLibraryPage -> exercises.js -> /practice/everyday-communication
+GuidedPracticePage -> CommunicationPractice -> data/communicationActivities.js
+Selected activity -> CommunicationActivityPicker + ExerciseGuide + InlineExerciseGuide + PracticePurpose
+```
+
+The selector sends the chosen activity ID to CommunicationPractice. That page looks up the matching activity and gives the same object to every guide and content component, so the instructions and purpose match the selected choice. Switching is always allowed. The page uses no countdown, duration inputs, start/pause/reset controls, or reflection-save form. It adds no time or completed sessions to the dashboard. Timed communication sessions saved before this change still appear in history and totals.
 
 ### Reading practice
 
@@ -470,6 +497,16 @@ Delete -> sessions.js -> remove session + reflection -> refresh totals
 Dashboard totals cover today. Progress totals cover all saved sessions, while its daily chart covers the last seven local-calendar days. Days without saved practice remain zero.
 
 History filters change the displayed history only. They do not change the totals or chart above it. Optional missing ratings are skipped when calculating averages; they are not counted as zero. Ratings describe the user's own feelings, not an automatic speech assessment.
+
+### Shared logo
+
+```text
+Logo.jsx + Logo.module.css -> AppShell, AppFooter, HomePage, DashboardPage
+styles/index.css -> brand background and foreground colors -> Logo.module.css
+public/favicon.svg -> matching browser tab icon
+```
+
+The shared SVG stays sharp at different sizes. It is decorative because nearby text or the home link already names the app. The favicon is a separate static file, so update its shape too when changing the logo. Optional images in artifacts are exports, not app code, and do not update automatically when the interface changes.
 
 ### Theme and styling
 
@@ -550,6 +587,8 @@ There is no type-check command because this is a JavaScript project. Automated l
 | Change Home/About content | `src/features/home/HomePage.jsx`. |
 | Change FAQs | `src/data/faqs.js`. |
 | Change footer text or contacts | `src/components/layout/AppFooter.jsx` and its CSS module. |
+| Change communication activities | `src/data/communicationActivities.js`; use `CommunicationPractice.jsx` and `CommunicationActivityPicker.jsx` for behavior or layout. |
+| Change the app logo | `src/components/ui/Logo.jsx`, its CSS module, and `public/favicon.svg`. |
 | Change tongue twister choices | `src/data/tongueTwisters.js`. |
 | Change scrolling word rows or positions | `src/lib/readingScroll.js` and its tests; the reader UI lives in `features/exercises/ScrollingReading.jsx`. |
 | Change built-in reading text | `src/data/passages.js` for regular reading; `src/data/scrollingPassages.js` for scrolling reading. |
@@ -599,7 +638,7 @@ Connection: GuidedPracticePage -> CameraMirror -> useCameraMirror -> cameraMirro
 
 ## 12. Scrolling reading exercise
 
-`features/exercises/ScrollingReading.jsx` and its CSS module show passage selection and an upward scrolling text panel. It uses four longer passages from `data/scrollingPassages.js`, each with 700?800 words. The selector shows titles and word counts instead of short/medium/long labels. Users can also paste their own text. Regular Reading Practice keeps its separate collection in `data/passages.js`. `GuidedPracticePage` supplies the shared countdown, speed, draft, and session-saving flow. `lib/readingScroll.js` converts active time to a scroll position and stops at the end; its test checks pause, resume, completion, and reset. The old reading exercise links redirect to this exercise, and old sessions keep their category and title. Text starts at the bottom in short rows, usually 3-5 words per row, with no visible scrollbar. Long words may wrap on narrow screens. Speed is set in pixels per second, not measured words per minute. Text and speed are locked once practice starts; reset to change them. Pauses stop movement and do not count toward saved time.
+`features/exercises/ScrollingReading.jsx` and its CSS module show passage selection and an upward scrolling text panel. It uses four longer passages from `data/scrollingPassages.js`, each with 700-800 words. The selector shows titles and word counts instead of short/medium/long labels. Users can also paste their own text. Regular Reading Practice keeps its separate collection in `data/passages.js`. `GuidedPracticePage` supplies the shared countdown, speed, draft, and session-saving flow. `lib/readingScroll.js` converts active time to a scroll position and stops at the end; its test checks pause, resume, completion, and reset. The old reading exercise links redirect to this exercise, and old sessions keep their category and title. Text starts at the bottom in short rows, usually 3-5 words per row, with no visible scrollbar. Long words may wrap on narrow screens. Speed is set in pixels per second, not measured words per minute. Text and speed are locked once practice starts; reset to change them. Pauses stop movement and do not count toward saved time.
 
 ## 13. Home and Dashboard
 
@@ -623,16 +662,29 @@ Moving from HTTP to HTTPS creates a different browser storage origin. Data saved
 
 ExerciseLibraryPage -> /practice/letter-practice -> GuidedPracticePage -> LetterPracticeBuilder -> lib/letterPractice.js -> data/letterPractice.js -> plain text preview -> shared countdown and SessionReflectionForm. The builder is only shown in its own exercise, not ReadingPage, ScrollingReading, or TongueTwisterPicker. It does not listen to speech or automatically identify difficult letters. Preferences persist locally and generation works without a backend. All selected letters contribute practice text, and letter, position, and format choices are locked during practice.
 
-## Countdown duration
+## 17. Countdown duration
 
 GuidedPracticePage -> practiceDuration.js -> useCountdown -> countdown.js. Users enter Minutes and Seconds separately, with a total from 1 second to 60 minutes. Suggested durations start in those fields, and fields lock during practice.
 
 Mirror speaking now has an activity selector inside one practice screen. GuidedPracticePage -> data/mirrorActivities.js -> selected guide and purpose -> shared camera/countdown/reflection flow. Saved sessions include mirrorActivity and the selected activity title. The old mirror-story route opens the story option and old saved sessions retain their category.
 
-## Everyday communication
+## 18. Everyday communication
 
 `src/data/communicationActivities.js` holds eight optional activities. Each has a title, description, purpose, four instructions, example situations, and a sample message users can change. There are no scores, eye-contact requirements, or treatment claims.
 
 `features/exercises/CommunicationActivityPicker.jsx` shows the activity selector and prompts. Its CSS module controls spacing and uses the existing theme colors. `GuidedPracticePage.jsx` opens `CommunicationPractice.jsx` for this untimed exercise. That page supplies the selected guide and purpose, allows free switching, and uses no timer or session-save workflow. `CommunicationPractice.module.css` keeps the layout consistent with the other pages. No database upgrade is needed; earlier saved communication sessions remain available.
 
 Connection: Exercise Library -> Everyday communication -> CommunicationPractice -> choose an activity -> prompts, guide, and purpose. This untimed page does not add to practice totals. Mobile users open the selected instructions through the existing A gentle guide button.
+
+## 19. Simple comments in the code
+
+Comments explain why a step exists, especially where it would be easy to change behavior accidentally. They do not repeat every line of JSX.
+
+- In `GuidedPracticePage.jsx`, the untimed branch appears before the component that creates the countdown. This keeps Everyday communication free of timer setup.
+- In `CommunicationPractice.jsx`, one selected activity supplies the prompts, guide, and purpose. The choice is only page state; it is not saved as a new timed session.
+- In `communicationActivities.js`, prompts and examples are content users can change, not required answers or speech scores.
+- In `exercises.js`, category IDs connect exercises to filters and totals; labels are the names people see. Mirror speaking has the same ID/label structure as the other categories.
+- In `scrollingPassages.js`, word counts are calculated from the actual text. Longer scrolling passages are separate from the regular reading collection.
+- Timer, media, storage, and progress helpers also explain paused-time calculations, delayed permission responses, cleanup, duplicate-save protection, and local dates.
+
+When adding logic, use a short comment to explain the reason for a guard or cleanup step. Update the file tree, role table, and connection notes when adding or changing files.

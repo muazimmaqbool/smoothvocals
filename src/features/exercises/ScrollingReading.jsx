@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+// Scrolling uses longer passages; regular reading keeps its own short/medium/long collection.
 import { scrollingPassages } from '../../data/scrollingPassages'
 import { readingRows, readingScrollOffset } from '../../lib/readingScroll'
 import styles from './ScrollingReading.module.css'

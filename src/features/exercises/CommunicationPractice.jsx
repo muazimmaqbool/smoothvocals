@@ -8,6 +8,7 @@ import { PracticePurpose } from '../../components/ui/PracticePurpose'
 import styles from './CommunicationPractice.module.css'
 
 export function CommunicationPractice({ exercise }) {
+  // Keep one selected ID so the prompts, guides, and purpose always show the same activity.
   const [activityId, setActivityId] = useState(communicationActivities[0].id)
   const activity = communicationActivities.find(item => item.id === activityId)
 

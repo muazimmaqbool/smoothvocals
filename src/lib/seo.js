@@ -18,6 +18,7 @@ export function getPageSeo(pathname) {
   // Ignore query strings and trailing slashes when choosing page metadata.
   const path = pathname.split(/[?#]/)[0].replace(/\/+$/, '') || '/'
   const exercise = exercises.find(item => path === `/practice/${item.id}`)
+  // Untimed activities must not advertise timer or reflection controls in search previews.
   const page = pages[path] ?? (exercise ? { title: `${exercise.title} — Guided Speech Practice | SmoothVocals`, description: `${exercise.description} ${exercise.untimed ? 'Explore activity prompts and gentle instructions at your own pace, without a timer.' : 'Follow gentle instructions and a pause-friendly timer, then optionally save a self-reported reflection.'}` } : { title: 'Page Not Found | SmoothVocals', description: 'This page is unavailable. Return to the SmoothVocals dashboard or choose an exercise from the library.', noindex: true })
   return { ...page, canonical: page.noindex ? null : `${SITE_URL}${path === '/' ? '/' : path}`, robots: page.noindex ? 'noindex, follow' : 'index, follow' }
 }

@@ -1,5 +1,6 @@
 import styles from './Logo.module.css'
 
+// Reuse one SVG everywhere. Nearby brand text names it, so screen readers can skip the drawing.
 export function Logo({ size = 40 }) {
   return (
     <svg className={styles.logo} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
