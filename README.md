@@ -120,3 +120,7 @@ Mirror speaking is one library exercise with two activity choices: A friendly in
 One exercise at `/practice/everyday-communication` contains eight optional activities: express needs, ask for clarification, everyday situations, share interests, prepare a conversation, describe your day, share communication preferences, and set boundaries. Each choice has prompts, an adaptable example, and a short guide. The activities consider autistic communication preferences and are available to anyone. Users can use speech, writing, pictures, or their usual communication aid; no eye contact, particular tone, or hiding autistic traits is expected. These are practice prompts, not treatment or assessment.
 
 Everyday communication is untimed. Users can switch activities freely, with no countdown, duration settings, or session-save controls. It does not track time or add to practice totals. Previously saved communication sessions remain in history and totals; existing data is preserved.
+
+### Favorite exercises
+
+Use the star on any Exercise Library card to add or remove a favorite without opening it. Favorites move to the top and are remembered in this browser after reload. Use Favorites only to show them, along with the existing title search and category filters. Favorite changes sync between open tabs. Clearing browser storage removes them; if saving is unavailable, the app explains that favorites only work for the current visit. Favorites do not count as completed practice.

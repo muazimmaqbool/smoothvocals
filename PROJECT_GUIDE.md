@@ -183,6 +183,7 @@ smoothvocals/
 |   |   |-- useAudioRecorder.js
 |   |   |-- useCameraMirror.js
 |   |   |-- useCountdown.js
+|   |   |-- useFavoriteExercises.js
 |   |   |-- usePracticeHistory.js
 |   |   |-- useRecordings.js
 |   |   |-- useStopwatch.js
@@ -196,6 +197,8 @@ smoothvocals/
 |   |   |-- countdown.js
 |   |   |-- countdown.test.js
 |   |   |-- db.js
+|   |   |-- favorites.js
+|   |   |-- favorites.test.js
 |   |   |-- id.js
 |   |   |-- id.test.js
 |   |   |-- letterPractice.js
@@ -308,8 +311,8 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `home/HomePage.module.css` | Styles the Home hero, cards, privacy note, and FAQ accordion for light/dark themes and phone/desktop layouts. |
 | `dashboard/DashboardPage.jsx` | Shows today's real saved totals, suggested routine, quick links, browser-storage information, and the shared logo on the right at desktop widths. |
 | `dashboard/DashboardPage.module.css` | Styles dashboard cards, columns, and decorative elements. |
-| `exercises/ExerciseLibraryPage.jsx` | Shows exercises from `data/exercises.js`, applies search/category filters, and links each exercise to guided practice. |
-| `exercises/ExerciseLibraryPage.module.css` | Styles library filters, exercise cards, and empty results. |
+| `exercises/ExerciseLibraryPage.jsx` | Shows exercises from data/exercises.js, with search, category, and Favorites only filters. Stars put favorites first. Each card has separate practice-link and favorite-button controls. |
+| `exercises/ExerciseLibraryPage.module.css` | Styles library filters, exercise cards, favorite stars, selected filter states, and empty results. |
 | `exercises/CommunicationPractice.jsx` | The untimed communication page. Keeps the selected activity in React state and passes it to the prompts, desktop/mobile guides, and purpose note. Does not start a timer or save sessions. |
 | `exercises/CommunicationPractice.module.css` | Styles the untimed page, back/guide controls, and activity card using shared styles. |
 | `exercises/CommunicationActivityPicker.jsx` | Lists all eight choices and displays the selected description, situations, and example. Tells the parent page when the choice changes. |
@@ -338,6 +341,7 @@ The `.gitkeep` files in `src/hooks` and `src/data` are empty placeholders left f
 | --- | --- |
 | `useCameraMirror.js` | Connects camera state and controls to React. Closes the stream on pagehide and disposes it when the component unmounts. |
 | `useAudioRecorder.js` | Connects the audio recorder helper to React state. Exposes record, stop, cancel, and discard controls, and stops/cancels on pagehide, and cleans up when the component leaves the screen. |
+| `useFavoriteExercises.js` | Loads favorite exercise IDs, updates stars, saves changes, syncs changes from other tabs, and explains when favorites can only last for this visit. |
 | `useCountdown.js` | Connects the countdown helper to the guided practice interface and refreshes the displayed time. |
 | `usePracticeHistory.js` | Loads sessions and reflections for progress. Provides loading/error state and refreshes when practice changes or the window regains focus. |
 | `useRecordings.js` | Loads saved recording metadata and provides refresh/loading/error state. |
@@ -363,6 +367,8 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 | `countdown.test.js` | Checks pause/resume, early completion, delayed updates, duration validation, and reset behavior. |
 | `id.js` | Creates IDs for sessions and recordings. Uses native UUIDs where supported, with a fallback for HTTP mobile access. |
 | `id.test.js` | Checks native and fallback IDs, their format, and uniqueness. |
+| `favorites.js` | Loads, cleans, saves, and toggles a list of valid exercise IDs in localStorage. Ignores duplicates, removed exercises, and damaged preference data. |
+| `favorites.test.js` | Checks persistence, invalid values, duplicate IDs, toggling without changing the original list, and storage errors. |
 | `db.js` | Opens the `speaksteady` IndexedDB database when needed, creates its stores, and manages the connection. |
 | `seo.js` | Defines public titles, descriptions, canonical URLs, sharing metadata, structured data, and which pages can be indexed. Updates the browser head when navigating. |
 | `seo.test.js` | Checks public/private route metadata, canonical URLs, sitemap route choices, and sharing information. |
@@ -551,6 +557,7 @@ Small preferences use localStorage instead:
 | `smoothvocals-scrolling-draft` | Custom text for Scrolling reading. |
 | `smoothvocals-tongue-twister-draft` | Custom tongue twister text. |
 | `smoothvocals-letter-practice` | Self-selected letters and beginning/anywhere preference. |
+| `smoothvocals-favorite-exercises` | A JSON list of favorite exercise IDs; no practice history or audio. |
 | `smoothvocals-sidebar-open` | `true` for the full sidebar, `false` for the compact icon rail. |
 
 Audio is never stored in localStorage. Data belongs to the current browser and site address; changing the browser, host, port, or HTTP/HTTPS protocol uses separate storage; clearing storage can remove it. There is no cloud backup.
@@ -587,6 +594,7 @@ There is no type-check command because this is a JavaScript project. Automated l
 | Change Home/About content | `src/features/home/HomePage.jsx`. |
 | Change FAQs | `src/data/faqs.js`. |
 | Change footer text or contacts | `src/components/layout/AppFooter.jsx` and its CSS module. |
+| Change favorite behavior | `src/hooks/useFavoriteExercises.js` and `src/lib/favorites.js`; library controls are in `ExerciseLibraryPage.jsx`. |
 | Change communication activities | `src/data/communicationActivities.js`; use `CommunicationPractice.jsx` and `CommunicationActivityPicker.jsx` for behavior or layout. |
 | Change the app logo | `src/components/ui/Logo.jsx`, its CSS module, and `public/favicon.svg`. |
 | Change tongue twister choices | `src/data/tongueTwisters.js`. |
@@ -688,3 +696,16 @@ Comments explain why a step exists, especially where it would be easy to change 
 - Timer, media, storage, and progress helpers also explain paused-time calculations, delayed permission responses, cleanup, duplicate-save protection, and local dates.
 
 When adding logic, use a short comment to explain the reason for a guard or cleanup step. Update the file tree, role table, and connection notes when adding or changing files.
+
+## 20. Favorite exercises
+
+```text
+ExerciseLibraryPage -> useFavoriteExercises -> lib/favorites.js -> localStorage
+Star click -> toggle ID -> save preference -> favorites move to the top
+Favorites only + title search + category -> matching favorite cards
+Another browser tab changes localStorage -> storage event -> refresh favorites
+```
+
+Each card has a star button with an accessible name and pressed state. It is a sibling of the exercise link, so choosing a favorite does not open the exercise. The filter shows the number of saved favorites. Search and category filters still work together in Favorites only view. Removing the last visible favorite shows a helpful empty state, and keyboard focus returns to the Favorites only button when a removed card disappears.
+
+Only current exercise IDs are saved under `smoothvocals-favorite-exercises`. Favorites are separate from sessions and recordings; starring an exercise adds no practice minutes or completed sessions. If storage is blocked or full, the interface explains that changes work only for the current visit. Clearing browser storage also clears favorites. Simple comments in the helper, hook, and page explain these choices.
