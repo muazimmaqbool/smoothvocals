@@ -20,9 +20,6 @@
 .success { composes: surface-card from global; display: flex; align-items: flex-start; gap: 1rem; padding: 1.5rem; color: var(--theme-accent); }
 .success h2 { font-size: 1.2rem; }
 .successDescription { composes: body-copy from global; margin: 0.75rem 0 1rem; }
-.navigationWarning { position: fixed; bottom: calc(6rem + env(safe-area-inset-bottom)); left: 1rem; right: 1rem; z-index: 40; max-width: 40rem; margin: 0 auto; border: 2px solid var(--theme-accent); border-radius: 1rem; background: var(--theme-surface); padding: 1.5rem; box-shadow: 0 10px 40px #0003; }
-.navigationWarning h2 { font-size: 1.15rem; }
-.warningDescription { composes: body-copy from global; font-size: 0.85rem; margin: 0.75rem 0 1rem; }
 @media (min-width: 640px) { .passageOptions { grid-template-columns: repeat(4, minmax(0, 1fr)); } .settings { grid-template-columns: 1fr 1fr; } .reader { padding: 2rem; } }
 
 /* Keep the timer visible above mobile navigation and reserve its measured height. */

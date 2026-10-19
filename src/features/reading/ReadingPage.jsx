@@ -1,6 +1,6 @@
+import { useUnsavedChanges } from '../../hooks/useUnsavedChanges'
 import { createId } from '../../lib/id'
 import { useEffect, useRef, useState } from 'react'
-import { useBlocker } from 'react-router-dom'
 import { Check, Maximize2, Minimize2, Pause, Play, RotateCcw } from 'lucide-react'
 import { PracticePurpose } from '../../components/ui/PracticePurpose'
 import { PageHeading } from '../../components/ui/PageHeading'
@@ -32,14 +32,13 @@ export function ReadingPage() {
   const timerRef = useRef(null)
   const readingRef = useRef(null)
   const reflectionRef = useRef(null)
-  const warningRef = useRef(null)
   const clock = useStopwatch()
   const { pause } = clock
   const passage = passages.find((item) => item.id === selection)
   const text = selection === 'custom' ? customText : passage.text
   const title = selection === 'custom' ? 'Your own text' : passage.title
   const locked = clock.status !== 'idle' && !saved
-  const blocker = useBlocker(({ currentLocation, nextLocation }) => locked && currentLocation.pathname !== nextLocation.pathname)
+  useUnsavedChanges({ when: locked, onLeave: pause, saving, message: 'Leave this unsaved session? Unsaved time and reflection will be discarded.' })
 
   useEffect(() => {
     const timer = timerRef.current
@@ -81,10 +80,6 @@ export function ReadingPage() {
     window.addEventListener('beforeunload', warn)
     return () => window.removeEventListener('beforeunload', warn)
   }, [locked])
-
-  useEffect(() => {
-    if (blocker.state === 'blocked') { pause(); warningRef.current?.focus() }
-  }, [blocker.state, pause])
 
   function reset() {
     if (saving) return
@@ -143,7 +138,6 @@ export function ReadingPage() {
       {session && !saved && <section ref={reflectionRef} tabIndex={-1} className={styles.reflection}><SessionReflectionForm key={session.id} session={session} onSaved={() => setSaved(true)} onSavingChange={setSaving} submitLabel="Save reading session" /></section>}
       {saved && <section className={styles.success} role="status"><Check size={24} aria-hidden="true" /><div><h2>Reading session saved</h2><p className={styles.successDescription}>Your active reading time and reflection are included in today's dashboard totals.</p><ButtonLink to="/dashboard">View dashboard</ButtonLink></div></section>}
       {!focused && <PracticePurpose>Practice reading words and sentences aloud with comfortable pauses. Use your own text or a passage to explore a reading rhythm that feels natural to you.</PracticePurpose>}
-      {blocker.state === 'blocked' && <div ref={warningRef} tabIndex={-1} className={styles.navigationWarning} role="alertdialog" aria-modal="false" aria-labelledby="leave-title"><h2 id="leave-title">Leave this unsaved session?</h2><p className={styles.warningDescription}>Your stopwatch is paused. Leaving discards this session's time and reflection; your custom text draft stays.</p><div className={styles.controls}><Button disabled={saving} onClick={() => blocker.reset()}>Stay here</Button><Button variant="secondary" disabled={saving} onClick={() => blocker.proceed()}>Leave without saving</Button></div></div>}
     </div>
   )
 }

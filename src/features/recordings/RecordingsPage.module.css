@@ -20,6 +20,3 @@
 .empty { composes: surface-card from global; display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; padding: 2.5rem 1.25rem; margin-top: 1rem; color: var(--theme-accent); }
 .empty h3 { color: var(--theme-heading); font-size: 1.1rem; }
 .empty p { color: var(--theme-copy); max-width: 32rem; line-height: 1.75; font-size: 0.875rem; }
-.warning { position: fixed; z-index: 40; bottom: calc(6rem + env(safe-area-inset-bottom)); inset-inline: 1rem; max-width: 40rem; margin: 0 auto; padding: 1.5rem; border: 2px solid var(--theme-accent); border-radius: 1rem; background: var(--theme-surface); box-shadow: 0 10px 40px #0003; }
-.warning h2 { font-size: 1.15rem; }
-.warning p { color: var(--theme-copy); font-size: 0.85rem; margin: 0.75rem 0 1rem; }

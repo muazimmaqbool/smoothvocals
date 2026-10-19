@@ -124,3 +124,7 @@ Everyday communication is untimed. Users can switch activities freely, with no c
 ### Favorite exercises
 
 Use the star on any Exercise Library card to add or remove a favorite without opening it. Favorites move to the top and are remembered in this browser after reload. Use Favorites only to show them, along with the existing title search and category filters. Favorite changes sync between open tabs. Clearing browser storage removes them; if saving is unavailable, the app explains that favorites only work for the current visit. Favorites do not count as completed practice.
+
+### Routing
+
+Routes are defined directly in `src/app/App.jsx` with BrowserRouter, Routes, and Route. AppShell remains the shared layout, and RouteErrorBoundary preserves the recovery screen. Unsaved exercise, reading, and recording pages use browser OK/Cancel prompts for links and Back/Forward. Cancelling keeps the current work; practice pauses and recording stops before the question. Existing reload/close warnings remain browser-controlled.

@@ -1,40 +1,47 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import { RouteErrorPage } from '../components/ui/RouteErrorPage'
-import { AppShell } from '../components/layout/AppShell'
-import { PlaceholderPage } from '../components/ui/PlaceholderPage'
-import { HomePage } from '../features/home/HomePage'
-import { DashboardPage } from '../features/dashboard/DashboardPage'
-import { ExerciseLibraryPage } from '../features/exercises/ExerciseLibraryPage'
-import { GuidedPracticePage } from '../features/exercises/GuidedPracticePage'
-import { ReadingPage } from '../features/reading/ReadingPage'
-import { RecordingsPage } from '../features/recordings/RecordingsPage'
-import { ProgressPage } from '../features/progress/ProgressPage'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { RouteErrorBoundary } from "../components/ui/RouteErrorBoundary";
+import { AppShell } from "../components/layout/AppShell";
+import { PlaceholderPage } from "../components/ui/PlaceholderPage";
+import { HomePage } from "../features/home/HomePage";
+import { DashboardPage } from "../features/dashboard/DashboardPage";
+import { ExerciseLibraryPage } from "../features/exercises/ExerciseLibraryPage";
+import { GuidedPracticePage } from "../features/exercises/GuidedPracticePage";
+import { ReadingPage } from "../features/reading/ReadingPage";
+import { RecordingsPage } from "../features/recordings/RecordingsPage";
+import { ProgressPage } from "../features/progress/ProgressPage";
 
-// All pages share AppShell, which contains navigation, the header, and the footer.
-
-// Create the router once so rendering App again does not reset navigation or practice.
-const router = createBrowserRouter([
-  {
-    // AppShell is the shared layout. All the routes inside children render within it
-    element: <AppShell />,
-    errorElement: <RouteErrorPage />,
-    children: [
-      { index: true, element: <HomePage /> },
-      { path: 'dashboard', element: <DashboardPage /> },
-      { path: 'exercises', element: <ExerciseLibraryPage /> },
-      { path: 'practice/:exerciseId', element: <GuidedPracticePage /> },
-      { path: 'reading', element: <ReadingPage /> },
-      { path: 'recordings', element: <RecordingsPage /> },
-      { path: 'progress', element: <ProgressPage /> },
-      {
-        path: '*',
-        element: <PlaceholderPage title="Page not found" description="This address doesn't match a SmoothVocals page." message="Use the navigation to return to your practice space." />,
-      },
-    ],
-  },
-])
-
-// Show the page that matches the current browser address.
+// BrowserRouter handles the URL. Routes chooses a page, and AppShell supplies its layout.
 export default function App() {
-  return <RouterProvider router={router} />
+  return (
+    <BrowserRouter>
+      {/* used to catch rendering errors */}
+      <RouteErrorBoundary>
+        <Routes>
+          {/* Shared layout; child pages render inside AppShell's boundary */}
+          <Route element={<AppShell />}>
+            {/* index route means default page */}
+            <Route index element={<HomePage />} />
+            <Route path="dashboard" element={<DashboardPage />} />
+            <Route path="exercises" element={<ExerciseLibraryPage />} />
+            {/* Dynamic route: exerciseId identifies the selected exercise */}
+            <Route path="practice/:exerciseId" element={<GuidedPracticePage />}/>
+            <Route path="reading" element={<ReadingPage />} />
+            <Route path="recordings" element={<RecordingsPage />} />
+            <Route path="progress" element={<ProgressPage />} />
+            {/* Fallback page for URLs that don't match any route */}
+            <Route
+              path="*"
+              element={
+                <PlaceholderPage
+                  title="Page not found"
+                  description="This address doesn't match a SmoothVocals page."
+                  message="Use the navigation to return to your practice space."
+                />
+              }
+            />
+          </Route>
+        </Routes>
+      </RouteErrorBoundary>
+    </BrowserRouter>
+  );
 }

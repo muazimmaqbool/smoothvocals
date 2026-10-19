@@ -50,7 +50,7 @@ The code uses **JavaScript**, not TypeScript. Styling uses normal CSS, with sepa
 | --- | --- | --- |
 | `react` | Builds the interface from components and updates it when state changes. | Page components, shared components, and hooks throughout `src`. |
 | `react-dom` | Places the React interface inside the web page. | `src/main.jsx`, through `createRoot`. |
-| `react-router-dom` | Connects addresses to pages and provides links between them. It also helps warn before leaving unsaved work. | `app/App.jsx`, `AppShell.jsx`, links, and practice pages. |
+| `react-router-dom` | Connects addresses to pages and provides links between them. A separate useUnsavedChanges hook handles warnings before leaving unsaved work. | `app/App.jsx`, `AppShell.jsx`, links, and practice pages. |
 | `lucide-react` | Supplies icons, such as the microphone, play button, and navigation icons. | Layout, pages, and shared interface components. |
 | `recharts` | Draws the daily practice bar chart. | `features/progress/PracticeChart.jsx`. This chart is loaded when needed. |
 | `idb` | Makes the browser's IndexedDB database easier to use from JavaScript. | `lib/db.js`; other storage helpers use that connection. |
@@ -127,6 +127,7 @@ smoothvocals/
 |   |       |-- PlaceholderPage.module.css
 |   |       |-- PracticePurpose.jsx
 |   |       |-- PracticePurpose.module.css
+|   |       |-- RouteErrorBoundary.jsx
 |   |       |-- RouteErrorPage.jsx
 |   |       |-- RouteErrorPage.module.css
 |   |       |-- SessionReflectionForm.jsx
@@ -187,7 +188,8 @@ smoothvocals/
 |   |   |-- useRecordings.js
 |   |   |-- useStopwatch.js
 |   |   |-- useTheme.js
-|   |   `-- useTodaySummary.js
+|   |   |-- useTodaySummary.js
+|   |   `-- useUnsavedChanges.js
 |   |-- lib/
 |   |   |-- audioRecorder.js
 |   |   |-- audioRecorder.test.js
@@ -202,6 +204,8 @@ smoothvocals/
 |   |   |-- id.test.js
 |   |   |-- letterPractice.js
 |   |   |-- letterPractice.test.js
+|   |   |-- navigationGuard.js
+|   |   |-- navigationGuard.test.js
 |   |   |-- practiceDuration.js
 |   |   |-- practiceDuration.test.js
 |   |   |-- progress.js
@@ -257,8 +261,8 @@ Paths in the tables below are relative to the folder shown in each heading.
 
 | File | Role |
 | --- | --- |
-| `src/main.jsx` | Imports global CSS, applies the initial theme, and starts React inside `root`. Uses React StrictMode to help catch development problems. |
-| `src/app/App.jsx` | Defines all page routes, the shared AppShell layout, the route error page, and the unknown-address fallback. Creates the router once and displays it using RouterProvider. |
+| `src/main.jsx` | Imports global CSS, applies the initial theme, registers history protection before BrowserRouter, and starts React inside root. Uses React StrictMode to help catch development problems. |
+| `src/app/App.jsx` | Defines all page routes, the shared AppShell layout, the route error page, and the unknown-address fallback. Uses BrowserRouter, Routes, and Route directly, with a React error boundary for recovery. |
 
 ### Layout: `src/components/layout`
 
@@ -284,6 +288,7 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `Button.jsx` | A shared button for actions such as saving, pausing, or deleting. Uses `ButtonLink.module.css`. |
 | `ButtonLink.jsx` | A navigation link that looks like a button. Uses React Router's `Link`. |
 | `ButtonLink.module.css` | Shared primary and secondary button styles used by both button components. |
+| `RouteErrorBoundary.jsx` | Catches React rendering errors around the routes and displays RouteErrorPage. Uses a small class because React error boundaries require one. |
 | `RouteErrorPage.jsx` | Shows a friendly recovery screen if a route crashes, with a reload action and a link back to the app entry page. Connected through `App.jsx`. |
 | `RouteErrorPage.module.css` | Styles the recovery page for small and large screens. |
 | `ExerciseGuide.jsx` | Exports the inline desktop guide and a mobile modal opened by a minimal text/icon button beside or below Back to exercise library. Restores focus and background scrolling on close; short screens use Previous/Next steps rather than an inner scrollbar. |
@@ -316,7 +321,7 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `exercises/CommunicationActivityPicker.jsx` | Lists all eight choices and displays the selected description, situations, and example. Tells the parent page when the choice changes. |
 | `exercises/CommunicationActivityPicker.module.css` | Styles the activity selector, prompt list, example message, and mobile spacing. |
 | `exercises/GuidedPracticePage.jsx` | Finds the exercise from the URL. Opens CommunicationPractice for an untimed exercise before creating a countdown. Other exercises use the shared timer/reflection flow with their selected instructions and text. Connects the camera and reserves room for the compact timer on phones. Handles invalid IDs and leaving unsaved work. |
-| `exercises/GuidedPracticePage.module.css` | Styles instructions, countdown, and warnings; places camera/text beside controls on desktop and keeps active controls visible above phone navigation. |
+| `exercises/GuidedPracticePage.module.css` | Styles instructions and countdown; places camera/text beside controls on desktop and keeps active controls visible above phone navigation. |
 | `exercises/TongueTwisterPicker.jsx` | Lets users choose either built-in tongue twister or their own text, with a plain-text preview and locked selection during practice. |
 | `exercises/TongueTwisterPicker.module.css` | Styles the phrase picker, custom text field, and preview. |
 | `exercises/ScrollingReading.jsx` | Selects one of four longer passages by title and word count, or custom text, and moves short word rows upward using the shared countdown's active time. Pausing stops movement. |
@@ -343,6 +348,7 @@ The `.gitkeep` files in `src/hooks` and `src/data` are empty placeholders left f
 | `useCountdown.js` | Connects the countdown helper to the guided practice interface and refreshes the displayed time. |
 | `usePracticeHistory.js` | Loads sessions and reflections for progress. Provides loading/error state and refreshes when practice changes or the window regains focus. |
 | `useRecordings.js` | Loads saved recording metadata and provides refresh/loading/error state. |
+| `useUnsavedChanges.js` | Warns with a browser confirmation before an internal link or Back/Forward discards unsaved work. Pauses practice or stops recording first; cancelled history moves return to the current entry. Reload/close warnings stay in each page. |
 | `useStopwatch.js` | Connects the stopwatch helper to reading controls and refreshes its displayed time. |
 | `useTheme.js` | Keeps the selected theme in React state and switches, applies, and saves it. |
 | `useTodaySummary.js` | Loads today's saved practice totals for the dashboard. Refreshes after saves/deletions, on focus, and periodically for date changes. |
@@ -367,6 +373,8 @@ The timer hooks update the display regularly. The timer helpers calculate elapse
 | `id.test.js` | Checks native and fallback IDs, their format, and uniqueness. |
 | `favorites.js` | Loads, cleans, saves, and toggles a list of valid exercise IDs in localStorage. Ignores duplicates, removed exercises, and damaged preference data. |
 | `favorites.test.js` | Checks persistence, invalid values, duplicate IDs, toggling without changing the original list, and storage errors. |
+| `navigationGuard.js` | Starts one Back/Forward listener before React Router and sends events to the active unsaved page. This lets cancellation keep the existing page mounted. |
+| `navigationGuard.test.js` | Checks one-time setup, page cleanup, guard replacement, and cancelling before router listeners run. |
 | `db.js` | Opens the `speaksteady` IndexedDB database when needed, creates its stores, and manages the connection. |
 | `seo.js` | Defines public titles, descriptions, canonical URLs, sharing metadata, structured data, and which pages can be indexed. Updates the browser head when navigating. |
 | `seo.test.js` | Checks public/private route metadata, canonical URLs, sitemap route choices, and sharing information. |
@@ -413,7 +421,7 @@ index.html
   -> src/main.jsx
        -> styles/index.css       Shared appearance
        -> lib/theme.js           Initial theme
-       -> app/App.jsx           Defines routes and chooses the current page
+       -> app/App.jsx           BrowserRouter + Routes choose the current page
             -> AppShell          Shared frame
                  -> Outlet       Shows the selected page inside the frame
 ```
@@ -706,3 +714,13 @@ Another browser tab changes localStorage -> storage event -> refresh favorites
 Each card has a star button with an accessible name and pressed state. It is a sibling of the exercise link, so choosing a favorite does not open the exercise. The filter shows the number of saved favorites. Search and category filters still work together in Favorites only view. Removing the last visible favorite shows a helpful empty state, and keyboard focus returns to the Favorites only button when a removed card disappears.
 
 Only current exercise IDs are saved under `smoothvocals-favorite-exercises`. Favorites are separate from sessions and recordings; starring an exercise adds no practice minutes or completed sessions. If storage is blocked or full, the interface explains that changes work only for the current visit. Clearing browser storage also clears favorites. Simple comments in the helper, hook, and page explain these choices.
+
+## 21. Routing with JSX
+
+`App.jsx` uses `<BrowserRouter><RouteErrorBoundary><Routes>...</Routes></RouteErrorBoundary></BrowserRouter>`. Each `<Route>` maps an address to a page. The parent route renders `AppShell`; its `<Outlet>` displays the matching child. The index route is Home, `:exerciseId` is the chosen exercise ID, and `*` handles unknown addresses. There is no separate router file or RouterProvider.
+
+The older data-router `useBlocker` hook is replaced with `useUnsavedChanges`, shared by exercises, reading, and recordings. It asks before in-app links or Back/Forward discard unsaved work. Cancel keeps the current page and its data; practice pauses or microphone recording stops before the question. These warnings use the browser's OK/Cancel dialog. The existing beforeunload listeners still cover reload, tab close, and leaving the site; browsers control whether those warnings appear and what they say. Future programmatic navigation from an unsaved page should use the same confirmation first; the shared guard currently covers the app's link navigation and browser history.
+
+`RouteErrorBoundary.jsx` preserves the recovery page when rendering throws an error. It wraps the route tree, while unknown addresses still use the normal Page not found screen. Existing IndexedDB data and all route addresses are unchanged.
+
+History protection starts in `main.jsx` before React renders BrowserRouter: `initializeHistoryGuard -> BrowserRouter -> useUnsavedChanges -> registerHistoryGuard`. The early listener matters because cancelling Back/Forward must happen before the router can replace the current page. Each practice page supplies its own pause/stop action and warning message. The hook removes its link listener and unregisters itself on cleanup. The history listener remains available for the app's lifetime and does nothing when no unsaved page is active.

@@ -1,6 +1,7 @@
+import { useUnsavedChanges } from '../../hooks/useUnsavedChanges'
 import { createId } from '../../lib/id'
 import { useEffect, useRef, useState } from 'react'
-import { Navigate, useBlocker, useParams, useSearchParams } from 'react-router-dom'
+import { Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { Check, Pause, Play, RotateCcw } from 'lucide-react'
 import { LetterPracticeBuilder } from '../../components/ui/LetterPracticeBuilder'
 import { ExerciseGuide, InlineExerciseGuide } from '../../components/ui/ExerciseGuide'
@@ -78,8 +79,7 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
   const pageRef = useRef(null)
   const timerRef = useRef(null)
   const reflectionRef = useRef(null)
-  const warningRef = useRef(null)
-  const blocker = useBlocker(({ currentLocation, nextLocation }) => locked && currentLocation.pathname !== nextLocation.pathname)
+  useUnsavedChanges({ when: locked, onLeave: pause, saving, message: 'Leave this unsaved session? Unsaved time and reflection will be discarded.' })
   // Build a saveable session only after the timer finishes or the user finishes early.
   let session = null
   if (clock.status === 'finished') {
@@ -152,11 +152,6 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
   }, [clock.status])
 
   useEffect(() => {
-    // Pause practice before asking whether to leave an unsaved session.
-    if (blocker.state === 'blocked') { pause(); warningRef.current?.focus() }
-  }, [blocker.state, pause])
-
-  useEffect(() => {
     if (!locked) return
     function warn(event) { event.preventDefault(); event.returnValue = '' }
     window.addEventListener('beforeunload', warn)
@@ -212,7 +207,6 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
         {hasMirror && <div id="camera-panel" className={styles.cameraColumn}><CameraMirror /></div>}
       </div>
       <PracticePurpose>{practiceExercise.purpose}</PracticePurpose>
-      {blocker.state === 'blocked' && <div ref={warningRef} tabIndex={-1} role="alertdialog" aria-modal="false" aria-labelledby="leave-practice-title" className={styles.warning}><h2 id="leave-practice-title">Leave this unsaved session?</h2><p>Practice is paused or finished. Leaving discards the unsaved time and reflection.</p><div className={styles.controls}><Button disabled={saving} onClick={() => blocker.reset()}>Stay here</Button><Button disabled={saving} variant="secondary" onClick={() => blocker.proceed()}>Leave without saving</Button></div></div>}
     </div>
   )
 }
