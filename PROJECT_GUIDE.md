@@ -50,7 +50,7 @@ The code uses **JavaScript**, not TypeScript. Styling uses normal CSS, with sepa
 | --- | --- | --- |
 | `react` | Builds the interface from components and updates it when state changes. | Page components, shared components, and hooks throughout `src`. |
 | `react-dom` | Places the React interface inside the web page. | `src/main.jsx`, through `createRoot`. |
-| `react-router-dom` | Connects addresses to pages and provides links between them. It also helps warn before leaving unsaved work. | `app/router.jsx`, `app/App.jsx`, `AppShell.jsx`, links, and practice pages. |
+| `react-router-dom` | Connects addresses to pages and provides links between them. It also helps warn before leaving unsaved work. | `app/App.jsx`, `AppShell.jsx`, links, and practice pages. |
 | `lucide-react` | Supplies icons, such as the microphone, play button, and navigation icons. | Layout, pages, and shared interface components. |
 | `recharts` | Draws the daily practice bar chart. | `features/progress/PracticeChart.jsx`. This chart is loaded when needed. |
 | `idb` | Makes the browser's IndexedDB database easier to use from JavaScript. | `lib/db.js`; other storage helpers use that connection. |
@@ -97,8 +97,7 @@ smoothvocals/
 |   `-- og-image.png
 |-- src/
 |   |-- app/
-|   |   |-- App.jsx
-|   |   `-- router.jsx
+|   |   `-- App.jsx
 |   |-- assets/
 |   |-- components/
 |   |   |-- layout/
@@ -259,8 +258,7 @@ Paths in the tables below are relative to the folder shown in each heading.
 | File | Role |
 | --- | --- |
 | `src/main.jsx` | Imports global CSS, applies the initial theme, and starts React inside `root`. Uses React StrictMode to help catch development problems. |
-| `src/app/App.jsx` | Gives the router to React using `RouterProvider`. |
-| `src/app/router.jsx` | Defines every page address and a fallback page for unknown addresses. Places pages inside `AppShell`. |
+| `src/app/App.jsx` | Defines all page routes, the shared AppShell layout, the route error page, and the unknown-address fallback. Creates the router once and displays it using RouterProvider. |
 
 ### Layout: `src/components/layout`
 
@@ -286,7 +284,7 @@ Paths in the tables below are relative to the folder shown in each heading.
 | `Button.jsx` | A shared button for actions such as saving, pausing, or deleting. Uses `ButtonLink.module.css`. |
 | `ButtonLink.jsx` | A navigation link that looks like a button. Uses React Router's `Link`. |
 | `ButtonLink.module.css` | Shared primary and secondary button styles used by both button components. |
-| `RouteErrorPage.jsx` | Shows a friendly recovery screen if a route crashes, with a reload action and a link back to the app entry page. Connected through `router.jsx`. |
+| `RouteErrorPage.jsx` | Shows a friendly recovery screen if a route crashes, with a reload action and a link back to the app entry page. Connected through `App.jsx`. |
 | `RouteErrorPage.module.css` | Styles the recovery page for small and large screens. |
 | `ExerciseGuide.jsx` | Exports the inline desktop guide and a mobile modal opened by a minimal text/icon button beside or below Back to exercise library. Restores focus and background scrolling on close; short screens use Previous/Next steps rather than an inner scrollbar. |
 | `ExerciseGuide.module.css` | Styles the compact guide modal, backdrop, desktop guide, and short-screen step view. |
@@ -415,10 +413,9 @@ index.html
   -> src/main.jsx
        -> styles/index.css       Shared appearance
        -> lib/theme.js           Initial theme
-       -> app/App.jsx
-            -> app/router.jsx    Chooses the page for the current address
-                 -> AppShell     Shared frame
-                      -> Outlet  Shows the selected page inside the frame
+       -> app/App.jsx           Defines routes and chooses the current page
+            -> AppShell          Shared frame
+                 -> Outlet       Shows the selected page inside the frame
 ```
 
 An arrow means that the earlier piece loads, uses, or passes information to the next piece. The page changes inside the same shared layout when users follow navigation links.
@@ -426,7 +423,7 @@ An arrow means that the earlier piece loads, uses, or passes information to the 
 ### Home, navigation, and footer
 
 ```text
-router.jsx -> HomePage -> data/faqs.js -> expandable questions and answers
+App.jsx -> HomePage -> data/faqs.js -> expandable questions and answers
 AppShell -> expanded sidebar OR compact icon rail -> route links
 AppShell -> AppFooter -> developer and email links
 ```
@@ -601,7 +598,7 @@ There is no type-check command because this is a JavaScript project. Automated l
 | Change scrolling word rows or positions | `src/lib/readingScroll.js` and its tests; the reader UI lives in `features/exercises/ScrollingReading.jsx`. |
 | Change built-in reading text | `src/data/passages.js` for regular reading; `src/data/scrollingPassages.js` for scrolling reading. |
 | Change the suggested dashboard routine | `src/data/routine.js`. |
-| Change navigation links | `src/components/layout/AppShell.jsx`. Add a matching route in `src/app/router.jsx` if needed. |
+| Change navigation links | `src/components/layout/AppShell.jsx`. Add a matching route in `src/app/App.jsx` if needed. |
 | Change colors for the whole app | `src/styles/index.css`. |
 | Change one page's appearance | That page's `.module.css` file. |
 | Change reflection fields | `src/components/ui/SessionReflectionForm.jsx`; update data descriptions or calculations if the saved shape changes. |
@@ -611,7 +608,7 @@ There is no type-check command because this is a JavaScript project. Automated l
 | Change microphone handling | `src/lib/audioRecorder.js`, then its hook/page if controls change. |
 | Change timer behavior | `src/lib/stopwatch.js` or `src/lib/countdown.js`, with their tests. |
 
-A useful reading order is `index.html`, `main.jsx`, `App.jsx`, `router.jsx`, `AppShell.jsx`, and then one feature page. Follow its imports into hooks and helpers to see how that page works.
+A useful reading order is `index.html`, `main.jsx`, `App.jsx`, `AppShell.jsx`, and then one feature page. Follow its imports into hooks and helpers to see how that page works.
 
 ## 9. How SEO connects
 
