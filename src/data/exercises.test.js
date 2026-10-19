@@ -11,7 +11,8 @@ test('catalog has unique IDs and complete exercises for all six categories', () 
   for (const exercise of exercises) {
     assert.ok(exercise.title && exercise.description && exercise.instructions.length)
     assert.ok(exercise.instructions.every(instruction => typeof instruction === 'string' && instruction.trim()))
-    assert.ok(Number.isInteger(exercise.estimatedDurationSeconds) && exercise.estimatedDurationSeconds > 0)
+    if (exercise.untimed) assert.equal(exercise.estimatedDurationSeconds, undefined)
+    else assert.ok(Number.isInteger(exercise.estimatedDurationSeconds) && exercise.estimatedDurationSeconds > 0)
   }
 })
 
@@ -37,10 +38,11 @@ test('merged mirror choices have unique IDs and complete activity guides', () =>
   }
 })
 
-// All eight choices share one exercise and the same timer/session workflow.
+// All eight choices share one untimed exercise.
 test('everyday communication contains eight complete selectable activities under one exercise', () => {
   assert.equal(filterExercises('communication').length, 1)
   assert.equal(filterExercises('communication')[0].id, 'everyday-communication')
+  assert.equal(filterExercises('communication')[0].untimed, true)
   assert.deepEqual(communicationActivities.map(item => item.id), [
     'express-needs', 'clarification', 'everyday-situations', 'interests',
     'prepare-conversation', 'describe-day', 'communication-preferences', 'boundaries',

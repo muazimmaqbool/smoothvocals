@@ -13,7 +13,8 @@
  * @property {string} description
  * @property {string} purpose
  * @property {ExerciseCategory} category
- * @property {number} estimatedDurationSeconds
+ * @property {number} [estimatedDurationSeconds] Only timed exercises suggest a duration.
+ * @property {boolean} [untimed] True for activities without a timer.
  * @property {string[]} instructions
  */
 

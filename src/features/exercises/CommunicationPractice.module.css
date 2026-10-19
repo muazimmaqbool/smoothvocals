@@ -1,0 +1,5 @@
+.page { display: grid; gap: 1.5rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+.card { composes: surface-card from global; padding: 1.5rem; min-width: 0; }
+.note { composes: muted-text from global; margin: 0; font-size: 0.85rem; line-height: 1.75; }
+@media (max-width: 639px) { .page { gap: 1rem; } .card { padding: 1rem; } }

@@ -34,7 +34,7 @@ export const communicationActivities = [
     purpose: 'Make space to express your interests in your own words or another preferred form.',
     prompts: ['Describe something you enjoy learning about.', 'Share a favorite detail from a hobby, book, or game.'],
     example: 'I enjoy learning about trains. One thing I find interesting is how different routes connect.',
-    instructions: ['Choose an interest you feel like sharing.', 'Start with any detail you want; there is no required order.', 'Speak, write, show pictures, or use your usual communication aid.', 'Use the timer only as a guide. You can finish early or continue in a new session.'],
+    instructions: ['Choose an interest you feel like sharing.', 'Start with any detail you want; there is no required order.', 'Speak, write, show pictures, or use your usual communication aid.', 'Take as much or as little time as you want. You can pause or stop whenever you wish.'],
   },
   {
     id: 'prepare-conversation',
