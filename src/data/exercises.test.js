@@ -7,7 +7,11 @@ import { exercises, exerciseCategories, filterExercises } from './exercises.js'
 test('catalog has unique IDs and complete exercises for all six categories', () => {
   assert.equal(new Set(exercises.map(e => e.id)).size, exercises.length)
   assert.equal(exerciseCategories.length, 6)
-  for (const category of exerciseCategories) assert.ok(exercises.some(e => e.category === category.id))
+  for (const category of exerciseCategories) {
+    // Every category needs a visible name on cards, filters, and progress.
+    assert.ok(typeof category.label === 'string' && category.label.trim())
+    assert.ok(exercises.some(e => e.category === category.id))
+  }
   for (const exercise of exercises) {
     assert.ok(exercise.title && exercise.description && exercise.instructions.length)
     assert.ok(exercise.instructions.every(instruction => typeof instruction === 'string' && instruction.trim()))

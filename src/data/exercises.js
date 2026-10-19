@@ -1,6 +1,6 @@
 export const exerciseCategories = [
   { id: 'breathing', label: 'Breathing' },
-  { id: 'mirror-speaking', title: 'Mirror speaking', category: 'mirror-speaking', purpose: 'Practice introducing yourself or telling a small story in a comfortable setting. The live camera mirror is optional.', description: 'Choose a friendly introduction or a small story, with an optional live camera mirror.', estimatedDurationSeconds: 180, instructions: ['Choose an introduction or storytelling activity.', 'Use the optional camera mirror or a mirror nearby, if you wish.', 'Speak at a comfortable pace and leave room for pauses.', 'Notice how it feels without judging your appearance or voice.'] },
+  { id: 'mirror-speaking', label: 'Mirror speaking' },
   { id: 'reading-aloud', label: 'Reading aloud' },
   { id: 'tongue-twisters', label: 'Tongue twisters' },
   { id: 'letter-practice', label: 'Letter practice' },
