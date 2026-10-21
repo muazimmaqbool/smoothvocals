@@ -557,8 +557,8 @@ Small preferences use localStorage instead:
 
 | Key | Saved value |
 | --- | --- |
-| `speaksteady-theme` | `light` or `dark`. |
-| `speaksteady-reading-draft` | Custom text for the separate Reading Practice page. |
+| `smoothvocals-theme` | `light` or `dark`. |
+| `smoothvocals-reading-draft` | Custom text for the separate Reading Practice page. |
 | `smoothvocals-scrolling-draft` | Custom text for Scrolling reading. |
 | `smoothvocals-tongue-twister-draft` | Custom tongue twister text. |
 | `smoothvocals-letter-practice` | Self-selected letters and beginning/anywhere preference. |

@@ -1,5 +1,5 @@
 // Keep the old storage key so existing users keep their chosen theme.
-const STORAGE_KEY = 'speaksteady-theme'
+const STORAGE_KEY = 'smoothvocals-theme'
 
 export function getInitialTheme() {
   try {
