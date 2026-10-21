@@ -1,6 +1,11 @@
-import styles from './PageHeading.module.css'
+import styles from "./PageHeading.module.css";
 
-export function PageHeading({ eyebrow = 'Your practice space', title, description, children }) {
+export function PageHeading({
+  eyebrow = "Your practice space",
+  title,
+  description,
+  children,
+}) {
   return (
     <div className={styles.heading}>
       <p className={styles.eyebrow}>{eyebrow}</p>
@@ -8,5 +13,5 @@ export function PageHeading({ eyebrow = 'Your practice space', title, descriptio
       <p className={styles.description}>{description}</p>
       {children && <div className={styles.actions}>{children}</div>}
     </div>
-  )
+  );
 }
