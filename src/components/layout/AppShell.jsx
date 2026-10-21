@@ -205,7 +205,7 @@ export function AppShell() {
         <a className={styles.skipLink} href="#main-content">
           Skip to content
         </a>
-        <aside id="app-sidebar" aria-label="Sidebar" className={styles.sidebar}>
+        <aside id="" aria-label="Sidebar" className={styles.sidebar}>
           <div className={styles.sidebarHeader}>
             <Brand />
             <button
@@ -224,7 +224,6 @@ export function AppShell() {
               )}
             </button>
           </div>
-          <p className={styles.navCaption}>YOUR SPACE</p>
           <nav
             id="sidebar-navigation"
             aria-label="Main navigation"
