@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
-import { Button } from './Button'
-import { generateLetterPractice, loadLetterPreferences, saveLetterPreferences, practiceAlphabet } from '../../lib/letterPractice'
+import { Button } from '../Button/Button'
+import { generateLetterPractice, loadLetterPreferences, saveLetterPreferences, practiceAlphabet } from '../../../lib/letterPractice'
 import styles from './LetterPracticeBuilder.module.css'
 
 export function LetterPracticeBuilder({ disabled = false, onChange }) {

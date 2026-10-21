@@ -1,5 +1,5 @@
 import { Component } from 'react'
-import { RouteErrorPage } from './RouteErrorPage'
+import { RouteErrorPage } from '../RouteErrorPage/RouteErrorPage'
 
 // React uses a class boundary to catch rendering errors and show a recovery screen.
 export class RouteErrorBoundary extends Component {

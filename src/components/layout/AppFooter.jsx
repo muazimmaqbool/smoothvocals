@@ -1,6 +1,6 @@
 import { ExternalLink, Mail, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Logo } from '../ui/Logo'
+import { Logo } from '../ui/Logo/Logo'
 import styles from './AppFooter.module.css'
 
 const copyrightYear = new Date().getFullYear()

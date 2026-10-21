@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
-import { savePracticeSession } from '../../lib/sessions'
-import { Button } from './Button'
+import { savePracticeSession } from '../../../lib/sessions'
+import { Button } from '../Button/Button'
 import styles from './SessionReflectionForm.module.css'
 
 export function SessionReflectionForm({ session, onSaved, onSavingChange, submitLabel = 'Save session' }) {

@@ -1,10 +1,10 @@
 import { useTodaySummary } from '../../hooks/useTodaySummary'
 import { ArrowRight, ArrowUpRight, BookOpen, CheckCheck, Clock3, Leaf, Mic, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { PageHeading } from '../../components/ui/PageHeading'
-import { ButtonLink } from '../../components/ui/ButtonLink'
-import { ActivityList } from '../../components/ui/ActivityList'
-import { Logo } from '../../components/ui/Logo'
+import { PageHeading } from '../../components/ui/PageHeading/PageHeading'
+import { ButtonLink } from '../../components/ui/ButtonLink/ButtonLink'
+import { ActivityList } from '../../components/ui/ActivityList/ActivityList'
+import { Logo } from '../../components/ui/Logo/Logo'
 import styles from './DashboardPage.module.css'
 
 export function DashboardPage() {

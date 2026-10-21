@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { BookOpen, X } from 'lucide-react'
-import { Button } from './Button'
+import { Button } from '../Button/Button'
 import styles from './ExerciseGuide.module.css'
 
 export function ExerciseGuide({ exercise }) {

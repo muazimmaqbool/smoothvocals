@@ -1,9 +1,9 @@
 import { ArrowRight, BookOpen, ChartNoAxesCombined, ChevronDown, Library, Mic, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { faqs } from '../../data/faqs'
-import { PageHeading } from '../../components/ui/PageHeading'
-import { ButtonLink } from '../../components/ui/ButtonLink'
-import { Logo } from '../../components/ui/Logo'
+import { PageHeading } from '../../components/ui/PageHeading/PageHeading'
+import { ButtonLink } from '../../components/ui/ButtonLink/ButtonLink'
+import { Logo } from '../../components/ui/Logo/Logo'
 import styles from './HomePage.module.css'
 
 const features = [

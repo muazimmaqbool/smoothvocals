@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Camera, CameraOff } from 'lucide-react'
-import { useCameraMirror } from '../../hooks/useCameraMirror'
-import { Button } from './Button'
+import { useCameraMirror } from '../../../hooks/useCameraMirror'
+import { Button } from '../Button/Button'
 import styles from './CameraMirror.module.css'
 
 export function CameraMirror() {

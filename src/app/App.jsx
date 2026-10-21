@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { RouteErrorBoundary } from "../components/ui/RouteErrorBoundary";
+import { RouteErrorBoundary } from "../components/ui/RouteErrorBoundary/RouteErrorBoundary";
 import { AppShell } from "../components/layout/AppShell";
-import { PlaceholderPage } from "../components/ui/PlaceholderPage";
+import { PlaceholderPage } from "../components/ui/PlaceholderPage/PlaceholderPage";
 import { HomePage } from "../features/home/HomePage";
 import { DashboardPage } from "../features/dashboard/DashboardPage";
 import { ExerciseLibraryPage } from "../features/exercises/ExerciseLibraryPage";

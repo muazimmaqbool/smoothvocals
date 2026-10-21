@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import { applyPageSeo } from "../../lib/seo";
+import { applyPageSeo } from "../../../lib/seo";
 import { TriangleAlert } from "lucide-react";
-import { Button } from "./Button";
-import { PageHeading } from "./PageHeading";
+import { Button } from "../Button/Button";
+import { PageHeading } from "../PageHeading/PageHeading";
 import styles from "./RouteErrorPage.module.css";
 
 export function RouteErrorPage() {

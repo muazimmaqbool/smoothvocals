@@ -4,8 +4,8 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { applyPageSeo } from '../../lib/seo'
 import { AppFooter } from './AppFooter'
-import { Logo } from '../ui/Logo'
-import { ThemeToggle } from '../ui/ThemeToggle'
+import { Logo } from '../ui/Logo/Logo'
+import { ThemeToggle } from '../ui/ThemeToggle/ThemeToggle'
 import styles from './AppShell.module.css'
 
 const navigation = [

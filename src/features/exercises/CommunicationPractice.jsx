@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { communicationActivities } from '../../data/communicationActivities'
 import { CommunicationActivityPicker } from './CommunicationActivityPicker'
-import { ExerciseGuide, InlineExerciseGuide } from '../../components/ui/ExerciseGuide'
-import { PageHeading } from '../../components/ui/PageHeading'
-import { ButtonLink } from '../../components/ui/ButtonLink'
-import { PracticePurpose } from '../../components/ui/PracticePurpose'
+import { ExerciseGuide, InlineExerciseGuide } from '../../components/ui/ExerciseGuide/ExerciseGuide'
+import { PageHeading } from '../../components/ui/PageHeading/PageHeading'
+import { ButtonLink } from '../../components/ui/ButtonLink/ButtonLink'
+import { PracticePurpose } from '../../components/ui/PracticePurpose/PracticePurpose'
 import styles from './CommunicationPractice.module.css'
 
 export function CommunicationPractice({ exercise }) {

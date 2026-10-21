@@ -1,6 +1,6 @@
 import { ArrowUpRight, BookOpen, MessageCircle, ScanFace, Wind } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { suggestedRoutine } from '../../data/routine'
+import { suggestedRoutine } from '../../../data/routine'
 import styles from './ActivityList.module.css'
 
 const icons = { breathing: Wind, 'mirror-speaking': ScanFace, 'reading-aloud': BookOpen, 'tongue-twisters': MessageCircle }

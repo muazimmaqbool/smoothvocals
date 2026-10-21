@@ -1,6 +1,6 @@
 import { Sprout } from "lucide-react";
-import { PageHeading } from "./PageHeading";
-import { ButtonLink } from "./ButtonLink";
+import { PageHeading } from "../PageHeading/PageHeading";
+import { ButtonLink } from "../ButtonLink/ButtonLink";
 import styles from "./PlaceholderPage.module.css";
 
 export function PlaceholderPage({

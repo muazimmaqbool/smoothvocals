@@ -2,7 +2,7 @@
 
 This guide explains what the project does, why its packages are needed, where files live, and how those files work together. You can read it without knowing every React term.
 
-Reviewed against the source files on 19 October 2026.
+Reviewed against the source files on 21 October 2026.
 
 ## 1. Basic information
 
@@ -106,34 +106,49 @@ smoothvocals/
 |   |   |   |-- AppShell.jsx
 |   |   |   `-- AppShell.module.css
 |   |   `-- ui/
-|   |       |-- ActivityList.jsx
-|   |       |-- ActivityList.module.css
-|   |       |-- AudioPlayer.jsx
-|   |       |-- AudioPlayer.module.css
-|   |       |-- Button.jsx
-|   |       |-- ButtonLink.jsx
-|   |       |-- ButtonLink.module.css
-|   |       |-- CameraMirror.jsx
-|   |       |-- CameraMirror.module.css
-|   |       |-- ExerciseGuide.jsx
-|   |       |-- ExerciseGuide.module.css
-|   |       |-- LetterPracticeBuilder.jsx
-|   |       |-- LetterPracticeBuilder.module.css
-|   |       |-- Logo.jsx
-|   |       |-- Logo.module.css
-|   |       |-- PageHeading.jsx
-|   |       |-- PageHeading.module.css
-|   |       |-- PlaceholderPage.jsx
-|   |       |-- PlaceholderPage.module.css
-|   |       |-- PracticePurpose.jsx
-|   |       |-- PracticePurpose.module.css
-|   |       |-- RouteErrorBoundary.jsx
-|   |       |-- RouteErrorPage.jsx
-|   |       |-- RouteErrorPage.module.css
-|   |       |-- SessionReflectionForm.jsx
-|   |       |-- SessionReflectionForm.module.css
-|   |       |-- ThemeToggle.jsx
-|   |       `-- ThemeToggle.module.css
+|   |       |-- ActivityList/
+|   |       |   |-- ActivityList.jsx
+|   |       |   `-- ActivityList.module.css
+|   |       |-- AudioPlayer/
+|   |       |   |-- AudioPlayer.jsx
+|   |       |   `-- AudioPlayer.module.css
+|   |       |-- Button/
+|   |       |   `-- Button.jsx
+|   |       |-- ButtonLink/
+|   |       |   |-- ButtonLink.jsx
+|   |       |   `-- ButtonLink.module.css
+|   |       |-- CameraMirror/
+|   |       |   |-- CameraMirror.jsx
+|   |       |   `-- CameraMirror.module.css
+|   |       |-- ExerciseGuide/
+|   |       |   |-- ExerciseGuide.jsx
+|   |       |   `-- ExerciseGuide.module.css
+|   |       |-- LetterPracticeBuilder/
+|   |       |   |-- LetterPracticeBuilder.jsx
+|   |       |   `-- LetterPracticeBuilder.module.css
+|   |       |-- Logo/
+|   |       |   |-- Logo.jsx
+|   |       |   `-- Logo.module.css
+|   |       |-- PageHeading/
+|   |       |   |-- PageHeading.jsx
+|   |       |   `-- PageHeading.module.css
+|   |       |-- PlaceholderPage/
+|   |       |   |-- PlaceholderPage.jsx
+|   |       |   `-- PlaceholderPage.module.css
+|   |       |-- PracticePurpose/
+|   |       |   |-- PracticePurpose.jsx
+|   |       |   `-- PracticePurpose.module.css
+|   |       |-- RouteErrorBoundary/
+|   |       |   `-- RouteErrorBoundary.jsx
+|   |       |-- RouteErrorPage/
+|   |       |   |-- RouteErrorPage.jsx
+|   |       |   `-- RouteErrorPage.module.css
+|   |       |-- SessionReflectionForm/
+|   |       |   |-- SessionReflectionForm.jsx
+|   |       |   `-- SessionReflectionForm.module.css
+|   |       `-- ThemeToggle/
+|   |           |-- ThemeToggle.jsx
+|   |           `-- ThemeToggle.module.css
 |   |-- data/
 |   |   |-- .gitkeep
 |   |   |-- communicationActivities.js
@@ -275,36 +290,38 @@ Paths in the tables below are relative to the folder shown in each heading.
 
 ### Reusable interface pieces: `src/components/ui`
 
+Each component has its own folder. Its CSS module stays beside it when it has one. Button reuses the shared ButtonLink stylesheet; RouteErrorBoundary has no stylesheet because it displays RouteErrorPage.
+
 | File | Role |
 | --- | --- |
-| `Logo.jsx` | Draws the shared open-circle and wave logo as SVG in the sidebar, mobile header, Home, Dashboard, and footer. The matching browser icon lives in public/favicon.svg. |
-| `Logo.module.css` | Uses the shared brand colors to support light and dark themes without repeating logo styling. |
-| `CameraMirror.jsx` | Shows the optional mirrored live video, open/close controls, privacy text, and support/error messages. Uses `useCameraMirror`; never records video. |
-| `CameraMirror.module.css` | Styles the camera card and flipped video, including compact phone sizing. |
-| `ActivityList.jsx` | Shows the suggested daily routine from `data/routine.js` with links and icons. |
-| `ActivityList.module.css` | Styles the suggested activity list. |
-| `AudioPlayer.jsx` | Plays either a new recording Blob or saved audio loaded by recording ID. Handles temporary audio URLs and playback errors. |
-| `AudioPlayer.module.css` | Styles the audio player and its messages. |
-| `Button.jsx` | A shared button for actions such as saving, pausing, or deleting. Uses `ButtonLink.module.css`. |
-| `ButtonLink.jsx` | A navigation link that looks like a button. Uses React Router's `Link`. |
-| `ButtonLink.module.css` | Shared primary and secondary button styles used by both button components. |
-| `RouteErrorBoundary.jsx` | Catches React rendering errors around the routes and displays RouteErrorPage. Uses a small class because React error boundaries require one. |
-| `RouteErrorPage.jsx` | Shows a friendly recovery screen if a route crashes, with a reload action and a link back to the app entry page. Connected through `App.jsx`. |
-| `RouteErrorPage.module.css` | Styles the recovery page for small and large screens. |
-| `ExerciseGuide.jsx` | Exports the inline desktop guide and a mobile modal opened by a minimal text/icon button beside or below Back to exercise library. Restores focus and background scrolling on close; short screens use Previous/Next steps rather than an inner scrollbar. |
-| `ExerciseGuide.module.css` | Styles the compact guide modal, backdrop, desktop guide, and short-screen step view. |
-| `LetterPracticeBuilder.jsx` | Lets users self-select one or more English letters, choose word position, choose Paragraph or Tongue twisters, and preview generated text for the standalone letter-practice exercise. |
-| `LetterPracticeBuilder.module.css` | Styles accessible letter buttons, word-position controls, previews, and messages. |
-| `PracticePurpose.jsx` | Shows a simple purpose note at the bottom of guided practice, reading, and recordings, above the shared footer. Wording comes from the exercise or selected mirror/communication activity. Hidden during focused reading. |
-| `PracticePurpose.module.css` | Styles the reusable purpose note with theme colors and readable text. |
-| `PageHeading.jsx` | A consistent page title, short description, optional small heading, and optional action area. |
-| `PageHeading.module.css` | Styles page headings and their actions. |
-| `PlaceholderPage.jsx` | A reusable explanatory page with an icon and an action link. Used for unknown routes and invalid exercise IDs. |
-| `PlaceholderPage.module.css` | Styles the explanatory/empty page. |
-| `SessionReflectionForm.jsx` | Optional confidence, comfort, and reflection fields. Saves a session and its reflection through `lib/sessions.js`. Shows saving/errors and prevents overlapping submissions. |
-| `SessionReflectionForm.module.css` | Styles reflection fields, ratings, and messages. |
-| `ThemeToggle.jsx` | The light/dark theme button. Uses `useTheme`. |
-| `ThemeToggle.module.css` | Styles the theme button. |
+| `Logo/Logo.jsx` | Draws the shared open-circle and wave logo as SVG in the sidebar, mobile header, Home, Dashboard, and footer. The matching browser icon lives in public/favicon.svg. |
+| `Logo/Logo.module.css` | Uses the shared brand colors to support light and dark themes without repeating logo styling. |
+| `CameraMirror/CameraMirror.jsx` | Shows the optional mirrored live video, open/close controls, privacy text, and support/error messages. Uses `useCameraMirror`; never records video. |
+| `CameraMirror/CameraMirror.module.css` | Styles the camera card and flipped video, including compact phone sizing. |
+| `ActivityList/ActivityList.jsx` | Shows the suggested daily routine from `data/routine.js` with links and icons. |
+| `ActivityList/ActivityList.module.css` | Styles the suggested activity list. |
+| `AudioPlayer/AudioPlayer.jsx` | Plays either a new recording Blob or saved audio loaded by recording ID. Handles temporary audio URLs and playback errors. |
+| `AudioPlayer/AudioPlayer.module.css` | Styles the audio player and its messages. |
+| `Button/Button.jsx` | A shared button for actions such as saving, pausing, or deleting. Reuses `../ButtonLink/ButtonLink.module.css` so both button styles stay consistent. |
+| `ButtonLink/ButtonLink.jsx` | A navigation link that looks like a button. Uses React Router's `Link`. |
+| `ButtonLink/ButtonLink.module.css` | Shared primary and secondary button styles used by both button components. |
+| `RouteErrorBoundary/RouteErrorBoundary.jsx` | Catches React rendering errors around the routes and displays RouteErrorPage. Uses a small class because React error boundaries require one. |
+| `RouteErrorPage/RouteErrorPage.jsx` | Shows a friendly recovery screen if a route crashes, with a reload action and a link back to the app entry page. Connected through `App.jsx`. |
+| `RouteErrorPage/RouteErrorPage.module.css` | Styles the recovery page for small and large screens. |
+| `ExerciseGuide/ExerciseGuide.jsx` | Exports the inline desktop guide and a mobile modal opened by a minimal text/icon button beside or below Back to exercise library. Restores focus and background scrolling on close; short screens use Previous/Next steps rather than an inner scrollbar. |
+| `ExerciseGuide/ExerciseGuide.module.css` | Styles the compact guide modal, backdrop, desktop guide, and short-screen step view. |
+| `LetterPracticeBuilder/LetterPracticeBuilder.jsx` | Lets users self-select one or more English letters, choose word position, choose Paragraph or Tongue twisters, and preview generated text for the standalone letter-practice exercise. |
+| `LetterPracticeBuilder/LetterPracticeBuilder.module.css` | Styles accessible letter buttons, word-position controls, previews, and messages. |
+| `PracticePurpose/PracticePurpose.jsx` | Shows a simple purpose note at the bottom of guided practice, reading, and recordings, above the shared footer. Wording comes from the exercise or selected mirror/communication activity. Hidden during focused reading. |
+| `PracticePurpose/PracticePurpose.module.css` | Styles the reusable purpose note with theme colors and readable text. |
+| `PageHeading/PageHeading.jsx` | A consistent page title, short description, optional small heading, and optional action area. |
+| `PageHeading/PageHeading.module.css` | Styles page headings and their actions. |
+| `PlaceholderPage/PlaceholderPage.jsx` | A reusable explanatory page with an icon and an action link. Used for unknown routes and invalid exercise IDs. |
+| `PlaceholderPage/PlaceholderPage.module.css` | Styles the explanatory/empty page. |
+| `SessionReflectionForm/SessionReflectionForm.jsx` | Optional confidence, comfort, and reflection fields. Saves a session and its reflection through `lib/sessions.js`. Shows saving/errors and prevents overlapping submissions. |
+| `SessionReflectionForm/SessionReflectionForm.module.css` | Styles reflection fields, ratings, and messages. |
+| `ThemeToggle/ThemeToggle.jsx` | The light/dark theme button. Uses `useTheme`. |
+| `ThemeToggle/ThemeToggle.module.css` | Styles the theme button. |
 
 ### Pages: `src/features`
 
@@ -601,7 +618,7 @@ There is no type-check command because this is a JavaScript project. Automated l
 | Change footer text or contacts | `src/components/layout/AppFooter.jsx` and its CSS module. |
 | Change favorite behavior | `src/hooks/useFavoriteExercises.js` and `src/lib/favorites.js`; library controls are in `ExerciseLibraryPage.jsx`. |
 | Change communication activities | `src/data/communicationActivities.js`; use `CommunicationPractice.jsx` and `CommunicationActivityPicker.jsx` for behavior or layout. |
-| Change the app logo | `src/components/ui/Logo.jsx`, its CSS module, and `public/favicon.svg`. |
+| Change the app logo | `src/components/ui/Logo/Logo.jsx`, its CSS module, and `public/favicon.svg`. |
 | Change tongue twister choices | `src/data/tongueTwisters.js`. |
 | Change scrolling word rows or positions | `src/lib/readingScroll.js` and its tests; the reader UI lives in `features/exercises/ScrollingReading.jsx`. |
 | Change built-in reading text | `src/data/passages.js` for regular reading; `src/data/scrollingPassages.js` for scrolling reading. |
@@ -609,7 +626,7 @@ There is no type-check command because this is a JavaScript project. Automated l
 | Change navigation links | `src/components/layout/AppShell.jsx`. Add a matching route in `src/app/App.jsx` if needed. |
 | Change colors for the whole app | `src/styles/index.css`. |
 | Change one page's appearance | That page's `.module.css` file. |
-| Change reflection fields | `src/components/ui/SessionReflectionForm.jsx`; update data descriptions or calculations if the saved shape changes. |
+| Change reflection fields | `src/components/ui/SessionReflectionForm/SessionReflectionForm.jsx`; update data descriptions or calculations if the saved shape changes. |
 | Change progress calculations | `src/lib/progress.js` and its tests. |
 | Change how practice is saved/deleted | `src/lib/sessions.js`. |
 | Change recording storage | `src/lib/recordings.js`. |
@@ -639,8 +656,8 @@ If the public domain changes, update `SITE_URL` in `src/lib/seo.js`, the domain 
 - `lib/cameraMirror.js` requests video only on click, prevents duplicate requests, handles errors, and stops streams on close or after late permission responses.
 - `lib/cameraMirror.test.js` checks camera constraints, errors, and cleanup without physical hardware.
 - `hooks/useCameraMirror.js` connects the helper to React and cleans up on page exit.
-- `components/ui/CameraMirror.jsx` shows the mirrored live video, controls, status, and privacy text.
-- `components/ui/CameraMirror.module.css` styles the camera card and flipped preview.
+- `components/ui/CameraMirror/CameraMirror.jsx` shows the mirrored live video, controls, status, and privacy text.
+- `components/ui/CameraMirror/CameraMirror.module.css` styles the camera card and flipped preview.
 - `features/exercises/GuidedPracticePage.jsx` includes the camera only for mirror-speaking exercises. Its CSS module places all practice information on the left and a sticky camera on the right on desktop. On phones the camera appears before instructions, and active timer controls sit above bottom navigation.
 
 Connection: GuidedPracticePage -> CameraMirror -> useCameraMirror -> cameraMirror -> browser camera permission. Camera viewing is independent of practice timing and saving. No images or video are saved. Previously saved sessions remain in IndexedDB even when an activity is removed from the library.

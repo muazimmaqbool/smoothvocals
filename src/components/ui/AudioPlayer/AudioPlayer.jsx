@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { getRecordingAudio } from '../../lib/recordings'
+import { getRecordingAudio } from '../../../lib/recordings'
 import styles from './AudioPlayer.module.css'
 
 export function AudioPlayer({ blob, recordingId, label }) {
