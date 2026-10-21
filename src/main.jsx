@@ -7,6 +7,7 @@ import { initializeHistoryGuard } from './lib/navigationGuard'
 
 // Set the theme before React draws the page to avoid a flash of the wrong colors.
 applyTheme(getInitialTheme())
+//See how theme change works inside theme.js file
 
 // Register history protection before React Router starts listening for Back/Forward.
 initializeHistoryGuard()

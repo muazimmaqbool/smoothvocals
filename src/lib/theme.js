@@ -23,3 +23,27 @@ export function saveTheme(theme) {
     // Keep the selected theme for this visit if storage is unavailable.
   }
 }
+
+/*
+->Theme switching works through these files:
+    1. theme.js chooses and applies the theme:
+        - getInitialTheme() checks the saved choice in localStorage. If none exists, it uses the device’s light/dark preference.
+        - applyTheme() adds an attribute to the HTML element:<html data-theme="dark">
+        - saveTheme() remembers the choice under smoothvocals-theme.
+
+    2. useTheme.js handles switching
+        When clicked, toggleTheme() chooses the opposite theme, applies it, saves it, and updates React’s state.
+
+    3. ThemeToggle.jsx displays the button
+        It calls toggleTheme() and updates the sun/moon icon and button text.
+
+    4. index.css changes the colors
+        Light colors are defined in :root. Dark colors over-ride them in:
+        :root[data-theme="dark"] {
+          --theme-canvas: #0f1320;
+        }
+        Components use these shared variables, so their colors change together.
+  
+  ->main.jsx applies the initial theme before rendering the app to avoid briefly showing the wrong colors.
+
+*/
