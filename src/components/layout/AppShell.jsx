@@ -231,15 +231,6 @@ export function AppShell() {
           >
             <NavigationLinks collapsed={!sidebarOpen} />
           </nav>
-          <div className={styles.sidebarNote}>
-            <ShieldCheck size={20} aria-hidden="true" />
-            <h2>A space that's yours</h2>
-            <p>
-              Small steps. No pressure.
-              <br />
-              Practice at your own pace.
-            </p>
-          </div>
           <p className={styles.sidebarFooter}>A little practice, every day.</p>
         </aside>
         <div className={styles.content}>
