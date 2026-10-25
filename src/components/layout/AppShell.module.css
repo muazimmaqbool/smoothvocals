@@ -103,7 +103,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 1rem 1.25rem;
+  padding: 0.6rem 1.25rem;
   border-bottom: 1px solid var(--theme-line);
   background: var(--theme-surface);
 }
@@ -222,7 +222,7 @@
     padding-bottom: 0;
   }
   .header {
-    min-height: 83px;
+    /* min-height: 83px; */
   }
   .headerCaption {
     display: inline-flex;

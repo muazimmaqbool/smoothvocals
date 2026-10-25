@@ -164,6 +164,27 @@ function Brand() {
   );
 }
 
+function PageHeader({ pageTitle }) {
+  return (
+    <header className={styles.header}>
+      <div className={styles.mobileBrand}>
+        <Brand />
+      </div>
+      <div className={styles.headerLeft}>
+        <span className={styles.headerCaption}>
+          Your space <span aria-hidden="true">/</span>{" "}
+          <strong>{pageTitle}</strong>
+        </span>
+      </div>
+      <div className={styles.headerActions}>
+        <span className={styles.localBadge}>
+          <ShieldCheck size={15} aria-hidden="true" /> Stored on this browser
+        </span>
+        <ThemeToggle />
+      </div>
+    </header>
+  );
+}
 //called from App.jsx
 export function AppShell() {
   const { pathname } = useLocation();
@@ -205,6 +226,7 @@ export function AppShell() {
         <a className={styles.skipLink} href="#main-content">
           Skip to content
         </a>
+        {/* side bar */}
         <aside id="" aria-label="Sidebar" className={styles.sidebar}>
           <div className={styles.sidebarHeader}>
             <Brand />
@@ -234,24 +256,9 @@ export function AppShell() {
           <p className={styles.sidebarFooter}>A little practice, every day.</p>
         </aside>
         <div className={styles.content}>
-          <header className={styles.header}>
-            <div className={styles.mobileBrand}>
-              <Brand />
-            </div>
-            <div className={styles.headerLeft}>
-              <span className={styles.headerCaption}>
-                Your space <span aria-hidden="true">/</span>{" "}
-                <strong>{pageTitle}</strong>
-              </span>
-            </div>
-            <div className={styles.headerActions}>
-              <span className={styles.localBadge}>
-                <ShieldCheck size={15} aria-hidden="true" /> Stored on this
-                browser
-              </span>
-              <ThemeToggle />
-            </div>
-          </header>
+          {/* header */}
+          <PageHeader pageTitle={pageTitle} />
+          {/* main page content */}
           <main
             id="main-content"
             ref={mainRef}
