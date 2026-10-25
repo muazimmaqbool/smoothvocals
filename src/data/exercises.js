@@ -20,6 +20,7 @@ export const exercises = [
       "Prepare useful messages for your everyday life, in your preferred communication style. These optional activities are not a treatment or a test.",
     // This exercise shows prompts without creating a countdown or a saveable session.
     untimed: true,
+    suggestion: "Explore everyday conversations",
     instructions: [
       "Choose one of the eight communication activities.",
       "Explore a prompt using speech, writing, pictures, or your usual communication aid.",
@@ -37,6 +38,7 @@ export const exercises = [
       "Choose one or more letters and create your own letter-focused paragraph or tongue twisters.",
     // estimatedDurationSeconds: 120,
     untimed:true,
+    suggestion: "Practice words at your own pace",
     instructions: [
       "Select the letters you want to practice. Your choices are self-reported.",
       "Choose a paragraph or tongue twisters, and where the target words should appear in sentences.",
@@ -116,6 +118,7 @@ export const exercises = [
       "Choose a familiar phrase or bring your own words. No need for speed.",
     // estimatedDurationSeconds: 120,
     untimed:true,
+    suggestion: "Practice at your own pace",
     instructions: [
       "Choose a phrase below, or type your own tongue twister.",
       "Try a few words at a time, leaving room for comfortable pauses.",

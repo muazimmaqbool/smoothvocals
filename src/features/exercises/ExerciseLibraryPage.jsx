@@ -149,7 +149,7 @@ export function ExerciseLibraryPage() {
                     {exercise.untimed ? (
                       <>
                         <MessageCircle size={15} aria-hidden="true" />
-                        Untimed &middot; 8 activities
+                        {exercise.suggestion || "Practice at your own pace"}
                       </>
                     ) : (
                       <>
