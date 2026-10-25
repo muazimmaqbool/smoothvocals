@@ -36,7 +36,7 @@ export const exercises = [
       "Spend time with words starting with letters you choose. Read a paragraph or try tongue twisters at a comfortable pace, without a score or speech assessment.",
     description:
       "Choose one or more letters and create your own letter-focused paragraph or tongue twisters.",
-    // estimatedDurationSeconds: 120,
+    estimatedDurationSeconds: 120,
     // untimed:true,
     suggestion: "Practice words at your own pace",
     instructions: [
