@@ -51,23 +51,24 @@
 
 
     Components should access data through storage functions such as saveSession() and getSessions(), rather than calling IndexedDB directly.
-    
-3. Organise the frontend by feature
-src/
-  app/             → Router and application setup
-  components/      → Shared UI and layout
-  features/
-    dashboard/
-    exercises/
-    reading/
-    recordings/
-    progress/
-  hooks/           → Shared hooks
-  lib/             → Database and storage helpers
-  types/           → Shared TypeScript types
-  data/            → Exercises and reading passages
 
-Keep exercise instructions and built-in passages as static data. Save user-created data in IndexedDB.
+3. Organise the frontend by feature:
+            src/
+                app/             → Router and application setup
+                components/      → Shared UI and layout
+                features/
+                    dashboard/
+                    exercises/
+                    reading/
+                    recordings/
+                progress/
+            hooks/           → Shared hooks
+            lib/             → Database and storage helpers
+            types/           → Shared TypeScript types
+            data/            → Exercises and reading passages
+
+    Keep exercise instructions and built-in passages as static data. Save user-created data in IndexedDB.
+    
 4. Design the data
 Entity	Main fields	Storage
 Exercise	id, title, category, instructions, suggestedDurationSeconds	Static file
