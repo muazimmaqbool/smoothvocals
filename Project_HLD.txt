@@ -1,0 +1,130 @@
+1. Define the MVP:
+    The user should be able to:
+        - Choose an exercise and practise with a timer.
+        - Read a passage or paste their own text.
+        - Record and replay their voice.
+        - Save a session with an optional reflection.
+        - View practice history and weekly progress.
+        
+    No login, backend, AI, or cloud storage in the MVP.
+
+2. High-level architecture:
+
+                              +--------+
+                              |  User  |
+                              +--------+
+                                  |
+                                  v
+                         +------------------+
+                         |   React pages    |
+                         +------------------+
+                            |      |      |
+                 +----------+      |      +----------------------+
+                 |                 |                             |
+                 v                 v                             v
+        +----------------+  +----------------+       +------------------------+
+        | Audio recorder |  | Practice logic |       | Progress calculations  |
+        +----------------+  +----------------+       +------------------------+
+              |    |                |                            |
+              |    |                |                            |
+              v    |                |                            |
+ +-------------------------+        |                            |
+ | Browser microphone API  |        |                            |
+ +-------------------------+        |                            |
+                   |                |                            |
+                   |                v                            v
+                   |       +------------------------------------------+
+                   +------>|             Storage service              |
+                           +------------------------------------------+
+                                          |
+                                          v
+                                  +----------------+
+                                  |   IndexedDB    |
+                                  +----------------+
+
+         Layer	                             Responsibility
+    --------------------------------------------------------------------------------
+    Pages and components	     Dashboard, exercises, reading, recordings, progress
+    Hooks and feature logic	     Timers, recording lifecycle, session forms
+    Storage service	             Read, save, update, and delete local data
+    IndexedDB	                 Persist sessions, settings, and audio recordings
+
+
+    Components should access data through storage functions such as saveSession() and getSessions(), rather than calling IndexedDB directly.
+    
+3. Organise the frontend by feature
+src/
+  app/             → Router and application setup
+  components/      → Shared UI and layout
+  features/
+    dashboard/
+    exercises/
+    reading/
+    recordings/
+    progress/
+  hooks/           → Shared hooks
+  lib/             → Database and storage helpers
+  types/           → Shared TypeScript types
+  data/            → Exercises and reading passages
+
+Keep exercise instructions and built-in passages as static data. Save user-created data in IndexedDB.
+4. Design the data
+Entity	Main fields	Storage
+Exercise	id, title, category, instructions, suggestedDurationSeconds	Static file
+Passage	id, title, text, difficulty	Static file
+PracticeSession	id, activityType, exerciseId?, startedAt, completedAt, durationSeconds, confidence?, comfort?, reflection?	IndexedDB
+Recording	id, name, createdAt, durationSeconds, mimeType, audioBlob, sessionId?	IndexedDB
+Settings	fontSize, dailyGoalMinutes, customReadingDraft	IndexedDB
+
+
+Store timestamps consistently, such as ISO strings. Group sessions into days using the user’s local timezone.
+
+Calculate dashboard totals from sessions. Avoid storing separate totals that could become incorrect after deleting a session.
+5. Design the main workflows
+Exercise practice
+1. Select an exercise.
+2. Set duration and start the timer.
+3. Pause, resume, or finish.
+4. Add optional ratings and reflection.
+5. Save the session.
+6. Refresh dashboard and progress data.
+Voice recording
+1. User clicks Record.
+2. Request microphone permission.
+3. Capture audio using MediaRecorder.
+4. Stop recording and release the microphone.
+5. Preview the audio.
+6. Save the audio Blob and metadata in IndexedDB.
+Saving a standalone recording should not automatically add practice minutes, because it could duplicate an existing session.
+6. Keep state management lightweight
+State	Approach
+Open modal, selected filter, form input	useState
+Timer and recorder lifecycle	Custom hooks; useReducer where helpful
+Shared settings	React Context
+Persisted sessions and recordings	IndexedDB through storage services
+Totals and chart data	Derived from saved sessions
+
+
+You don’t need Redux for this MVP.
+7. Handle the important edge cases
+- Timer accuracy: calculate elapsed time from timestamps; don’t rely only on counting interval ticks.
+- Page reload during practice: initially discard unfinished sessions and explain this behaviour.
+- Microphone errors: handle denied permission, unsupported browsers, and missing devices.
+- Storage failures: show an error and preserve the unsaved result where possible.
+- Cleanup: stop microphone tracks and release audio object URLs.
+- Privacy: explain that recordings stay in the browser and clearing browser storage can remove them.
+8. Deploy and validate
+Deploy the frontend to a static host using HTTPS, which is needed for microphone access outside localhost.
+
+Validate this complete journey:
+
+Choose exercise → practise → save session → reload → view progress
+
+Also test recording and playback on desktop and mobile browsers.
+9. Add a backend only when needed
+Once the local MVP works, the next phase could introduce:
+- Accounts and cross-device synchronisation.
+- A database for session metadata.
+- Object storage for audio files.
+- Export and backup options.
+Your existing Steps 0–5 already follow this architecture. Build the local workflow first; cloud sync can be a separate phase.
