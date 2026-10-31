@@ -69,19 +69,22 @@
 
     Keep exercise instructions and built-in passages as static data. Save user-created data in IndexedDB.
     
-4. Design the data
-Entity	Main fields	Storage
-Exercise	id, title, category, instructions, suggestedDurationSeconds	Static file
-Passage	id, title, text, difficulty	Static file
-PracticeSession	id, activityType, exerciseId?, startedAt, completedAt, durationSeconds, confidence?, comfort?, reflection?	IndexedDB
-Recording	id, name, createdAt, durationSeconds, mimeType, audioBlob, sessionId?	IndexedDB
-Settings	fontSize, dailyGoalMinutes, customReadingDraft	IndexedDB
+4. Design the data:
+        Entity	                       Main fields	                                                Storage
+        -----------------------------------------------------------------------------------------------------------
+        Exercise	       id, title, category, instructions, suggestedDurationSeconds	              Static file
 
+        Passage	           id, title, text, difficulty	                                              Static file
 
-Store timestamps consistently, such as ISO strings. Group sessions into days using the user’s local timezone.
+        PracticeSession	   id, activityType, exerciseId?, startedAt, completedAt, 
+                           durationSeconds, confidence?, comfort?, reflection?	                      IndexedDB
 
-Calculate dashboard totals from sessions. Avoid storing separate totals that could become incorrect after deleting a session.
-5. Design the main workflows
+        Recording	       id, name, createdAt, durationSeconds, mimeType, audioBlob, sessionId?	  IndexedDB
+
+        Store timestamps consistently, such as ISO strings. Group sessions into days using the user’s local timezone.
+        Calculate dashboard totals from sessions. Avoid storing separate totals that could become incorrect after deleting a session.
+
+5. Design the main workflows:
 Exercise practice
 1. Select an exercise.
 2. Set duration and start the timer.
