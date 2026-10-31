@@ -85,21 +85,24 @@
         Calculate dashboard totals from sessions. Avoid storing separate totals that could become incorrect after deleting a session.
 
 5. Design the main workflows:
-Exercise practice
-1. Select an exercise.
-2. Set duration and start the timer.
-3. Pause, resume, or finish.
-4. Add optional ratings and reflection.
-5. Save the session.
-6. Refresh dashboard and progress data.
-Voice recording
-1. User clicks Record.
-2. Request microphone permission.
-3. Capture audio using MediaRecorder.
-4. Stop recording and release the microphone.
-5. Preview the audio.
-6. Save the audio Blob and metadata in IndexedDB.
-Saving a standalone recording should not automatically add practice minutes, because it could duplicate an existing session.
+    Exercise practice:
+        1. Select an exercise.
+        2. Set duration and start the timer.
+        3. Pause, resume, or finish.
+        4. Add optional ratings and reflection.
+        5. Save the session.
+        6. Refresh dashboard and progress data.
+    
+    Voice recording:
+        1. User clicks Record.
+        2. Request microphone permission.
+        3. Capture audio using MediaRecorder.
+        4. Stop recording and release the microphone.
+        5. Preview the audio.
+        6. Save the audio Blob and metadata in IndexedDB.
+
+    Saving a standalone recording should not automatically add practice minutes, because it could duplicate an existing session.
+    
 6. Keep state management lightweight
 State	Approach
 Open modal, selected filter, form input	useState
