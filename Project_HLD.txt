@@ -130,15 +130,15 @@
     - Cleanup: stop microphone tracks and release audio object URLs.
     - Privacy: explain that recordings stay in the browser and clearing browser storage can remove them.
 
-8. Deploy and validate
-Deploy the frontend to a static host using HTTPS, which is needed for microphone access outside localhost.
+8. Deploy and validate:
+    Deploy the frontend to a static host using HTTPS, which is needed for microphone and Camera access outside localhost.
 
-Validate this complete journey:
+    Validate this complete journey:
+        Choose exercise → practise → save session → reload → view progress
 
-Choose exercise → practise → save session → reload → view progress
+    Also test recording and playback on desktop and mobile browsers.
 
-Also test recording and playback on desktop and mobile browsers.
-9. Add a backend only when needed
+9. Add a backend only when needed:
 Once the local MVP works, the next phase could introduce:
 - Accounts and cross-device synchronisation.
 - A database for session metadata.
