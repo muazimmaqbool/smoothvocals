@@ -120,14 +120,16 @@
     Totals and chart data	                        Derived from saved sessions
 
     You don’t need Redux for this MVP.
-    
-7. Handle the important edge cases
-- Timer accuracy: calculate elapsed time from timestamps; don’t rely only on counting interval ticks.
-- Page reload during practice: initially discard unfinished sessions and explain this behaviour.
-- Microphone errors: handle denied permission, unsupported browsers, and missing devices.
-- Storage failures: show an error and preserve the unsaved result where possible.
-- Cleanup: stop microphone tracks and release audio object URLs.
-- Privacy: explain that recordings stay in the browser and clearing browser storage can remove them.
+
+7. Handle the important edge cases:
+    - Timer accuracy: calculate elapsed time from timestamps; don’t rely only on counting interval ticks.
+    - Page reload during practice: initially discard unfinished sessions and explain this behaviour.
+    - Microphone errors: handle denied permission, unsupported browsers, and missing devices.
+    - Camera errors: handle denied permission, unsupported browsers, and missing devices.
+    - Storage failures: show an error and preserve the unsaved result where possible.
+    - Cleanup: stop microphone tracks and release audio object URLs.
+    - Privacy: explain that recordings stay in the browser and clearing browser storage can remove them.
+
 8. Deploy and validate
 Deploy the frontend to a static host using HTTPS, which is needed for microphone access outside localhost.
 
