@@ -101,8 +101,15 @@
         5. Preview the audio.
         6. Save the audio Blob and metadata in IndexedDB.
 
+    Mirror Speaking:
+        1. User opens Camera.
+        2. Request microphone permission.
+        3. Users Speaks while looking at the front camera (acts as  mirror)
+
     Saving a standalone recording should not automatically add practice minutes, because it could duplicate an existing session.
     
+    Note: Mirror recording is not getting saved
+
 6. Keep state management lightweight
 State	Approach
 Open modal, selected filter, form input	useState
