@@ -139,9 +139,8 @@
     Also test recording and playback on desktop and mobile browsers.
 
 9. Add a backend only when needed:
-Once the local MVP works, the next phase could introduce:
-- Accounts and cross-device synchronisation.
-- A database for session metadata.
-- Object storage for audio files.
-- Export and backup options.
-Your existing Steps 0–5 already follow this architecture. Build the local workflow first; cloud sync can be a separate phase.
+    Once the local MVP works, the next phase could introduce:
+        - Accounts and cross-device synchronisation.
+        - A database for session metadata.
+        - Object storage for audio files.
+        - Export and backup options.
