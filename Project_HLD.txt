@@ -110,16 +110,17 @@
     
     Note: Mirror recording is not getting saved
 
-6. Keep state management lightweight
-State	Approach
-Open modal, selected filter, form input	useState
-Timer and recorder lifecycle	Custom hooks; useReducer where helpful
-Shared settings	React Context
-Persisted sessions and recordings	IndexedDB through storage services
-Totals and chart data	Derived from saved sessions
+6. Keep state management lightweight:
+    State	                                             Approach
+    ----------------------------------------------------------------------------------------
+    Open modal, selected filter, form input	        useState
+    Timer and recorder lifecycle	                Custom hooks; useReducer where helpful
+    Shared settings	                                React Context
+    Persisted sessions and recordings	            IndexedDB through storage services
+    Totals and chart data	                        Derived from saved sessions
 
-
-You don’t need Redux for this MVP.
+    You don’t need Redux for this MVP.
+    
 7. Handle the important edge cases
 - Timer accuracy: calculate elapsed time from timestamps; don’t rely only on counting interval ticks.
 - Page reload during practice: initially discard unfinished sessions and explain this behaviour.
