@@ -1,5 +1,19 @@
-.button { composes: button from global; }
-.primary { background: var(--brand-background); color: var(--brand-foreground); border-color: var(--brand-background); }
-.primary:hover { background: var(--brand-hover); }
-.secondary { background: var(--theme-surface); color: var(--theme-copy); border-color: var(--theme-line); }
-.secondary:hover { background: var(--theme-surface-hover); }
+.button {
+  composes: button from global;
+}
+.primary {
+  background: var(--brand-background);
+  color: var(--brand-foreground);
+  border-color: var(--brand-background);
+}
+.primary:hover {
+  background: var(--brand-hover);
+}
+.secondary {
+  background: var(--theme-surface);
+  color: var(--theme-copy);
+  border-color: var(--theme-line);
+}
+.secondary:hover {
+  background: var(--theme-surface-hover);
+}
