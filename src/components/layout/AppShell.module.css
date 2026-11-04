@@ -152,9 +152,7 @@
 .main {
   flex: 1;
   width: 100%;
-  max-width: 80rem;
   margin: 0 auto;
-  padding: 2rem 1.25rem;
   outline: none;
 }
 .footer {
