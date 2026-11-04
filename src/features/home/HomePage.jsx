@@ -48,6 +48,7 @@ const features = [
 export function HomePage() {
   return (
     <div className={styles.page}>
+      {/* top section */}
       <section className={styles.hero}>
         <PageHeading
           eyebrow="Welcome to SmoothVocals"
@@ -67,6 +68,7 @@ export function HomePage() {
           <span>Small steps. Room to pause.</span>
         </div>
       </section>
+
       <section className={styles.about} aria-labelledby="about-title">
         <p className={styles.eyebrow}>About SmoothVocals</p>
         <h2 id="about-title">A little space for your voice</h2>
