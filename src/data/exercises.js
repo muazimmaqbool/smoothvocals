@@ -10,24 +10,36 @@ export const exerciseCategories = [
 
 // Practice suggestions, not treatment. Durations are starting points, not targets.
 export const exercises = [
-  {
-    id: "everyday-communication",
-    title: "Everyday communication",
-    category: "communication",
-    description:
-      "Eight optional activities with autistic communication preferences in mind. Choose a way to express yourself that suits you.",
+   {
+    id: "breathing",
+    title: "A comfortable breath",
+    category: "breathing",
     purpose:
-      "Prepare useful messages for your everyday life, in your preferred communication style. These optional activities are not a treatment or a test.",
-    // This exercise shows prompts without creating a countdown or a saveable session.
-    untimed: true,
-    suggestion: "Explore everyday conversations",
+      "Take a moment to notice your natural breathing and settle into a comfortable start before speaking.",
+    description: "Settle into a few natural breaths before speaking.",
+    estimatedDurationSeconds: 120,
     instructions: [
-      "Choose one of the eight communication activities.",
-      "Explore a prompt using speech, writing, pictures, or your usual communication aid.",
-      "Change or skip any example. No eye contact or particular tone is required.",
-      "Take your time and switch activities, pause, or stop whenever you wish.",
+      "Find a comfortable sitting or standing position and let your shoulders rest.",
+      "Notice your breathing without trying to make it deeper or slower.",
+      "Take an easy breath, then let it out gently. Leave room for a pause if you want one.",
+      "Repeat at your own pace. There is no need to hold your breath or match a count.",
     ],
   },
+  // {
+  //   id: "breath-and-phrase",
+  //   title: "One breath, one phrase",
+  //   category: "breathing",
+  //   purpose:
+  //     "Practice saying short everyday phrases with room to breathe and pause between thoughts.",
+  //   description: "Explore a comfortable pause between short, everyday phrases.",
+  //   estimatedDurationSeconds: 120,
+  //   instructions: [
+  //     'Choose a short phrase, such as "Good morning" or "It is nice to see you."',
+  //     "Take a comfortable breath and say the phrase in your usual voice.",
+  //     "Pause, let your breathing settle, and try another phrase.",
+  //     "Keep each phrase short enough to feel easy. Stop or rest whenever you like.",
+  //   ],
+  // },
   {
     id: "letter-practice",
     title: "Practice letters you choose",
@@ -46,36 +58,8 @@ export const exercises = [
       "Pause or finish early whenever you wish. Reset before changing the letters or text.",
     ],
   },
-  {
-    id: "breathing",
-    title: "A comfortable breath",
-    category: "breathing",
-    purpose:
-      "Take a moment to notice your natural breathing and settle into a comfortable start before speaking.",
-    description: "Settle into a few natural breaths before speaking.",
-    estimatedDurationSeconds: 120,
-    instructions: [
-      "Find a comfortable sitting or standing position and let your shoulders rest.",
-      "Notice your breathing without trying to make it deeper or slower.",
-      "Take an easy breath, then let it out gently. Leave room for a pause if you want one.",
-      "Repeat at your own pace. There is no need to hold your breath or match a count.",
-    ],
-  },
-  {
-    id: "breath-and-phrase",
-    title: "One breath, one phrase",
-    category: "breathing",
-    purpose:
-      "Practice saying short everyday phrases with room to breathe and pause between thoughts.",
-    description: "Explore a comfortable pause between short, everyday phrases.",
-    estimatedDurationSeconds: 120,
-    instructions: [
-      'Choose a short phrase, such as "Good morning" or "It is nice to see you."',
-      "Take a comfortable breath and say the phrase in your usual voice.",
-      "Pause, let your breathing settle, and try another phrase.",
-      "Keep each phrase short enough to feel easy. Stop or rest whenever you like.",
-    ],
-  },
+ 
+  
   {
     id: "mirror-speaking",
     title: "Mirror speaking",
@@ -92,22 +76,7 @@ export const exercises = [
       "Notice how it feels without judging your appearance or voice.",
     ],
   },
-  {
-    id: "scrolling-reading",
-    title: "Scrolling reading",
-    category: "reading-aloud",
-    purpose:
-      "Practice following moving text at a pace you choose. Explore a comfortable reading rhythm and adjust the speed for your next session.",
-    description:
-      "Read moving text at a scroll speed and practice duration you choose.",
-    estimatedDurationSeconds: 120,
-    instructions: [
-      "Choose a passage or paste your own text, then set a comfortable scroll speed and timer.",
-      "Start practice to move the text upward. Read aloud or silently as you prefer.",
-      "Pause stops both the text and timer. You can finish early or reset whenever you wish.",
-      "When the text ends, it stays in view until the timer ends. There is no target to meet or speed score.",
-    ],
-  },
+ 
   {
     id: "tongue-twisters",
     title: "Tongue twisters",
@@ -126,6 +95,40 @@ export const exercises = [
       "Take a gentle breath between repetitions. If a word or phrase feels difficult, pause, breathe naturally, and try a smaller part again.",
       "Gradually try the full tongue twister when you feel ready. There is no need to rush or speak perfectly.",
       "Take a break or stop whenever you wish. Comfortable practice matters more than speed.",
+    ],
+  },
+   {
+    id: "scrolling-reading",
+    title: "Scrolling reading",
+    category: "reading-aloud",
+    purpose:
+      "Practice following moving text at a pace you choose. Explore a comfortable reading rhythm and adjust the speed for your next session.",
+    description:
+      "Read moving text at a scroll speed and practice duration you choose.",
+    estimatedDurationSeconds: 120,
+    instructions: [
+      "Choose a passage or paste your own text, then set a comfortable scroll speed and timer.",
+      "Start practice to move the text upward. Read aloud or silently as you prefer.",
+      "Pause stops both the text and timer. You can finish early or reset whenever you wish.",
+      "When the text ends, it stays in view until the timer ends. There is no target to meet or speed score.",
+    ],
+  },
+  {
+    id: "everyday-communication",
+    title: "Everyday communication",
+    category: "communication",
+    description:
+      "Eight optional activities with autistic communication preferences in mind. Choose a way to express yourself that suits you.",
+    purpose:
+      "Prepare useful messages for your everyday life, in your preferred communication style. These optional activities are not a treatment or a test.",
+    // This exercise shows prompts without creating a countdown or a saveable session.
+    untimed: true,
+    suggestion: "Explore everyday conversations",
+    instructions: [
+      "Choose one of the eight communication activities.",
+      "Explore a prompt using speech, writing, pictures, or your usual communication aid.",
+      "Change or skip any example. No eye contact or particular tone is required.",
+      "Take your time and switch activities, pause, or stop whenever you wish.",
     ],
   },
 ];
