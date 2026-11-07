@@ -1,29 +1,165 @@
-.filters { composes: surface-card from global; display: grid; gap: 1rem; padding: 1.25rem; margin-top: 2rem; }
-.search { position: relative; }
-.search svg { position: absolute; top: 50%; left: 0.8rem; transform: translateY(-50%); color: var(--theme-muted); pointer-events: none; }
-.search input { padding-left: 2.4rem; }
-.resultCount { composes: muted-text from global; margin: 0; }
-.grid { display: grid; gap: 1rem; }
-.card { composes: surface-card from global; position: relative; display: flex; min-width: 0; }
-.cardLink { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 1.5rem; border-radius: inherit; }
-.card:hover { border-color: var(--theme-accent); }
-.cardTop { display: flex; align-items: center; justify-content: space-between; padding-right: 3rem; color: var(--theme-accent); }
-.icon { composes: icon-badge from global; }
-.category { composes: eyebrow from global; margin-top: 1.25rem; font-size: 0.65rem; }
-.card h2 { font-size: 1.1rem; font-weight: 600; margin-top: 0.5rem; }
-.description { composes: body-copy from global; font-size: 0.875rem; margin: 0.65rem 0 1.25rem; }
-.duration { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--theme-muted); margin-top: auto; }
-.empty { composes: surface-card from global; display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 3rem 1.5rem; text-align: center; }
-.empty h2 { font-size: 1.2rem; }
-.empty p { max-width: 32rem; color: var(--theme-copy); }
-.note { composes: muted-text from global; margin-top: 1.5rem; line-height: 1.75; }
-@media (min-width: 640px) { .filters { grid-template-columns: 2fr 1fr; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.filters {
+  composes: surface-card from global;
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  margin-top: 2rem;
+}
+.search {
+  position: relative;
+}
+.search svg {
+  position: absolute;
+  top: 50%;
+  left: 0.8rem;
+  transform: translateY(-50%);
+  color: var(--theme-muted);
+  pointer-events: none;
+}
+.search input {
+  padding-left: 2.4rem;
+}
+.resultCount {
+  composes: muted-text from global;
+  margin: 0;
+}
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+.card {
+  composes: surface-card from global;
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+.cardLink {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.5rem;
+  border-radius: inherit;
+}
+.card:hover {
+  border-color: var(--theme-accent);
+}
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 3rem;
+  color: var(--theme-accent);
+}
+.icon {
+  composes: icon-badge from global;
+}
+.category {
+  composes: eyebrow from global;
+  margin-top: 1.25rem;
+  font-size: 0.65rem;
+}
+.card h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.description {
+  composes: body-copy from global;
+  font-size: 0.875rem;
+  margin: 0.65rem 0 1.25rem;
+}
+.duration {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--theme-muted);
+  margin-top: auto;
+}
+.empty {
+  composes: surface-card from global;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+.empty h2 {
+  font-size: 1.2rem;
+}
+.empty p {
+  max-width: 32rem;
+  color: var(--theme-copy);
+}
+.note {
+  composes: muted-text from global;
+  margin-top: 1.5rem;
+  line-height: 1.75;
+}
+@media (min-width: 640px) {
+  .filters {
+    grid-template-columns: 2fr 1fr;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 
-.libraryToolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0.5rem; }
-.favoritesFilter { composes: button from global; font-size: 0.85rem; background: var(--theme-surface); color: var(--theme-copy); border-color: var(--theme-line); }
-.favoritesFilter:hover, .favoritesFilter[aria-pressed="true"] { border-color: var(--theme-accent); background: var(--theme-accent-soft); color: var(--theme-accent-strong); }
-.favoriteButton { position: absolute; top: 1rem; right: 1rem; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--theme-line); border-radius: 0.65rem; color: var(--theme-muted); background: var(--theme-surface); cursor: pointer; }
-.favoriteButton:hover, .favoriteButton[aria-pressed="true"] { color: var(--theme-accent-strong); background: var(--theme-accent-soft); border-color: var(--theme-accent-line); }
-.favoriteButton[aria-pressed="true"] svg { fill: currentColor; }
-.favoriteHelp { composes: muted-text from global; font-size: 0.8rem; line-height: 1.75; margin: 0 0 1.25rem; }
+.libraryToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.5rem;
+}
+.favoritesFilter {
+  composes: button from global;
+  font-size: 0.85rem;
+  background: var(--theme-surface);
+  color: var(--theme-copy);
+  border-color: var(--theme-line);
+}
+.favoritesFilter:hover,
+.favoritesFilter[aria-pressed="true"] {
+  border-color: var(--theme-accent);
+  background: var(--theme-accent-soft);
+  color: var(--theme-accent-strong);
+}
+.favoriteButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--theme-line);
+  border-radius: 0.65rem;
+  color: var(--theme-muted);
+  background: var(--theme-surface);
+  cursor: pointer;
+}
+.favoriteButton:hover,
+.favoriteButton[aria-pressed="true"] {
+  color: var(--theme-accent-strong);
+  background: var(--theme-accent-soft);
+  border-color: var(--theme-accent-line);
+}
+.favoriteButton[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+.favoriteHelp {
+  composes: muted-text from global;
+  font-size: 0.8rem;
+  line-height: 1.75;
+  margin: 0 0 1.25rem;
+}
