@@ -21,12 +21,10 @@
   font-size: 0.8rem;
   text-align: center;
 }
-.about {
-  max-width: 65ch;
-}
+
 .eyebrow {
   composes: eyebrow from global;
-  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
 }
 .about h2,
 .sectionTitle {
@@ -34,8 +32,8 @@
 }
 .about > p:not(.eyebrow) {
   color: var(--theme-copy);
-  line-height: 1.75;
-  margin-top: 1rem;
+
+  margin-top: .3rem;
   font-size: 0.95rem;
 }
 .sectionTitle {

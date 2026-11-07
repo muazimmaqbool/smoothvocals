@@ -71,16 +71,14 @@ export function HomePage() {
 
       <section className={styles.about} aria-labelledby="about-title">
         <p className={styles.eyebrow}>About SmoothVocals</p>
-        <h2 id="about-title">A little space for your voice</h2>
+        <h3 id="about-title">A little space for your voice</h3>
         <p>
-          SmoothVocals is a simple speech practice companion. It brings gentle
-          activities, reading tools, voice recordings, and a practice journal
-          together in one place. Start with an activity you feel comfortable
-          trying, take breaks, and save a reflection if you wish.
+          SmoothVocals brings speech exercises, reading practice, voice
+          recordings, and journaling together in one place. Practice at your own
+          pace, take breaks, and celebrate small steps.
         </p>
         <p>
-          There are no scores to chase or required pace. These activities are
-          for personal practice, without promises about fluency or treatment.
+          No pressure, no scores. Just a space to practice and grow more confident.
         </p>
       </section>
       <section aria-labelledby="features-title">
