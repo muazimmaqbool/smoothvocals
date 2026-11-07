@@ -311,7 +311,9 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
       >
         <div className={styles.practiceContent}>
           <div
-            className={`${styles.columns} ${hasMirror ? styles.mirrorInformation : ""} ${isScrolling ? styles.scrollingColumns : ""}`}
+            className={`${styles.columns} ${
+              exercise.untimed ? styles.fullWidth : ""
+            } ${hasMirror ? styles.mirrorInformation : ""} ${isScrolling ? styles.scrollingColumns : ""}`}
           >
             {/* exercise portion */}
             <section

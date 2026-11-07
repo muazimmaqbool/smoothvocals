@@ -104,6 +104,9 @@
   .columns {
     grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
   }
+   .fullWidth {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .practiceLayout,
