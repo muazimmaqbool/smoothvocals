@@ -116,8 +116,8 @@ export const exercises = [
       "Explore different speech sounds and word combinations slowly. The aim is comfortable practice, not getting every word perfect or speaking fast.",
     description:
       "Choose a familiar phrase or bring your own words. No need for speed.",
-    // estimatedDurationSeconds: 120,
-    untimed:true,
+    estimatedDurationSeconds: 120,
+    // untimed:true,
     suggestion: "Practice at your own pace",
     instructions: [
       "Choose a phrase below, or type your own tongue twister.",
