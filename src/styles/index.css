@@ -83,10 +83,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
-select:focus-visible {
-  outline: 2px solid var(--theme-focus);
-  outline-offset: 4px;
-}
+
 
 /* Shared patterns composed into component CSS Modules. */
 .surface-card {
@@ -180,11 +177,7 @@ textarea {
   resize: vertical;
 }
 
-summary:focus-visible,
-[tabindex="-1"]:focus-visible {
-  outline: 2px solid var(--theme-focus);
-  outline-offset: 4px;
-}
+
 
 /* A slightly smaller type scale on phones; keep form text at 16px for readability. */
 @media (max-width: 639px) {
