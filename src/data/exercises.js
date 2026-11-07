@@ -37,7 +37,7 @@ export const exercises = [
     description:
       "Choose one or more letters and create your own letter-focused paragraph or tongue twisters.",
     estimatedDurationSeconds: 120,
-    untimed:true,
+    untimed: true,
     suggestion: "Practice words at your own pace",
     instructions: [
       "Select the letters you want to practice. Your choices are self-reported.",
@@ -117,13 +117,15 @@ export const exercises = [
     description:
       "Choose a familiar phrase or bring your own words. No need for speed.",
     estimatedDurationSeconds: 120,
-    untimed:true,
+    untimed: true,
     suggestion: "Practice at your own pace",
     instructions: [
       "Choose a phrase below, or type your own tongue twister.",
-      "Try a few words at a time, leaving room for comfortable pauses.",
-      "If you wish, try the whole phrase slowly at your own pace.",
-      "Mixing up sounds is fine. Shorten the phrase or take a break whenever you like.",
+      "Read the tongue twister slowly at first, focusing on each word and sound.",
+      "Try saying the complete tongue twister three times out loud, at a comfortable pace.",
+      "Take a gentle breath between repetitions. If a word or phrase feels difficult, pause, breathe naturally, and try a smaller part again.",
+      "Gradually try the full tongue twister when you feel ready. There is no need to rush or speak perfectly.",
+      "Take a break or stop whenever you wish. Comfortable practice matters more than speed.",
     ],
   },
 ];
