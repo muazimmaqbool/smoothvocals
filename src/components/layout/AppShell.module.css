@@ -96,6 +96,7 @@
   flex-direction: column;
   min-width: 0;
   padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  
 }
 .header {
   display: flex;
@@ -179,7 +180,7 @@
 }
 @media (min-width: 640px) {
   .main {
-    padding: 2.5rem;
+    padding: 1.5rem;
   }
   .header {
     padding-inline: 2.5rem;
@@ -219,9 +220,7 @@
   .content {
     padding-bottom: 0;
   }
-  .header {
-    /* min-height: 83px; */
-  }
+  
   .headerCaption {
     display: inline-flex;
   }
@@ -234,6 +233,12 @@
   .brand {
     font-size: 1rem;
     gap: 0.5rem;
+  }
+  .content{
+    gap:1rem
+  }
+   .main {
+    padding-inline: .5rem;
   }
   .header {
     padding-inline: 1rem;
