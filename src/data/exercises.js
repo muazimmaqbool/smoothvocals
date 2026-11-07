@@ -10,7 +10,7 @@ export const exerciseCategories = [
 
 // Practice suggestions, not treatment. Durations are starting points, not targets.
 export const exercises = [
-   {
+  {
     id: "breathing",
     title: "A comfortable breath",
     category: "breathing",
@@ -19,10 +19,13 @@ export const exercises = [
     description: "Settle into a few natural breaths before speaking.",
     estimatedDurationSeconds: 120,
     instructions: [
-      "Find a comfortable sitting or standing position and let your shoulders rest.",
-      "Notice your breathing without trying to make it deeper or slower.",
-      "Take an easy breath, then let it out gently. Leave room for a pause if you want one.",
-      "Repeat at your own pace. There is no need to hold your breath or match a count.",
+      "Sit comfortably with your feet flat and shoulders relaxed, or lie down with your knees bent.",
+      "Place one hand on your chest and the other on your stomach.",
+      "Breathe gently through your nose for 3–4 seconds, allowing your stomach to expand.",
+      "Slowly breathe out through your mouth, letting your stomach relax naturally.",
+      "Keep your chest and shoulders relaxed while breathing.",
+      "Repeat for 5–10 minutes at your own comfortable pace.",
+      "Practise daily, especially in the morning or before speaking.",
     ],
   },
   // {
@@ -58,8 +61,7 @@ export const exercises = [
       "Pause or finish early whenever you wish. Reset before changing the letters or text.",
     ],
   },
- 
-  
+
   {
     id: "mirror-speaking",
     title: "Mirror speaking",
@@ -76,7 +78,7 @@ export const exercises = [
       "Notice how it feels without judging your appearance or voice.",
     ],
   },
- 
+
   {
     id: "tongue-twisters",
     title: "Tongue twisters",
@@ -97,7 +99,7 @@ export const exercises = [
       "Take a break or stop whenever you wish. Comfortable practice matters more than speed.",
     ],
   },
-   {
+  {
     id: "scrolling-reading",
     title: "Scrolling reading",
     category: "reading-aloud",
