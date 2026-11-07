@@ -37,7 +37,7 @@ export const exercises = [
     description:
       "Choose one or more letters and create your own letter-focused paragraph or tongue twisters.",
     estimatedDurationSeconds: 120,
-    // untimed:true,
+    untimed:true,
     suggestion: "Practice words at your own pace",
     instructions: [
       "Select the letters you want to practice. Your choices are self-reported.",
@@ -117,7 +117,7 @@ export const exercises = [
     description:
       "Choose a familiar phrase or bring your own words. No need for speed.",
     estimatedDurationSeconds: 120,
-    // untimed:true,
+    untimed:true,
     suggestion: "Practice at your own pace",
     instructions: [
       "Choose a phrase below, or type your own tongue twister.",

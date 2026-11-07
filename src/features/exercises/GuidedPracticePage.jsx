@@ -54,7 +54,13 @@ export function GuidedPracticePage() {
       />
     );
   // Open untimed activities before mounting PracticeSession, which creates the countdown.
-  if (exercise.untimed) return <CommunicationPractice exercise={exercise} />;
+  // console.log("Exercise:",exercise);
+  if (exercise.untimed) {
+    switch (exercise.id) {
+      case "everyday-communication":
+        return <CommunicationPractice exercise={exercise} />;
+    }
+  }
   // A new exercise ID creates a fresh timer and form instead of reusing the last exercise.
   return (
     <PracticeSession
@@ -208,6 +214,10 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
   useEffect(() => {
     // Reserve enough space for the fixed mobile timer so it does not cover the page.
     const panel = timerRef.current;
+    if (!panel) {
+      pageRef.current?.style.removeProperty("--practice-timer-height");
+      return;
+    }
     const update = () =>
       pageRef.current?.style.setProperty(
         "--practice-timer-height",
@@ -396,137 +406,144 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
               )}
             </section>
             {/* clock */}
-            <section
-              ref={timerRef}
-              className={`${styles.timerPanel} ${isScrolling || isLetterPractice ? styles.scrollingTimer : ""}`}
-              aria-labelledby="timer-title"
-            >
-              <h2 id="timer-title">Your practice time</h2>
-              {isScrolling && (
-                <div className={styles.scrollSettings}>
-                  <label htmlFor="scroll-speed">
-                    Scroll speed: {scrollSpeed} pixels/second
-                  </label>
-                  <input
-                    id="scroll-speed"
-                    type="range"
-                    min="5"
-                    max="100"
-                    step="1"
-                    value={scrollSpeed}
-                    disabled={clock.status !== "idle"}
-                    onChange={(event) =>
-                      setScrollSpeed(Number(event.target.value))
-                    }
-                  />
-                  <p className={styles.note}>
-                    Lower values move the text more slowly. Choose before
-                    starting; this is a scroll setting, not a measured reading
-                    speed.
-                  </p>
-                </div>
-              )}
-              <fieldset
-                className={styles.durationSettings}
-                disabled={clock.status !== "idle"}
-                aria-describedby="duration-help"
+            {!exercise.untimed && (
+              <section
+                ref={timerRef}
+                className={`${styles.timerPanel} ${isScrolling || isLetterPractice ? styles.scrollingTimer : ""}`}
+                aria-labelledby="timer-title"
               >
-                <legend>Practice duration</legend>
-                <div className={styles.durationFields}>
-                  <div>
-                    <label htmlFor="practice-minutes">Minutes</label>
+                <h2 id="timer-title">Your practice time</h2>
+                {isScrolling && (
+                  <div className={styles.scrollSettings}>
+                    <label htmlFor="scroll-speed">
+                      Scroll speed: {scrollSpeed} pixels/second
+                    </label>
                     <input
-                      id="practice-minutes"
-                      type="number"
-                      inputMode="numeric"
-                      min="0"
-                      max="60"
+                      id="scroll-speed"
+                      type="range"
+                      min="5"
+                      max="100"
                       step="1"
-                      value={minutes}
-                      aria-invalid={!validDuration}
-                      onChange={(event) => setMinutes(event.target.value)}
+                      value={scrollSpeed}
+                      disabled={clock.status !== "idle"}
+                      onChange={(event) =>
+                        setScrollSpeed(Number(event.target.value))
+                      }
                     />
+                    <p className={styles.note}>
+                      Lower values move the text more slowly. Choose before
+                      starting; this is a scroll setting, not a measured reading
+                      speed.
+                    </p>
                   </div>
-                  <div>
-                    <label htmlFor="practice-seconds">Seconds</label>
-                    <input
-                      id="practice-seconds"
-                      type="number"
-                      inputMode="numeric"
-                      min="0"
-                      max="59"
-                      step="1"
-                      value={seconds}
-                      aria-invalid={!validDuration}
-                      onChange={(event) => setSeconds(event.target.value)}
-                    />
+                )}
+                <fieldset
+                  className={styles.durationSettings}
+                  disabled={clock.status !== "idle"}
+                  aria-describedby="duration-help"
+                >
+                  <legend>Practice duration</legend>
+                  <div className={styles.durationFields}>
+                    <div>
+                      <label htmlFor="practice-minutes">Minutes</label>
+                      <input
+                        id="practice-minutes"
+                        type="number"
+                        inputMode="numeric"
+                        min="0"
+                        max="60"
+                        step="1"
+                        value={minutes}
+                        aria-invalid={!validDuration}
+                        onChange={(event) => setMinutes(event.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="practice-seconds">Seconds</label>
+                      <input
+                        id="practice-seconds"
+                        type="number"
+                        inputMode="numeric"
+                        min="0"
+                        max="59"
+                        step="1"
+                        value={seconds}
+                        aria-invalid={!validDuration}
+                        onChange={(event) => setSeconds(event.target.value)}
+                      />
+                    </div>
                   </div>
+                </fieldset>
+
+                <span className={styles.timeLabel}>Time remaining</span>
+                <span
+                  role="timer"
+                  aria-label={`Time remaining ${remainingDisplay}`}
+                  className={styles.time}
+                >
+                  {remainingDisplay}
+                </span>
+                <p className={styles.activeTime}>
+                  Active practice: {formatElapsed(clock.elapsedMs)}
+                </p>
+                <div className={styles.controls}>
+                  {clock.status === "idle" && (
+                    <Button
+                      disabled={!validDuration || !validText}
+                      onClick={startPractice}
+                    >
+                      <Play size={17} aria-hidden="true" />
+                      Start practice
+                    </Button>
+                  )}
+                  {clock.status === "running" && (
+                    <Button onClick={clock.pause}>
+                      <Pause size={17} aria-hidden="true" />
+                      Pause
+                    </Button>
+                  )}
+                  {clock.status === "paused" && (
+                    <Button onClick={clock.resume}>
+                      <Play size={17} aria-hidden="true" />
+                      Resume
+                    </Button>
+                  )}
+                  {(clock.status === "running" ||
+                    clock.status === "paused") && (
+                    <Button
+                      disabled={clock.elapsedMs <= 0}
+                      variant="secondary"
+                      onClick={clock.finish}
+                    >
+                      Finish early
+                    </Button>
+                  )}
+                  {clock.status !== "idle" && (
+                    <Button
+                      disabled={saving}
+                      variant="secondary"
+                      onClick={reset}
+                    >
+                      <RotateCcw size={17} aria-hidden="true" />
+                      {saved ? "Practice again" : "Reset"}
+                    </Button>
+                  )}
                 </div>
-              </fieldset>
-              
-              <span className={styles.timeLabel}>Time remaining</span>
-              <span
-                role="timer"
-                aria-label={`Time remaining ${remainingDisplay}`}
-                className={styles.time}
-              >
-                {remainingDisplay}
-              </span>
-              <p className={styles.activeTime}>
-                Active practice: {formatElapsed(clock.elapsedMs)}
-              </p>
-              <div className={styles.controls}>
-                {clock.status === "idle" && (
-                  <Button
-                    disabled={!validDuration || !validText}
-                    onClick={startPractice}
-                  >
-                    <Play size={17} aria-hidden="true" />
-                    Start practice
-                  </Button>
-                )}
-                {clock.status === "running" && (
-                  <Button onClick={clock.pause}>
-                    <Pause size={17} aria-hidden="true" />
-                    Pause
-                  </Button>
-                )}
-                {clock.status === "paused" && (
-                  <Button onClick={clock.resume}>
-                    <Play size={17} aria-hidden="true" />
-                    Resume
-                  </Button>
-                )}
-                {(clock.status === "running" || clock.status === "paused") && (
-                  <Button
-                    disabled={clock.elapsedMs <= 0}
-                    variant="secondary"
-                    onClick={clock.finish}
-                  >
-                    Finish early
-                  </Button>
-                )}
-                {clock.status !== "idle" && (
-                  <Button disabled={saving} variant="secondary" onClick={reset}>
-                    <RotateCcw size={17} aria-hidden="true" />
-                    {saved ? "Practice again" : "Reset"}
-                  </Button>
-                )}
-              </div>
-              <p className={styles.status} role="status">
-                {saved
-                  ? "Session saved in this browser."
-                  : clock.status === "finished"
-                    ? clock.completionReason === "timer"
-                      ? "Your timer has ended. Save your practice below when you are ready."
-                      : "Practice finished early. Only your active practice time will be saved."
-                    : clock.status === "paused"
-                      ? "Paused. This time does not count toward your practice."
-                      : clock.status === "running"
-                        ? "Practice at your own pace. Pauses do not count."
-                        : "Ready when you are. Starting the timer does not save a session."}
-              </p>
-            </section>
+                <p className={styles.status} role="status">
+                  {saved
+                    ? "Session saved in this browser."
+                    : clock.status === "finished"
+                      ? clock.completionReason === "timer"
+                        ? "Your timer has ended. Save your practice below when you are ready."
+                        : "Practice finished early. Only your active practice time will be saved."
+                      : clock.status === "paused"
+                        ? "Paused. This time does not count toward your practice."
+                        : clock.status === "running"
+                          ? "Practice at your own pace. Pauses do not count."
+                          : "Ready when you are. Starting the timer does not save a session."}
+                </p>
+              </section>
+            )}
           </div>
           {session && !saved && (
             <section
