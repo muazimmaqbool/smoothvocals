@@ -16,8 +16,8 @@ export const exercises = [
     category: "breathing",
     purpose:
       "Practise gentle abdominal breathing to encourage relaxed breathing and reduce unnecessary tension in the chest and shoulders.",
-   description:
-  "Learn to breathe gently using your abdomen. Focus on a comfortable inhale, a smooth exhale, and a relaxed posture.",
+    description:
+      "Learn to breathe gently using your abdomen. Focus on a comfortable inhale, a smooth exhale, and a relaxed posture.",
     estimatedDurationSeconds: 120,
     instructions: [
       "Sit comfortably with your feet flat and shoulders relaxed, or lie down with your knees bent.",
@@ -48,33 +48,33 @@ export const exercises = [
   },
 
   {
-  id: "mirror-speaking",
-  title: "Mirror speaking",
-  category: "mirror-speaking",
-  purpose:
-    "Build speaking confidence, improve eye contact and body language, and become more comfortable expressing your thoughts.",
-  description:
-    "Practise speaking in front of a mirror using simple topics, relaxed expressions, and natural body language.",
-  estimatedDurationSeconds: 180,
-  instructions: [
-    "Stand or sit comfortably in front of a mirror in a quiet space.",
-    "Take a gentle breath and relax your jaw, lips, and shoulders.",
-    "Look at your reflection and begin with a simple, familiar topic.",
-    "Speak slowly and clearly, focusing on each word without rushing.",
-    "Use natural hand gestures and facial expressions while speaking.",
-    "Notice any tension, pause, breathe, and gently relax without judging yourself.",
-    "Practise regularly and focus on becoming more comfortable and confident."
-  ],
-},
+    id: "mirror-speaking",
+    title: "Mirror speaking",
+    category: "mirror-speaking",
+    purpose:
+      "Build speaking confidence, improve eye contact and body language, and become more comfortable expressing your thoughts.",
+    description:
+      "Practise speaking in front of a mirror using simple topics, relaxed expressions, and natural body language.",
+    estimatedDurationSeconds: 180,
+    instructions: [
+      "Stand or sit comfortably in front of a mirror in a quiet space.",
+      "Take a gentle breath and relax your jaw, lips, and shoulders.",
+      "Look at your reflection and begin with a simple, familiar topic.",
+      "Speak slowly and clearly, focusing on each word without rushing.",
+      "Use natural hand gestures and facial expressions while speaking.",
+      "Notice any tension, pause, breathe, and gently relax without judging yourself.",
+      "Practise regularly and focus on becoming more comfortable and confident.",
+    ],
+  },
 
   {
     id: "tongue-twisters",
     title: "Tongue twisters",
     category: "tongue-twisters",
     purpose:
-      "Explore different speech sounds and word combinations slowly. The aim is comfortable practice, not getting every word perfect or speaking fast.",
+      "Improve pronunciation, speech clarity, and confidence through gentle practice with different sounds and word combinations.",
     description:
-      "Choose a familiar phrase or bring your own words. No need for speed.",
+      "Start with simple words, then practise longer tongue twisters slowly and comfortably.",
     estimatedDurationSeconds: 120,
     untimed: true,
     suggestion: "Practice at your own pace",
