@@ -92,15 +92,18 @@ export const exercises = [
     title: "Scrolling reading",
     category: "reading-aloud",
     purpose:
-      "Practice following moving text at a pace you choose. Explore a comfortable reading rhythm and adjust the speed for your next session.",
+      "Improve reading fluency, pronunciation, and speaking confidence while developing a comfortable reading rhythm.",
     description:
-      "Read moving text at a scroll speed and practice duration you choose.",
+      "Read scrolling text aloud at your own pace. Adjust the speed to stay comfortable and focused.",
     estimatedDurationSeconds: 120,
     instructions: [
-      "Choose a passage or paste your own text, then set a comfortable scroll speed and timer.",
-      "Start practice to move the text upward. Read aloud or silently as you prefer.",
-      "Pause stops both the text and timer. You can finish early or reset whenever you wish.",
-      "When the text ends, it stays in view until the timer ends. There is no target to meet or speed score.",
+      "Choose a passage or paste your own text.",
+      "Set a comfortable scroll speed and practice duration.",
+      "Start reading aloud, focusing on clear pronunciation and each word.",
+      "Follow the text without rushing. Pause whenever you need to.",
+      // "Adjust the scroll speed if it feels too fast or too slow.",
+      "Focus on a natural rhythm and comfortable breathing rather than reading perfectly.",
+      "Pause, reset, or finish whenever you wish.",
     ],
   },
   {
@@ -108,18 +111,19 @@ export const exercises = [
     title: "Everyday communication",
     category: "communication",
     description:
-      "Eight optional activities with autistic communication preferences in mind. Choose a way to express yourself that suits you.",
+      "Practise everyday conversations and express your thoughts in a way that feels natural to you.",
     purpose:
-      "Prepare useful messages for your everyday life, in your preferred communication style. These optional activities are not a treatment or a test.",
-    // This exercise shows prompts without creating a countdown or a saveable session.
+      "Build confidence in expressing yourself, sharing ideas, and handling everyday conversations using your preferred communication style.",
     untimed: true,
     suggestion: "Explore everyday conversations",
     instructions: [
-      "Choose one of the eight communication activities.",
-      "Explore a prompt using speech, writing, pictures, or your usual communication aid.",
-      "Change or skip any example. No eye contact or particular tone is required.",
-      "Take your time and switch activities, pause, or stop whenever you wish.",
-    ],
+    "Choose one of the eight communication activities.",
+    "Read the prompt and think about how you would respond.",
+    "Practise your response through speech, writing, pictures, or your usual communication aid.",
+    "Use your own words and communicate in a way that feels comfortable.",
+    "Take your time. You can change or skip any activity.",
+    "Pause or stop whenever you need. There is no right or wrong way to communicate."
+  ],
   },
 ];
 
