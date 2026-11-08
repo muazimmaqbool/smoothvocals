@@ -15,8 +15,9 @@ export const exercises = [
     title: "A comfortable breath",
     category: "breathing",
     purpose:
-      "Take a moment to notice your natural breathing and settle into a comfortable start before speaking.",
-    description: "Settle into a few natural breaths before speaking.",
+      "Practise gentle abdominal breathing to encourage relaxed breathing and reduce unnecessary tension in the chest and shoulders.",
+   description:
+  "Learn to breathe gently using your abdomen. Focus on a comfortable inhale, a smooth exhale, and a relaxed posture.",
     estimatedDurationSeconds: 120,
     instructions: [
       "Sit comfortably with your feet flat and shoulders relaxed, or lie down with your knees bent.",
@@ -28,21 +29,6 @@ export const exercises = [
       "Practise daily, especially in the morning or before speaking.",
     ],
   },
-  // {
-  //   id: "breath-and-phrase",
-  //   title: "One breath, one phrase",
-  //   category: "breathing",
-  //   purpose:
-  //     "Practice saying short everyday phrases with room to breathe and pause between thoughts.",
-  //   description: "Explore a comfortable pause between short, everyday phrases.",
-  //   estimatedDurationSeconds: 120,
-  //   instructions: [
-  //     'Choose a short phrase, such as "Good morning" or "It is nice to see you."',
-  //     "Take a comfortable breath and say the phrase in your usual voice.",
-  //     "Pause, let your breathing settle, and try another phrase.",
-  //     "Keep each phrase short enough to feel easy. Stop or rest whenever you like.",
-  //   ],
-  // },
   {
     id: "letter-practice",
     title: "Practice letters you choose",
@@ -57,8 +43,7 @@ export const exercises = [
     instructions: [
       "Select the letters you want to practice. Your choices are self-reported.",
       "Choose a paragraph or tongue twisters, and where the target words should appear in sentences.",
-      "Create the text, set a comfortable duration, and start when you feel ready.",
-      "Pause or finish early whenever you wish. Reset before changing the letters or text.",
+      "Create the text and start speaking when you feel ready.",
     ],
   },
 
