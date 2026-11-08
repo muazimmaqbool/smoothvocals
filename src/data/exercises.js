@@ -48,21 +48,24 @@ export const exercises = [
   },
 
   {
-    id: "mirror-speaking",
-    title: "Mirror speaking",
-    category: "mirror-speaking",
-    purpose:
-      "Practice introducing yourself or telling a small story in a comfortable setting. The live camera mirror is optional.",
-    description:
-      "Choose a friendly introduction or a small story, with an optional live camera mirror.",
-    estimatedDurationSeconds: 180,
-    instructions: [
-      "Choose an introduction or storytelling activity.",
-      "Use the optional camera mirror or a mirror nearby, if you wish.",
-      "Speak at a comfortable pace and leave room for pauses.",
-      "Notice how it feels without judging your appearance or voice.",
-    ],
-  },
+  id: "mirror-speaking",
+  title: "Mirror speaking",
+  category: "mirror-speaking",
+  purpose:
+    "Build speaking confidence, improve eye contact and body language, and become more comfortable expressing your thoughts.",
+  description:
+    "Practise speaking in front of a mirror using simple topics, relaxed expressions, and natural body language.",
+  estimatedDurationSeconds: 180,
+  instructions: [
+    "Stand or sit comfortably in front of a mirror in a quiet space.",
+    "Take a gentle breath and relax your jaw, lips, and shoulders.",
+    "Look at your reflection and begin with a simple, familiar topic.",
+    "Speak slowly and clearly, focusing on each word without rushing.",
+    "Use natural hand gestures and facial expressions while speaking.",
+    "Notice any tension, pause, breathe, and gently relax without judging yourself.",
+    "Practise regularly and focus on becoming more comfortable and confident."
+  ],
+},
 
   {
     id: "tongue-twisters",
