@@ -103,11 +103,12 @@ export function ExerciseLibraryPage() {
           <Star size={17} aria-hidden="true" />
           Favorites only ({favoriteIds.length})
         </button>
+        <p className={styles.favoriteHelp}>
+          Star exercises to keep them at the top. Favorites are saved in this
+          browser.
+        </p>
       </div>
-      <p className={styles.favoriteHelp}>
-        Star exercises to keep them at the top. Favorites are saved in this
-        browser.
-      </p>
+
       {error && (
         <p role="alert" className={styles.note}>
           {error}
