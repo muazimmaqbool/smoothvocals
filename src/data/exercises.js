@@ -59,7 +59,9 @@ export const exercises = [
     instructions: [
       "Stand or sit comfortably in front of a mirror in a quiet space.",
       "Take a gentle breath and relax your jaw, lips, and shoulders.",
-      "Look at your reflection and begin with a simple, familiar topic.",
+      "Look at your reflection and choose a simple topic to talk about.",
+      "You can talk about today's events, your daily routine, something you learned, your plans for tomorrow, or a recent experience.",
+      "Try explaining what happened today, how you felt, and what you enjoyed or learned.",
       "Speak slowly and clearly, focusing on each word without rushing.",
       "Use natural hand gestures and facial expressions while speaking.",
       "Notice any tension, pause, breathe, and gently relax without judging yourself.",
@@ -117,13 +119,13 @@ export const exercises = [
     untimed: true,
     suggestion: "Explore everyday conversations",
     instructions: [
-    "Choose one of the eight communication activities.",
-    "Read the prompt and think about how you would respond.",
-    "Practise your response through speech, writing, pictures, or your usual communication aid.",
-    "Use your own words and communicate in a way that feels comfortable.",
-    "Take your time. You can change or skip any activity.",
-    "Pause or stop whenever you need. There is no right or wrong way to communicate."
-  ],
+      "Choose one of the eight communication activities.",
+      "Read the prompt and think about how you would respond.",
+      "Practise your response through speech, writing, pictures, or your usual communication aid.",
+      "Use your own words and communicate in a way that feels comfortable.",
+      "Take your time. You can change or skip any activity.",
+      "Pause or stop whenever you need. There is no right or wrong way to communicate.",
+    ],
   },
 ];
 
