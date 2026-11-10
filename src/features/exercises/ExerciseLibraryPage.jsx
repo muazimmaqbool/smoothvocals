@@ -60,7 +60,8 @@ export function ExerciseLibraryPage() {
         title="Exercise Library"
         description="Small activities to explore at your own pace. Choose a comfortable starting point; suggested times are a guide, not a goal."
       />
-      <div className={styles.filters}>
+
+      {/* <div className={styles.filters}>
         <div>
           <label htmlFor="exercise-search">Search by title</label>
           <div className={styles.search}>
@@ -89,12 +90,9 @@ export function ExerciseLibraryPage() {
             ))}
           </select>
         </div>
-      </div>
+      </div> */}
+
       <div className={styles.libraryToolbar}>
-        <p className={styles.resultCount} role="status">
-          {results.length} {favoritesOnly ? "favorite " : ""}
-          {results.length === 1 ? "exercise" : "exercises"} to explore
-        </p>
         <button
           ref={favoritesButtonRef}
           type="button"
