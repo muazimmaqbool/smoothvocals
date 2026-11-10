@@ -369,10 +369,10 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
                   }}
                 />
               )}
-              <p className={`${styles.note} ${styles.comfortNote}`}>
+              {exercise.id !=="letter-practice" && exercise.id !=="tongue-twisters" && <p className={`${styles.note} ${styles.comfortNote}`}>
                 Practice in a way that feels comfortable. You can pause, finish
                 early, or take a break at any time.
-              </p>
+              </p>  }
               {exercise.category === "reading-aloud" && (
                 <ButtonLink to="/reading" variant="secondary">
                   Explore more reading passages
