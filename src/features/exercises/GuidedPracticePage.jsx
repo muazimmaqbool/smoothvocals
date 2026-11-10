@@ -86,13 +86,7 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
   );
   // Show the selected activity's instructions in both the desktop guide and mobile dialog.
   let practiceExercise = exercise;
-  if (exercise.category === "mirror-speaking") {
-    practiceExercise = {
-      ...exercise,
-      instructions: selectedMirror.instructions,
-      purpose: selectedMirror.purpose,
-    };
-  }
+  
   // Keep one ID for this attempt so retrying a save cannot create another session.
   const [sessionId, setSessionId] = useState(() => createId());
   const [saved, setSaved] = useState(false);
@@ -320,29 +314,7 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
               className={`${styles.instructions} ${!isScrolling && !isTwister && !isLetterPractice && !hasMirror ? styles.desktopInstructions : ""}`}
               aria-label="Exercise instructions"
             >
-              {hasMirror && (
-                <div className={styles.mirrorActivity}>
-                  <label htmlFor="mirror-activity">Choose your activity</label>
-                  <select
-                    id="mirror-activity"
-                    value={mirrorActivity}
-                    disabled={clock.status !== "idle"}
-                    onChange={(event) => setMirrorActivity(event.target.value)}
-                  >
-                    {mirrorActivities.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.title}
-                      </option>
-                    ))}
-                  </select>
-                  <p className={styles.note}>{selectedMirror.description}</p>
-                  {clock.status !== "idle" && (
-                    <p className={styles.note}>
-                      Reset or choose Practice again to change your activity.
-                    </p>
-                  )}
-                </div>
-              )}
+              
               <InlineExerciseGuide
                 exercise={practiceExercise}
                 defaultOpen={!isScrolling && !hasMirror && !isLetterPractice}
