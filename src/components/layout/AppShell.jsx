@@ -158,7 +158,7 @@ function Brand() {
       </span>
       <span className={styles.brandText}>
         SmoothVocals
-        <span className={styles.brandSubtitle}>Calm and confident speech.</span>
+        <span className={styles.brandSubtitle}>Your voice. Your pace.</span>
       </span>
     </NavLink>
   );
