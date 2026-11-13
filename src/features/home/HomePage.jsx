@@ -52,7 +52,7 @@ export function HomePage() {
       <section className={styles.hero}>
         <PageHeading
           eyebrow="Welcome to SmoothVocals"
-          title="Practice speaking, at your own pace."
+          title="Your voice deserves to be hear"
           description="A calm space to explore your voice, read aloud, and build a practice routine that fits your day."
         >
           <ButtonLink to="/dashboard">

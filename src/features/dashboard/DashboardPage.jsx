@@ -27,9 +27,12 @@ export function DashboardPage() {
     <div className={styles.dashboard}>
       <section className={styles.welcome}>
         <PageHeading
-          eyebrow="A fresh start, at your own pace"
-          title="Hello, let's find your rhythm."
-          description="A few quiet moments for your voice. Today's suggested practice brings together gentle breathing, speaking, and reading aloud."
+          // eyebrow="A fresh start, at your own pace"
+          // title="Hello, let's find your rhythm."
+          //description="A few quiet moments for your voice. Today's suggested practice brings together gentle breathing, speaking, and reading aloud."
+          eyebrow="Your voice, your journey"
+          title="Let's make time for your voice."
+          description="Take a few moments for yourself. Follow a gentle practice routine with breathing, speaking, and reading exercises to build confidence and feel more comfortable expressing yourself."
         >
           <ButtonLink to="/exercises">
             Explore exercises <ArrowRight size={17} aria-hidden="true" />
@@ -38,12 +41,6 @@ export function DashboardPage() {
             Try reading aloud
           </ButtonLink>
         </PageHeading>
-        <div className={styles.welcomeArt} aria-hidden="true">
-          <span className={styles.artCircle}>
-            <Logo size={80} />
-          </span>
-          <span className={styles.artCaption}>Small steps, steady growth.</span>
-        </div>
       </section>
 
       {error && <p role="alert">{error}</p>}

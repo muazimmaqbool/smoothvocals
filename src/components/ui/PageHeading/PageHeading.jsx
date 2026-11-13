@@ -10,6 +10,7 @@ export function PageHeading({
     <div className={styles.heading}>
       <p className={styles.eyebrow}>{eyebrow}</p>
       <h1 className={styles.title}>{title}</h1>
+      {/* description is hidding for small screens */}
       <p className={styles.description}>{description}</p>
       {children && <div className={styles.actions}>{children}</div>}
     </div>
