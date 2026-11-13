@@ -44,7 +44,7 @@ export function DashboardPage() {
       </section>
 
       {error && <p role="alert">{error}</p>}
-      
+
       <section className={styles.stats} aria-label="Today's practice summary">
         <article className={styles.stat}>
           <span className={styles.statIcon}>
@@ -81,6 +81,7 @@ export function DashboardPage() {
       </section>
 
       <div className={styles.columns}>
+        {/* left side */}
         <section className={styles.routine} aria-labelledby="routine-title">
           <div className={styles.sectionHeader}>
             <div>
@@ -92,14 +93,13 @@ export function DashboardPage() {
             <span className={styles.tag}>Suggested</span>
           </div>
           <p className={styles.routineDescription}>
-            Four small activities. About 11 minutes, with room to pause.
+            Four simple exercises to build confidence and improve speech clarity.
           </p>
           <ActivityList />
-          <p className={styles.routineNote}>
-            Suggested times are a guide, not a goal. Suggestions do not count
-            toward your saved practice totals.
-          </p>
+          
         </section>
+              
+        {/* right side: this section is not visible in small screens */}
         <div className={styles.sideColumn}>
           <section aria-labelledby="quick-links-title">
             <h2 id="quick-links-title" className={styles.quickHeading}>
@@ -142,6 +142,7 @@ export function DashboardPage() {
             </p>
           </aside>
         </div>
+
       </div>
 
       <aside className={styles.storageNote}>

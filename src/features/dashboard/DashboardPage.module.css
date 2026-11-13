@@ -83,12 +83,7 @@
   font-size: 0.85rem;
   margin: 0.65rem 0 0.5rem;
 }
-.routineNote {
-  composes: muted-text from global;
-  padding-top: 1rem;
-  border-top: 1px solid var(--theme-line-soft);
-  font-size: 0.75rem;
-}
+
 .sideColumn {
   display: grid;
   gap: 1rem;
@@ -176,12 +171,15 @@
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 379px) {
+@media (max-width: 400px) {
   .routine,
   .stat {
     padding: 1.1rem;
   }
   .tag {
     padding: 0.25rem 0.4rem;
+  }
+  .sideColumn{
+    display: none;
   }
 }
