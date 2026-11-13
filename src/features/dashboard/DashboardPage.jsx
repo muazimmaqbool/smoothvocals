@@ -44,6 +44,7 @@ export function DashboardPage() {
       </section>
 
       {error && <p role="alert">{error}</p>}
+      
       <section className={styles.stats} aria-label="Today's practice summary">
         <article className={styles.stat}>
           <span className={styles.statIcon}>

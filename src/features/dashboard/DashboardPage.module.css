@@ -17,7 +17,7 @@
   composes: surface-card from global;
   display: flex;
   gap: 1rem;
-  padding: 1.5rem;
+  padding: 1.2rem;
 }
 .statIcon {
   composes: icon-badge from global;
@@ -52,7 +52,7 @@
 }
 .routine {
   composes: surface-card from global;
-  padding: 1.5rem;
+  padding: 1.2rem;
 }
 .sectionHeader {
   display: flex;

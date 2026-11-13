@@ -8,7 +8,7 @@ const icons = { breathing: Wind, 'mirror-speaking': ScanFace, 'reading-aloud': B
 export function ActivityList() {
   return (
     <ol className={styles.list} aria-label="Suggested practice activities">
-      {suggestedRoutine.map(({ id, title, description, minutes, to }, index) => {
+      {suggestedRoutine.map(({ id, title, description, shortDescription, to }, index) => {
         const Icon = icons[id]
         return (
           <li key={id}>
@@ -17,7 +17,7 @@ export function ActivityList() {
               <div className={styles.details}>
                 <h3 className={styles.title}>{title}</h3>
                 <p className={styles.description}>{description}</p>
-                <span className={styles.duration}>Suggested: {minutes} min</span>
+                <p className={styles.shortDescription}>{shortDescription}</p>
               </div>
               <span className={styles.number} aria-hidden="true">0{index + 1}</span>
               <ArrowUpRight className={styles.arrow} size={18} aria-hidden="true" />

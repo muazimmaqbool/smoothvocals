@@ -1,17 +1,67 @@
-.list { list-style: none; margin: 0; padding: 0; }
-.list li + li { border-top: 1px solid var(--theme-line-soft); }
-.activity { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 0; border-radius: 0.35rem; }
-.activity:hover .title { color: var(--theme-accent); }
-.icon { composes: icon-badge from global; }
-.details { flex: 1; min-width: 0; }
-.title { composes: card-title from global; font-size: 0.95rem; }
-.description { composes: body-copy from global; margin-top: 0.25rem; font-size: 0.875rem; }
-.duration { display: inline-block; margin-top: 0.5rem; font-size: 0.75rem; color: var(--theme-muted); }
-.number { color: var(--theme-muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; }
-.arrow { color: var(--theme-accent); }
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list li + li {
+  border-top: 1px solid var(--theme-line-soft);
+}
+.activity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-radius: 0.35rem;
+}
+.activity:hover .title {
+  color: var(--theme-accent);
+}
+.icon {
+  composes: icon-badge from global;
+}
+.details {
+  flex: 1;
+  min-width: 0;
+}
+.title {
+  composes: card-title from global;
+  font-size: 0.95rem;
+}
+.shortDescription {
+  display:none;
+}
+.description,.shortDescription {
+  composes: body-copy from global;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.number {
+  color: var(--theme-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.arrow {
+  color: var(--theme-accent);
+}
 @media (max-width: 479px) {
-  .activity { gap: 0.75rem; align-items: flex-start; }
-  .icon { padding: 0.6rem; }
-  .number { display: none; }
-  .arrow { margin-top: 0.5rem; }
+  .activity {
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .icon {
+    padding: 0.6rem;
+  }
+  .number {
+    display: none;
+  }
+  .arrow {
+    margin-top: 0.5rem;
+  }
+  .shortDescription {
+    display:block;
+  }
+  .description {
+    display:none;
+  }
 }
