@@ -31,6 +31,7 @@ function loadDraft() {
 
 export function ReadingPage() {
   const [customText, setCustomText] = useState(loadDraft);
+  // console.log("customText", customText);
   const [selection, setSelection] = useState(passages[0].id);
   const [fontSize, setFontSize] = useState(22);
   const [lineSpacing, setLineSpacing] = useState("1.8");
@@ -243,7 +244,7 @@ export function ReadingPage() {
           {selection === "custom" && (
             <div className={styles.custom}>
               <label htmlFor="custom-text">
-                Your text : {customText.split(/\s+/).length} words
+                Your text : {customText.trim().split(/\s+/).length>0 && customText ? customText.trim().split(/\s+/).length : 0} words
               </label>
               <textarea
                 id="custom-text"

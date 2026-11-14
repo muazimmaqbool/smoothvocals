@@ -1,5 +1,6 @@
 // Original passages for relaxed reading practice.
 export const passages = [
+  // Short passages
  {
   id: "a-new-beginning",
   length: "Short",
@@ -11,6 +12,44 @@ export const passages = [
   length: "Short",
   title: "The evening walk",
   text: "The sun was slowly setting behind the hills. I stepped outside and walked along the quiet road. A gentle breeze moved through the trees, and the sky changed from blue to orange. A few people passed by with friendly smiles. I returned home feeling relaxed and ready for the evening.",
+},
+{
+  id: "a-simple-conversation",
+  length: "Short",
+  title: "A simple conversation",
+  text: "I met an old friend at the local market today. We stopped for a moment and talked about our daily lives. He told me about his new job, and I shared some recent experiences. The conversation was simple, but it made the day feel a little brighter.",
+},
+{
+  id: "the-first-rain",
+  length: "Short",
+  title: "The first rain",
+  text: "Dark clouds slowly covered the sky, and soon the rain began to fall. The smell of wet soil filled the air. I stood near the window and watched the drops fall on the trees. The weather felt fresh, and the sound of rain brought a sense of calm.",
+},
+// Medium passages
+{
+  id: "a-day-without-rushing",
+  length: "Medium",
+  title: "A day without rushing",
+  text: "Most mornings begin with a list of things to do. There are messages to answer, tasks to finish, and plans to make. Sometimes, thinking about everything at once can make the day feel stressful before it even begins.\n\nOne morning, I decided to approach things differently. I made a short list and chose the most important task. Instead of checking my phone every few minutes, I gave my attention to the work in front of me.\n\nThe day was not completely free of problems, but I felt more organised. I realised that being productive does not always mean doing more. Sometimes, it means giving proper attention to one thing at a time.",
+},
+{
+  id: "the-power-of-listening",
+  length: "Medium",
+  title: "The power of listening",
+  text: "Good communication is not only about speaking. Listening is equally important. When someone shares a thought or tells a story, giving them our attention can make the conversation more meaningful.\n\nWe do not always need to prepare an answer while another person is speaking. Sometimes, it is better to listen carefully, understand their point, and respond when we are ready.\n\nA thoughtful response can be more valuable than a quick one. Asking a simple question or sharing a related experience can help a conversation continue naturally. With patience and attention, everyday conversations can become easier and more enjoyable.",
+},
+// Long passages
+{
+  id: "building-a-daily-habit",
+  length: "Long",
+  title: "Building a daily habit",
+  text: "Creating a new habit often sounds easier than it really is. We may feel motivated at the beginning and make ambitious plans for ourselves. We decide to read more, exercise regularly, learn a skill, or wake up earlier. But after a few days, our enthusiasm may begin to fade.\n\nOne reason this happens is that we try to change too many things at once. A completely new routine can feel difficult to maintain, especially when our daily responsibilities are already demanding. Starting with a smaller goal can make the process easier.\n\nFor example, someone who wants to develop a reading habit can begin with just five minutes each day. Someone learning a new skill can spend a short amount of time practising one concept. These small actions may not seem impressive, but they create consistency.\n\nIt is also important to understand that missing a day does not mean the habit has failed. Life can be unpredictable, and some days will not go according to plan. Instead of giving up, we can simply return to the routine when we are ready.\n\nOver time, small actions become familiar parts of everyday life. The goal is not to create a perfect routine but to build one that is realistic and sustainable. Consistency grows when we make room for progress, flexibility, and patience.",
+},
+{
+  id: "a-journey-through-the-mountains",
+  length: "Long",
+  title: "A journey through the mountains",
+  text: "The journey began early in the morning. The road was quiet, and the mountains stood tall in the distance. As the vehicle moved through the valley, the landscape slowly changed. Small houses appeared beside the road, streams crossed beneath narrow bridges, and tall trees covered the hillsides.\n\nAfter travelling for some time, we stopped at a small roadside shop. The owner welcomed us with a warm smile and prepared fresh tea. A few travellers were sitting outside, enjoying the cool air and talking about their journeys. Nobody seemed to be in a hurry.\n\nWe continued our journey after a short break. The road became narrower as we moved higher into the mountains. From one side, we could see green fields and small villages. On the other side, tall trees followed the curves of the road. Every turn offered a different view.\n\nBy afternoon, we reached a quiet place overlooking the valley. We stepped outside and took a moment to enjoy the scenery. The air was cool, the sky was clear, and the distant mountains looked beautiful. We took a few photographs and spent some time walking along the nearby path.\n\nThe journey reminded me that travelling is not only about reaching a destination. The small stops, unexpected conversations, and changing views can become some of the best parts of an experience. Sometimes, slowing down and noticing our surroundings makes an ordinary journey memorable.",
 },
 {
   id: "learning-something-new",
