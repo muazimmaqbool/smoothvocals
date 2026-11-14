@@ -209,7 +209,7 @@ export function ReadingPage() {
           </div>
           {selection === "custom" && (
             <div className={styles.custom}>
-              <label htmlFor="custom-text">Your text</label>
+              <label htmlFor="custom-text">Your text : {customText.split(/\s+/).length} words</label>
               <textarea
                 id="custom-text"
                 value={customText}
