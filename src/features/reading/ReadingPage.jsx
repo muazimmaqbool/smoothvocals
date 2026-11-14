@@ -57,6 +57,13 @@ export function ReadingPage() {
       "Leave this unsaved session? Unsaved time and reflection will be discarded.",
   });
 
+  const handleScroll = () => {
+    readingRef.current?.scrollIntoView({
+      behavior: 'smooth', 
+      block: 'start',     
+    });
+  };
+
   useEffect(() => {
     const timer = timerRef.current;
     const page = pageRef.current;
@@ -284,7 +291,8 @@ export function ReadingPage() {
             : "Add some text above to begin your reading practice."}
         </div>
       </section>
-
+      
+      {/* timer section */}
       <section
         ref={timerRef}
         className={styles.timerDock}
@@ -303,7 +311,7 @@ export function ReadingPage() {
           </div>
           <div className={styles.controls}>
             {clock.status === "idle" && (
-              <Button disabled={!text.trim()} onClick={clock.start}>
+              <Button disabled={!text.trim()} onClick={()=> {clock.start(); handleScroll();}}>
                 <Play size={17} aria-hidden="true" />
                 Start reading
               </Button>
