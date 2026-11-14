@@ -38,6 +38,18 @@ export const passages = [
   title: "The power of listening",
   text: "Good communication is not only about speaking. Listening is equally important. When someone shares a thought or tells a story, giving them our attention can make the conversation more meaningful.\n\nWe do not always need to prepare an answer while another person is speaking. Sometimes, it is better to listen carefully, understand their point, and respond when we are ready.\n\nA thoughtful response can be more valuable than a quick one. Asking a simple question or sharing a related experience can help a conversation continue naturally. With patience and attention, everyday conversations can become easier and more enjoyable.",
 },
+{
+  id: "learning-something-new",
+  length: "Medium",
+  title: "Learning something new",
+  text: "Learning a new skill can feel difficult at first. There are unfamiliar words, new ideas, and small mistakes along the way. Sometimes, a task that looks simple to others may take several attempts to understand.\n\nBut learning becomes easier when we give ourselves enough time. Instead of trying to understand everything at once, we can focus on one small part. We can ask questions, practise regularly, and learn from our mistakes.\n\nOver time, those small efforts begin to make sense. What once seemed confusing becomes familiar. The important thing is to stay curious, remain patient, and enjoy the process of learning.",
+},
+{
+  id: "a-quiet-morning",
+  length: "Medium",
+  title: "A quiet morning",
+  text: "The day began with a peaceful morning. The streets were still quiet, and the cool air made it pleasant to step outside. I opened the window, looked at the sky, and took a slow breath.\n\nIn the kitchen, the kettle began to boil. I prepared breakfast and thought about the things I wanted to complete during the day. There were a few important tasks, but I decided not to think about everything at once.\n\nI chose one task to begin with. After that, I would move to the next. A calm morning does not guarantee a perfect day, but it can help me start with a clear mind and a positive attitude.",
+},
 // Long passages
 {
   id: "building-a-daily-habit",
@@ -50,18 +62,6 @@ export const passages = [
   length: "Long",
   title: "A journey through the mountains",
   text: "The journey began early in the morning. The road was quiet, and the mountains stood tall in the distance. As the vehicle moved through the valley, the landscape slowly changed. Small houses appeared beside the road, streams crossed beneath narrow bridges, and tall trees covered the hillsides.\n\nAfter travelling for some time, we stopped at a small roadside shop. The owner welcomed us with a warm smile and prepared fresh tea. A few travellers were sitting outside, enjoying the cool air and talking about their journeys. Nobody seemed to be in a hurry.\n\nWe continued our journey after a short break. The road became narrower as we moved higher into the mountains. From one side, we could see green fields and small villages. On the other side, tall trees followed the curves of the road. Every turn offered a different view.\n\nBy afternoon, we reached a quiet place overlooking the valley. We stepped outside and took a moment to enjoy the scenery. The air was cool, the sky was clear, and the distant mountains looked beautiful. We took a few photographs and spent some time walking along the nearby path.\n\nThe journey reminded me that travelling is not only about reaching a destination. The small stops, unexpected conversations, and changing views can become some of the best parts of an experience. Sometimes, slowing down and noticing our surroundings makes an ordinary journey memorable.",
-},
-{
-  id: "learning-something-new",
-  length: "Medium",
-  title: "Learning something new",
-  text: "Learning a new skill can feel difficult at first. There are unfamiliar words, new ideas, and small mistakes along the way. Sometimes, a task that looks simple to others may take several attempts to understand.\n\nBut learning becomes easier when we give ourselves enough time. Instead of trying to understand everything at once, we can focus on one small part. We can ask questions, practise regularly, and learn from our mistakes.\n\nOver time, those small efforts begin to make sense. What once seemed confusing becomes familiar. The important thing is to stay curious, remain patient, and enjoy the process of learning.",
-},
-{
-  id: "a-quiet-morning",
-  length: "Medium",
-  title: "A quiet morning",
-  text: "The day began with a peaceful morning. The streets were still quiet, and the cool air made it pleasant to step outside. I opened the window, looked at the sky, and took a slow breath.\n\nIn the kitchen, the kettle began to boil. I prepared breakfast and thought about the things I wanted to complete during the day. There were a few important tasks, but I decided not to think about everything at once.\n\nI chose one task to begin with. After that, I would move to the next. A calm morning does not guarantee a perfect day, but it can help me start with a clear mind and a positive attitude.",
 },
 {
   id: "the-value-of-patience",
