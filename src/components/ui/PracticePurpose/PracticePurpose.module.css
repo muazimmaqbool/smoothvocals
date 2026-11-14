@@ -1,4 +1,25 @@
-.note { display: flex; align-items: flex-start; gap: 0.9rem; padding: 1.25rem; border: 1px solid var(--theme-accent-line); border-radius: 1rem; background: var(--theme-accent-soft); min-width: 0; }
-.icon { color: var(--theme-accent); margin-top: 0.1rem; }
-.title { color: var(--theme-heading); font-size: 1rem; font-weight: 600; }
-.description { composes: body-copy from global; margin-top: 0.5rem; font-size: 0.875rem; overflow-wrap: anywhere; }
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--theme-accent-line);
+  border-radius: 1rem;
+  background: var(--theme-accent-soft);
+  min-width: 0;
+}
+.icon {
+  color: var(--theme-accent);
+  margin-top: 0.3rem;
+}
+.title {
+  color: var(--theme-heading);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.description {
+  composes: body-copy from global;
+  /* margin-top: 0.5rem; */
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
