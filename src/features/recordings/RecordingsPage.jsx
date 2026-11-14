@@ -83,7 +83,7 @@ export function RecordingsPage() {
     <div className={styles.page}>
       <PageHeading
         title="Recordings"
-        description="Make a little space for your voice. Record, listen back, and keep the moments you want to remember."
+        description="Record your practice, listen back, and notice your progress over time."
       />
 
       <section className={styles.capture} aria-labelledby="record-title">
@@ -245,10 +245,10 @@ export function RecordingsPage() {
         <div>
           <h2>Your voice stays here</h2>
           <p>
-            Recordings stay in this browser on this device. They are never
-            uploaded, transcribed, or analyzed. Clearing browser storage may
-            permanently remove them. Standalone recordings do not count toward
-            practice totals.
+            Your recordings are stored privately in this browser on this device.
+            They are never uploaded or analyzed. Clearing browser data may
+            permanently delete them. Recordings are kept separate from your
+            practice progress.
           </p>
         </div>
       </aside>
