@@ -318,13 +318,13 @@ export function ReadingPage() {
             )}
             {clock.status === "running" && (
               <Button onClick={clock.pause}>
-                <Pause size={17} aria-hidden="true" />
+                <Pause size={15} aria-hidden="true" />
                 Pause
               </Button>
             )}
             {clock.status === "paused" && (
               <Button onClick={clock.resume}>
-                <Play size={17} aria-hidden="true" />
+                <Play size={15} aria-hidden="true" />
                 Resume
               </Button>
             )}
