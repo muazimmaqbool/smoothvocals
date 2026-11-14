@@ -135,6 +135,11 @@
     padding: 2rem;
   }
 }
+@media(max-width:450px){
+  .readerHeader{
+    gap:0rem;
+  }
+}
 
 /* Keep the timer visible above mobile navigation and reserve its measured height. */
 .timerDock {
