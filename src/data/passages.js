@@ -1,21 +1,39 @@
 // Original passages for relaxed reading practice.
 export const passages = [
-  {
-    id: "small-moments",
-    length: "Short",
-    title: "Small moments",
-    text: "The morning light rested on the kitchen table. I held a warm cup in both hands and listened to the quiet room. There was no need to hurry. Outside, a small bird landed on the fence, paused for a moment, and flew away. I took a comfortable breath and began my day.",
-  },
-  {
-    id: "garden-path",
-    length: "Medium",
-    title: "The garden path",
-    text: "At the end of our street, a narrow path leads into a community garden. The gate is painted green, and its handle is smooth from many years of use. On a quiet afternoon, I like to walk through it and notice what has changed.\n\nSome days, the changes are easy to see. A sunflower opens beside the wall, or the first tomatoes turn red. On other days, everything seems much the same. But someone has watered the seedlings, cleared a little space, or tied a climbing stem to its support.\n\nThe garden reminds me that growth does not always announce itself. Small, ordinary acts can make a difference over time. I follow the path slowly, say hello to a neighbor, and leave with a little more room to breathe.",
-  },
-  {
-    id: "repair-shop",
-    length: "Long",
-    title: "A place for small repairs",
-    text: "Every Saturday morning, the old meeting room at the library becomes a place for small repairs. People arrive with loose buttons, tired lamps, squeaky toys, and objects they are not quite ready to give up. A handwritten sign near the door says that everyone is welcome, including people who simply want to watch and learn.\n\nAt the first table, a volunteer shows a visitor how to thread a needle. They try once, then again, moving the thread toward the light. At another table, two neighbors look closely at a wooden chair. One holds it steady while the other checks a joint. Their conversation wanders from the chair to the weather, and then to a recipe someone has promised to share.\n\nNot every repair is finished before lunchtime. Sometimes a part is missing. Sometimes a problem needs more thought. The volunteers write down what they have learned and suggest a next step. Nobody treats this as a failure. Understanding what an object needs can be useful work on its own.\n\nWhen I visit, I bring a small bag with a torn handle. A woman with a blue sewing box invites me to sit beside her. She explains each step, leaving time for questions. We choose a sturdy thread and work together, taking turns with the needle. By the time we finish, the room smells of tea and the rain has stopped.\n\nI walk home carrying the bag. The repair is small, but the morning stays with me: the patient explanations, the friendly voices, and the simple pleasure of making time for something worth keeping.",
-  },
+ {
+  id: "a-new-beginning",
+  length: "Short",
+  title: "A new beginning",
+  text: "Every day brings a new opportunity to begin again. Yesterday may not have gone as planned, but today is a fresh start. I can take one small step, learn something new, and keep moving forward. There is no need to rush. Progress takes time, and every little effort counts.",
+},
+{
+  id: "the-evening-walk",
+  length: "Short",
+  title: "The evening walk",
+  text: "The sun was slowly setting behind the hills. I stepped outside and walked along the quiet road. A gentle breeze moved through the trees, and the sky changed from blue to orange. A few people passed by with friendly smiles. I returned home feeling relaxed and ready for the evening.",
+},
+{
+  id: "learning-something-new",
+  length: "Medium",
+  title: "Learning something new",
+  text: "Learning a new skill can feel difficult at first. There are unfamiliar words, new ideas, and small mistakes along the way. Sometimes, a task that looks simple to others may take several attempts to understand.\n\nBut learning becomes easier when we give ourselves enough time. Instead of trying to understand everything at once, we can focus on one small part. We can ask questions, practise regularly, and learn from our mistakes.\n\nOver time, those small efforts begin to make sense. What once seemed confusing becomes familiar. The important thing is to stay curious, remain patient, and enjoy the process of learning.",
+},
+{
+  id: "a-quiet-morning",
+  length: "Medium",
+  title: "A quiet morning",
+  text: "The day began with a peaceful morning. The streets were still quiet, and the cool air made it pleasant to step outside. I opened the window, looked at the sky, and took a slow breath.\n\nIn the kitchen, the kettle began to boil. I prepared breakfast and thought about the things I wanted to complete during the day. There were a few important tasks, but I decided not to think about everything at once.\n\nI chose one task to begin with. After that, I would move to the next. A calm morning does not guarantee a perfect day, but it can help me start with a clear mind and a positive attitude.",
+},
+{
+  id: "the-value-of-patience",
+  length: "Long",
+  title: "The value of patience",
+  text: "Patience is an important part of everyday life. We often want things to happen quickly. We want to learn faster, reach our goals sooner, and see the results of our hard work. However, many meaningful things take time.\n\nThink about someone learning to ride a bicycle. At first, keeping balance can feel difficult. The bicycle may move from side to side, and the rider may need help. But with practice, the movements become more natural. What once required complete attention eventually becomes easier.\n\nThe same idea applies to many other skills. Learning a language, improving communication, building a career, or developing a healthy routine all require regular effort. Some days feel productive, while others may feel slow. Both are part of the journey.\n\nBeing patient does not mean doing nothing. It means continuing to make an effort without expecting immediate results. It also means allowing ourselves to take breaks when needed and returning with a fresh mind.\n\nWe should remember that progress is not always easy to notice. Sometimes, the biggest improvements happen through small actions repeated over many days. A little practice today can make tomorrow feel easier.",
+},
+{
+  id: "a-helpful-neighbor",
+  length: "Long",
+  title: "A helpful neighbor",
+  text: "One afternoon, an elderly man was carrying several grocery bags along a narrow street. The bags looked heavy, and he stopped near a small shop to rest. A young man walking in the same direction noticed him and offered to help.\n\nThe elderly man smiled and accepted the offer. Together, they walked toward a house at the end of the street. Along the way, they talked about the neighborhood, the changing weather, and the small shops that had been there for many years.\n\nWhen they reached the house, the man thanked the young stranger. He invited him inside for a cup of tea, but the young man politely declined because he had somewhere to be. Before leaving, they exchanged a few kind words.\n\nThe walk had taken only a few minutes, but it made a difference to both of them. The elderly man had received some help, and the young man felt happy that he had taken the time to notice someone else's needs.\n\nKindness does not always require a big gesture. Sometimes, it begins with a simple question, a little patience, or an offer to help. These small moments can make an ordinary day more meaningful.",
+},
 ];
