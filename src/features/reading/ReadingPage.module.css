@@ -7,7 +7,7 @@
 .reader,
 .reflection {
   composes: surface-card from global;
-  padding: 1.5rem;
+  padding: 1.1rem;
   min-width: 0;
 }
 .setup h2,
@@ -124,6 +124,29 @@
   composes: body-copy from global;
   margin: 0.75rem 0 1rem;
 }
+.passageSelect {
+  padding-top: 0.75rem;
+  display: grid;
+}
+
+.passageSelect label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.passageSelect select {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.passageOptionText{
+  font-size: 1rem;
+}
+
 @media (min-width: 640px) {
   .passageOptions {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -139,6 +162,15 @@
   .readerHeader{
     gap:0rem;
   }
+  .passageSelect select{
+    padding:0.5rem 0.75rem;
+  }
+  .passageSelect label{
+    font-size:0.8rem;
+  }
+  .passageOptionText{
+  font-size: 0.9rem;
+}
 }
 
 /* Keep the timer visible above mobile navigation and reserve its measured height. */

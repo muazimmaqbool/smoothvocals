@@ -59,8 +59,8 @@ export function ReadingPage() {
 
   const handleScroll = () => {
     readingRef.current?.scrollIntoView({
-      behavior: 'smooth', 
-      block: 'start',     
+      behavior: "smooth",
+      block: "start",
     });
   };
 
@@ -171,7 +171,33 @@ export function ReadingPage() {
       {!focused && (
         <section className={styles.setup} aria-labelledby="passage-heading">
           <h2 id="passage-heading">Choose your text</h2>
-          <div className={styles.passageOptions}>
+          <div className={styles.passageSelect}>
+            <label htmlFor="passage-select">Select a passage</label>
+
+            <select
+              id="passage-select"
+              value={selection}
+              onChange={(event) => {
+                setSelection(event.target.value);
+                if (saved) reset();
+              }}
+              disabled={locked}
+            >
+              <optgroup label="Reading passages:">
+                {passages.map((item) => (
+                  <option className={styles.passageOptionText} key={item.id} value={item.id}>
+                    {item.title} ({item.text.split(/\s+/).length} words)
+                  </option>
+                ))}
+              </optgroup>
+              <option className={styles.passageOptionText} value="custom">
+                Your own text
+              </option>
+            </select>
+          </div>
+
+          
+          {/* <div className={styles.passageOptions}>
             {passages.map((item) => (
               <button
                 key={item.id}
@@ -213,10 +239,12 @@ export function ReadingPage() {
               <strong>Your own text</strong>
               <small>Paste or type a draft</small>
             </button>
-          </div>
+          </div> */}
           {selection === "custom" && (
             <div className={styles.custom}>
-              <label htmlFor="custom-text">Your text : {customText.split(/\s+/).length} words</label>
+              <label htmlFor="custom-text">
+                Your text : {customText.split(/\s+/).length} words
+              </label>
               <textarea
                 id="custom-text"
                 value={customText}
@@ -291,7 +319,7 @@ export function ReadingPage() {
             : "Add some text above to begin your reading practice."}
         </div>
       </section>
-      
+
       {/* timer section */}
       <section
         ref={timerRef}
@@ -311,7 +339,13 @@ export function ReadingPage() {
           </div>
           <div className={styles.controls}>
             {clock.status === "idle" && (
-              <Button disabled={!text.trim()} onClick={()=> {clock.start(); handleScroll();}}>
+              <Button
+                disabled={!text.trim()}
+                onClick={() => {
+                  clock.start();
+                  handleScroll();
+                }}
+              >
                 <Play size={17} aria-hidden="true" />
                 Start reading
               </Button>
