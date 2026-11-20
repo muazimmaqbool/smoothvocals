@@ -97,6 +97,7 @@ export function ScrollingReading({
         role="region"
         aria-label="Scrolling passage"
         aria-describedby="scrolling-help"
+        style={{overflowY: clock.status === "running" || clock.status === "paused" ? "hidden" : "auto"}}
       >
         <div className={styles.text}>
           {rows.length
