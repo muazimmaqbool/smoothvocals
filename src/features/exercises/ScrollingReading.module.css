@@ -20,7 +20,6 @@
   background: var(--theme-accent-soft);
   padding: 1.25rem;
   scroll-behavior: auto;
-  width: 100%;
 }
 .viewport::-webkit-scrollbar {
   display: none;
