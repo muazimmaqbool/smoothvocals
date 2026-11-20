@@ -61,37 +61,6 @@ export function ExerciseLibraryPage() {
         description="Small activities to explore at your own pace. Choose a comfortable starting point; suggested times are a guide, not a goal."
       />
 
-      {/* <div className={styles.filters}>
-        <div>
-          <label htmlFor="exercise-search">Search by title</label>
-          <div className={styles.search}>
-            <Search size={18} aria-hidden="true" />
-            <input
-              id="exercise-search"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Find an exercise..."
-            />
-          </div>
-        </div>
-        <div>
-          <label htmlFor="exercise-category">Category</label>
-          <select
-            id="exercise-category"
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-          >
-            <option value="all">All categories</option>
-            {exerciseCategories.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div> */}
-
       <div className={styles.libraryToolbar}>
         <button
           ref={favoritesButtonRef}
