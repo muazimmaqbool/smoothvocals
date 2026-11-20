@@ -373,11 +373,7 @@ function PracticeSession({ exercise, initialMirrorActivity }) {
                 Practice in a way that feels comfortable. You can pause, finish
                 early, or take a break at any time.
               </p>  }
-              {exercise.category === "reading-aloud" && (
-                <ButtonLink to="/reading" variant="secondary">
-                  Explore more reading passages
-                </ButtonLink>
-              )}
+             
             </section>
             {/* clock */}
             {!exercise.untimed && (
